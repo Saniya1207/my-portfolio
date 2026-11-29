@@ -4,13 +4,13 @@
   <!-- HOMEPAGE -->
   <url>
     <loc>https://www.saniya.me/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
 
   <!-- BLOG -->
   <url>
     <loc>https://www.saniya.me/blog/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://www.saniya.me/blog/how-we-built-instantsellmart/</loc>
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://www.saniya.me/blog/how-i-built-kisanx/</loc>
-    <lastmod>2026-08-16</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://www.saniya.me/blog/full-stack-journey/</loc>
@@ -26,15 +26,15 @@
   </url>
   <url>
     <loc>https://www.saniya.me/blog/php-vs-mern/</loc>
-    <lastmod>2026-08-16</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://www.saniya.me/blog/top-fullstack-projects/</loc>
-    <lastmod>2026-08-16</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://www.saniya.me/blog/react-native-jwt-otp/</loc>
-    <lastmod>2026-08-16</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
 
   <!-- RESUME -->
