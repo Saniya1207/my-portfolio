@@ -358,7 +358,7 @@
         var next = cards[i + 1];
         var curRect = current.getBoundingClientRect();
         var nextRect = next.getBoundingClientRect();
-        var stickyTop = 82 + i * 14;
+        var stickyTop = parseFloat(window.getComputedStyle(current).top) || (82 + i * 14);
         var overlap = (stickyTop + curRect.height) - nextRect.top;
 
         if (overlap > 0) {

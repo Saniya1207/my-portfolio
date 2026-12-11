@@ -2125,18 +2125,28 @@ body {
   }
 
   .projects-section .detailed-project-card,
-  .projects-section .compact-proj-card,
-  .services-section .service-card,
-  .blog-section .blog-card,
-  .certifications-section .credential-card,
-  .achievements-section .achievement-card {
+  .projects-section .compact-proj-card {
     position: sticky;
     top: calc(82px + (var(--stack-i, 0) * 14px));
     background: #FFF9FA;
     border: 1.5px solid rgba(200, 75, 116, 0.24);
     box-shadow: 0 -6px 22px rgba(74, 14, 42, 0.08), 0 14px 30px rgba(74, 14, 42, 0.12);
     transform-origin: center top;
-    transition: transform 0.22s ease-out, opacity 0.22s ease-out, box-shadow 0.22s ease-out;
+    transition: transform 0.22s ease-out, filter 0.22s ease-out, box-shadow 0.22s ease-out;
+    z-index: calc(10 + var(--stack-i, 0));
+  }
+
+  .services-section .service-card,
+  .blog-section .blog-card,
+  .certifications-section .credential-card,
+  .achievements-section .achievement-card {
+    position: sticky;
+    top: calc(36vh + (var(--stack-i, 0) * 14px));
+    background: #FFF9FA;
+    border: 1.5px solid rgba(200, 75, 116, 0.24);
+    box-shadow: 0 -6px 22px rgba(74, 14, 42, 0.08), 0 14px 30px rgba(74, 14, 42, 0.12);
+    transform-origin: center top;
+    transition: transform 0.22s ease-out, filter 0.22s ease-out, box-shadow 0.22s ease-out;
     z-index: calc(10 + var(--stack-i, 0));
   }
 
