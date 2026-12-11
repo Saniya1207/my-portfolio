@@ -337,6 +337,19 @@
   ];
 
   var decks = [];
+  function syncDeckOffsets() {
+    deckSelectors.forEach(function (sel) {
+      var container = document.querySelector(sel);
+      if (!container) return;
+      var section = container.closest("section");
+      var leftHeader = section ? section.querySelector(".section-left") : null;
+      if (leftHeader) {
+        var deckTop = Math.round(70 + leftHeader.getBoundingClientRect().height + 8);
+        container.style.setProperty("--deck-top", deckTop + "px");
+      }
+    });
+  }
+
   deckSelectors.forEach(function (sel) {
     var container = document.querySelector(sel);
     if (!container) return;
@@ -346,6 +359,13 @@
     });
     if (cards.length > 1) decks.push(cards);
   });
+
+  syncDeckOffsets();
+  window.addEventListener("load", syncDeckOffsets);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(syncDeckOffsets);
+  }
+  window.addEventListener("resize", syncDeckOffsets, { passive: true });
 
   if (!decks.length) return;
 
