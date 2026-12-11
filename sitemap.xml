@@ -4,7 +4,13 @@
   <!-- HOMEPAGE -->
   <url>
     <loc>https://www.saniya.me/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+
+  <!-- SERVICES -->
+  <url>
+    <loc>https://www.saniya.me/services/</loc>
+    <lastmod>2026-12-11</lastmod>
   </url>
 
   <!-- BLOG -->
