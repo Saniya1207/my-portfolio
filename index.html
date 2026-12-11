@@ -552,9 +552,10 @@
 <!-- Google Fonts loaded asynchronously to eliminate render blocking -->
 <link rel="preload" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"></noscript>
-<link rel="stylesheet" href="/assets/css/editorial-pink.css?v=1.5">
+<link rel="stylesheet" href="/assets/css/editorial-pink.css?v=1.7">
 </head>
 <body>
+  <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
   <div class="bg-canvas" aria-hidden="true">
     <div class="blob blob-1"></div>
     <div class="blob blob-2"></div>
@@ -583,11 +584,11 @@
         <div class="mobile-menu-footer">
           <div class="mobile-menu-connect-title">Let’s Connect ♡</div>
           <div class="mobile-menu-contact-row">
-            <a href="https://wa.me/917666886033" target="_blank" rel="noopener" class="mobile-contact-chip primary">💬 WhatsApp</a>
-            <a href="mailto:saniya122400@gmail.com" class="mobile-contact-chip">✉ Email</a>
+            <a href="https://wa.me/917666886033" target="_blank" rel="noopener" class="mobile-contact-chip primary"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> WhatsApp</a>
+            <a href="mailto:saniya122400@gmail.com" class="mobile-contact-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Email</a>
             <a href="https://github.com/Saniya1207" target="_blank" rel="noopener" class="mobile-contact-chip">GitHub</a>
             <a href="https://www.linkedin.com/in/saniya-farooqui-dev/" target="_blank" rel="noopener" class="mobile-contact-chip">LinkedIn</a>
-            <a href="/RESUME.pdf" download class="mobile-contact-chip">📄 Resume</a>
+            <a href="/RESUME.pdf" download class="mobile-contact-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> Resume</a>
           </div>
         </div>
       </nav>
@@ -906,9 +907,9 @@
           </div>
           <div class="proj-filter-bar">
             <button type="button" class="proj-filter-btn active" data-filter="all">All (7)</button>
-            <button type="button" class="proj-filter-btn" data-filter="client">💼 Client Paid (3)</button>
-            <button type="button" class="proj-filter-btn" data-filter="flagship">🏆 Flagship (1)</button>
-            <button type="button" class="proj-filter-btn" data-filter="websites">🌐 Websites (3)</button>
+            <button type="button" class="proj-filter-btn" data-filter="client">Client Paid (3)</button>
+            <button type="button" class="proj-filter-btn" data-filter="flagship">Flagship (1)</button>
+            <button type="button" class="proj-filter-btn" data-filter="websites">Websites (3)</button>
           </div>
         </div>
 
@@ -917,7 +918,7 @@
           <!-- Client Project 1: InstantSellMart -->
           <article class="detailed-project-card project-card" data-project="instantsellmart" data-tilt-3d tabindex="0">
             <a href="https://www.instantsellmart.com/" target="_blank" rel="noopener" class="detailed-proj-thumb" onclick="event.stopPropagation()">
-              <span class="project-screen-badge">💼 Client Paid Project</span>
+              <span class="project-screen-badge">Client Paid Project</span>
               <img src="/assets/images/instantsellmart-home.webp" alt="InstantSellMart homepage first screen" width="960" height="600" loading="lazy" decoding="async" />
             </a>
             <div class="detailed-proj-meta">
@@ -940,7 +941,7 @@
           <!-- Client Project 2: Nidhi Pharmaceuticals -->
           <article class="detailed-project-card project-card" data-project="nidhipharma" data-tilt-3d tabindex="0">
             <a href="https://nidhipharmaceutical.com/" target="_blank" rel="noopener" class="detailed-proj-thumb" onclick="event.stopPropagation()">
-              <span class="project-screen-badge">💼 Client Paid Project</span>
+              <span class="project-screen-badge">Client Paid Project</span>
               <img src="/assets/images/nidhipharma-home.webp" alt="Nidhi Pharmaceuticals homepage first screen" width="960" height="600" loading="lazy" decoding="async" />
             </a>
             <div class="detailed-proj-meta">
@@ -962,7 +963,7 @@
           <!-- Client Project 3: New Sitara Khata PWA -->
           <article class="detailed-project-card project-card" data-project="newsitara" data-tilt-3d tabindex="0">
             <a href="https://new-sitara-e2669.web.app/" target="_blank" rel="noopener" class="detailed-proj-thumb" onclick="event.stopPropagation()">
-              <span class="project-screen-badge">💼 Client Paid Project</span>
+              <span class="project-screen-badge">Client Paid Project</span>
               <img src="/assets/images/newsitara-home.webp" alt="New Sitara Khata PWA first screen" width="960" height="600" loading="lazy" decoding="async" />
             </a>
             <div class="detailed-proj-meta">
@@ -984,7 +985,7 @@
         <!-- FLAGSHIP & MINOR WEBSITES GRID -->
         <div class="more-projects-grid">
           <article class="compact-proj-card project-card" data-project="kisanx" data-proj-cat="flagship" data-tilt-3d tabindex="0">
-            <div class="proj-pill-row"><span class="proj-tech-pill">🏆 Avishkar 2024–25</span></div>
+            <div class="proj-pill-row"><span class="proj-tech-pill">✦ Avishkar 2024–25</span></div>
             <h4>KisanX — Farmer Marketplace</h4>
             <p>Direct-to-Consumer agricultural marketplace (PHP/MySQL web + MERN &amp; React Native mobile app with JWT auth). Mumbai University Avishkar selected.</p>
             <div class="detailed-proj-actions" onclick="event.stopPropagation()">
@@ -994,7 +995,7 @@
           </article>
 
           <article class="compact-proj-card" data-proj-cat="websites" data-tilt-3d>
-            <div class="proj-pill-row"><span class="proj-tech-pill">🌐 Client Website</span></div>
+            <div class="proj-pill-row"><span class="proj-tech-pill">✦ Client Website</span></div>
             <h4>The Capital Home</h4>
             <p>Fast, mobile-first real estate landing page built with HTML, CSS &amp; JavaScript — zero CMS bloat, clear CTAs, and live in production.</p>
             <div class="detailed-proj-actions">
@@ -1003,7 +1004,7 @@
           </article>
 
           <article class="compact-proj-card" data-proj-cat="websites" data-tilt-3d>
-            <div class="proj-pill-row"><span class="proj-tech-pill">⚛ React App</span></div>
+            <div class="proj-pill-row"><span class="proj-tech-pill">✦ React App</span></div>
             <h4>Vastu Properties</h4>
             <p>Interactive React real-estate web app with dynamic property filtering, clean component architecture, and scalable inventory layout.</p>
             <div class="detailed-proj-actions">
@@ -1012,7 +1013,7 @@
           </article>
 
           <article class="compact-proj-card" data-proj-cat="websites" data-tilt-3d>
-            <div class="proj-pill-row"><span class="proj-tech-pill">✨ Custom Build</span></div>
+            <div class="proj-pill-row"><span class="proj-tech-pill">✦ Custom Build</span></div>
             <h4>Developer Portfolio</h4>
             <p>Hand-coded editorial portfolio with zero frameworks — custom SVG art, 3D card tilt, WebP optimization, and multi-page Services &amp; Blog.</p>
             <div class="detailed-proj-actions">
@@ -1040,22 +1041,22 @@
 
         <div class="services-grid">
           <div class="service-card" data-tilt-3d>
-            <div class="service-icon">🌐</div>
+            <div class="service-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
             <h3>Custom Websites</h3>
             <p>Fast, responsive, SEO-ready business &amp; landing pages</p>
           </div>
           <div class="service-card" data-tilt-3d>
-            <div class="service-icon">📱</div>
+            <div class="service-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
             <h3>Mobile Apps</h3>
             <p>Cross-platform React Native apps with OTP &amp; JWT auth</p>
           </div>
           <div class="service-card" data-tilt-3d>
-            <div class="service-icon">⚙️</div>
+            <div class="service-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
             <h3>Full-Stack Apps</h3>
             <p>End-to-end MERN, PHP/MySQL &amp; Firebase admin platforms</p>
           </div>
           <div class="service-card" data-tilt-3d>
-            <div class="service-icon">🛒</div>
+            <div class="service-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
             <h3>E-Commerce &amp; SEO</h3>
             <p>Razorpay/UPI stores, WhatsApp checkout &amp; local SEO</p>
           </div>
@@ -1161,17 +1162,17 @@
         <div class="journey-cards-grid">
           <div class="journey-step-card" data-tilt-3d>
             <div class="journey-step-year">2024 · Foundation</div>
-            <h4>💻 The Spark — First Line of Code</h4>
+            <h4>The Spark — First Line of Code</h4>
             <p>Started B.Sc. IT — curiosity turned discipline. Went from first HTML tag to building backends with PHP and MySQL in under a year.</p>
           </div>
           <div class="journey-step-card" data-tilt-3d>
             <div class="journey-step-year">2025 · Avishkar 2024–25</div>
-            <h4>🌾 KisanX — From Idea to Reality</h4>
+            <h4>KisanX — From Idea to Reality</h4>
             <p>Built KisanX end-to-end — database, backend APIs, web UI, and mobile app. Selected and presented at Avishkar Research Convention, Mumbai University.</p>
           </div>
           <div class="journey-step-card" data-tilt-3d>
             <div class="journey-step-year">2025–2026 · Forage</div>
-            <h4>🔐 Deloitte Simulations &amp; Certs</h4>
+            <h4>Deloitte Simulations &amp; Certs</h4>
             <p>Deloitte Technology &amp; Cybersecurity simulations + IIT Bombay (5x) &amp; Python for Cyber Security (CS4ALL/Erasmus+). 7 verifiable certifications.</p>
           </div>
         </div>
@@ -1234,17 +1235,17 @@
               <p>PHP, C++, R, HTML</p>
             </div>
             <div class="credential-card" data-tilt-3d>
-              <div class="cred-badge deloitte-badge">💼</div>
+              <div class="cred-badge deloitte-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div>
               <h3>Deloitte Tech</h3>
               <p>Forage Simulation</p>
             </div>
             <div class="credential-card" data-tilt-3d>
-              <div class="cred-badge word-badge">🛡️</div>
+              <div class="cred-badge word-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
               <h3>Deloitte Cyber</h3>
               <p>Security Simulation</p>
             </div>
             <div class="credential-card more-card" id="moreCertCard" data-tilt-3d>
-              <div class="cred-badge trophy-badge">🐍</div>
+              <div class="cred-badge trophy-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="#3776AB"><circle cx="12" cy="12" r="10"/><text x="6.5" y="15.5" font-size="8.5" font-weight="800" fill="#FFD43B" font-family="sans-serif">Py</text></svg></div>
               <h3>Python Cyber &amp; More ♡</h3>
               <p>View all 7</p>
             </div>
@@ -1269,10 +1270,10 @@
         </div>
 
         <div class="four-card-grid">
-          <div class="achievement-card" data-tilt-3d><div class="ach-icon">🏆</div><h3>Avishkar Convention (KisanX)</h3></div>
-          <div class="achievement-card" data-tilt-3d><div class="ach-icon">💼</div><h3>3 Paid Client Platforms Live</h3></div>
-          <div class="achievement-card" data-tilt-3d><div class="ach-icon">🎓</div><h3>Sem V GPA 8.23 (FY 8.73)</h3></div>
-          <div class="achievement-card" data-tilt-3d><div class="ach-icon">🌟</div><h3>Best Personality Award (HSC)</h3></div>
+          <div class="achievement-card" data-tilt-3d><div class="ach-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--rose)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div><h3>Avishkar Convention (KisanX)</h3></div>
+          <div class="achievement-card" data-tilt-3d><div class="ach-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--rose)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div><h3>3 Paid Client Platforms Live</h3></div>
+          <div class="achievement-card" data-tilt-3d><div class="ach-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--rose)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><h3>Sem V GPA 8.23 (FY 8.73)</h3></div>
+          <div class="achievement-card" data-tilt-3d><div class="ach-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--rose)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><h3>Best Personality Award (HSC)</h3></div>
         </div>
       </div>
     </section>
@@ -1294,15 +1295,15 @@
 
         <div class="contact-details-col">
           <a href="mailto:saniya122400@gmail.com" class="contact-row">
-            <span class="contact-icon-circle">✉</span>
+            <span class="contact-icon-circle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
             <span>saniya122400@gmail.com</span>
           </a>
           <a href="https://wa.me/917666886033" target="_blank" rel="noopener" class="contact-row">
-            <span class="contact-icon-circle">📞</span>
+            <span class="contact-icon-circle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
             <span>+91 76668 86033 (WhatsApp)</span>
           </a>
           <div class="contact-row">
-            <span class="contact-icon-circle">📍</span>
+            <span class="contact-icon-circle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
             <span>Virar, Mumbai, India</span>
           </div>
 
@@ -1313,9 +1314,9 @@
             <a href="https://www.linkedin.com/in/saniya-farooqui-dev/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
               <span style="font-weight:800;font-size:15px;">in</span>
             </a>
-            <a href="/services/" class="social-btn" aria-label="Services"><span>💼</span></a>
-            <a href="/RESUME.pdf" download class="social-btn" aria-label="Download Resume"><span>📄</span></a>
-            <a href="mailto:saniya122400@gmail.com" class="social-btn" aria-label="Email"><span>✉</span></a>
+            <a href="/services/" class="social-btn" aria-label="Services"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span></a>
+            <a href="/RESUME.pdf" download class="social-btn" aria-label="Download Resume"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span></a>
+            <a href="mailto:saniya122400@gmail.com" class="social-btn" aria-label="Email"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span></a>
           </div>
         </div>
 

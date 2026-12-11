@@ -438,3 +438,79 @@
   window.addEventListener("resize", updateIndicator, { passive: true });
   updateIndicator();
 })();
+
+
+/* ================================================================
+   SCROLL PROGRESS BAR & STAGGERED REVEAL ANIMATIONS
+================================================================ */
+(function () {
+  var progressBar = document.getElementById("scrollProgressBar");
+  if (progressBar) {
+    window.addEventListener(
+      "scroll",
+      function () {
+        var scrollTop = window.scrollY || document.documentElement.scrollTop;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        progressBar.style.width = pct.toFixed(1) + "%";
+      },
+      { passive: true }
+    );
+  }
+
+  var isMobile = window.matchMedia && window.matchMedia("(max-width: 768px)").matches;
+  var targets = [
+    ".section-left",
+    ".projects-head-row",
+    ".skill-cat-group",
+    ".timeline-item",
+    ".journey-step-card",
+    ".credentials-centerpiece",
+    ".contact-details-col",
+    ".contact-visual",
+    ".quote-box"
+  ];
+
+  // On desktop, also stagger-reveal grid cards (on mobile they use sticky deck)
+  if (!isMobile) {
+    targets.push(
+      ".detailed-project-card",
+      ".compact-proj-card",
+      ".service-card",
+      ".blog-card",
+      ".credential-card",
+      ".achievement-card",
+      ".polaroid"
+    );
+  }
+
+  var nodes = document.querySelectorAll(targets.join(","));
+  if (!nodes.length || !("IntersectionObserver" in window)) return;
+
+  nodes.forEach(function (el) {
+    el.classList.add("anim-reveal");
+    var parent = el.parentElement;
+    if (parent) {
+      var idx = Array.prototype.indexOf.call(parent.children, el);
+      if (idx > 0 && idx < 6) {
+        el.style.setProperty("--reveal-delay", idx * 75 + "ms");
+      }
+    }
+  });
+
+  var observer = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+  );
+
+  nodes.forEach(function (el) {
+    observer.observe(el);
+  });
+})();
