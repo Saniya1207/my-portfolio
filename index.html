@@ -526,11 +526,13 @@
   gtag('js', new Date());
   gtag('config', 'G-GHS85ETTRD', { send_page_view: true });
 
-  window.addEventListener('DOMContentLoaded', function() {
-    var s = document.createElement('script');
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-GHS85ETTRD';
-    s.async = true;
-    document.head.appendChild(s);
+  window.addEventListener('load', function() {
+    setTimeout(function() {
+      var s = document.createElement('script');
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-GHS85ETTRD';
+      s.async = true;
+      document.head.appendChild(s);
+    }, 1200);
   });
 </script>
 
@@ -1367,7 +1369,7 @@
             <span class="browser-3d-url">instantsellmart.com</span>
           </div>
           <a href="https://www.instantsellmart.com" target="_blank" rel="noopener" class="browser-3d-viewport" style="display:block;" title="Visit InstantSellMart live site">
-            <img src="/assets/images/instantsellmart-home.png" alt="InstantSellMart homepage first screen screenshot" loading="lazy">
+            <img src="/assets/images/instantsellmart-home.webp" alt="InstantSellMart homepage first screen screenshot" width="960" height="600" loading="lazy" decoding="async">
           </a>
         </div>
 
@@ -1414,7 +1416,7 @@
             <span class="browser-3d-url">nidhipharmaceutical.com</span>
           </div>
           <a href="https://nidhipharmaceutical.com/" target="_blank" rel="noopener" class="browser-3d-viewport" style="display:block;" title="Visit Nidhi Pharmaceuticals live site">
-            <img src="/assets/images/nidhipharma-home.png" alt="Nidhi Pharmaceuticals homepage first screen screenshot" loading="lazy">
+            <img src="/assets/images/nidhipharma-home.webp" alt="Nidhi Pharmaceuticals homepage first screen screenshot" width="960" height="600" loading="lazy" decoding="async">
           </a>
         </div>
 
@@ -1761,6 +1763,29 @@
   </div>
 
   <div class="experience-grid">
+    <div class="exp-column exp-col-anim" data-tilt-3d>
+      <div class="exp-col-title">Freelance Experience</div>
+
+      <div class="exp-item">
+        <div class="exp-item-title">💼 Freelance Full-Stack Web &amp; App Developer</div>
+        <div class="exp-item-sub">Independent Client Delivery &nbsp;·&nbsp; Remote &amp; Mumbai</div>
+        <div class="exp-item-date">1+ Year (2025 – Present) &nbsp;·&nbsp; 2 Major Paid Client Platforms Shipped</div>
+        <div class="exp-item-sub" style="margin-top:8px;font-size:12px;">Delivered end-to-end commercial web platforms from scoping &amp; UI/UX to backend APIs, database design, payment/webhook automation, and live deployment.</div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-item-title">⚡ InstantSellMart (Client Platform)</div>
+        <div class="exp-item-sub">Architected PHP 8.2 REST APIs, MySQL schema, RazorpayX instant payout webhooks (HMAC-SHA256), PWA service worker, and GA4 telemetry.</div>
+        <div class="exp-item-date">instantsellmart.com &nbsp;·&nbsp; Production</div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-item-title">💊 Nidhi Pharmaceuticals (Client Platform)</div>
+        <div class="exp-item-sub">Built Cloud Firestore medicine catalog across 20+ categories, tiered volume pricing engine, custom <code>security.js</code> protections, and <code>/admin</code> portal.</div>
+        <div class="exp-item-date">nidhipharmaceutical.com &nbsp;·&nbsp; Production</div>
+      </div>
+    </div>
+
     <div class="exp-column exp-col-anim">
       <div class="exp-col-title">Education</div>
 
@@ -3102,6 +3127,6 @@ if (ambientSpotlight && window.matchMedia("(hover: hover) and (pointer: fine)").
   requestAnimationFrame(renderSpotlight);
 }
 </script>
-<script src="/assets/js/3d-interactive.js"></script>
+<script src="/assets/js/3d-interactive.js" defer></script>
 </body>
 </html>

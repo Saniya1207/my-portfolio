@@ -23,9 +23,11 @@
 
     var width = 0;
     var height = 0;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     var nodes = [];
-    var nodeCount = 54;
+    var nodeCount = 34;
+    var isVisible = true;
+    var rafId = null;
     var mouseX = 0;
     var mouseY = 0;
     var targetRotX = 0;
@@ -69,6 +71,10 @@
 
     var t = 0;
     function frame() {
+      if (!isVisible || document.hidden) {
+        rafId = null;
+        return;
+      }
       t += 0.008;
       rotX += (targetRotX - rotX) * 0.05;
       rotY += (targetRotY - rotY) * 0.05;
@@ -138,10 +144,28 @@
         ctx.fill();
       }
 
-      requestAnimationFrame(frame);
+      rafId = requestAnimationFrame(frame);
     }
 
-    requestAnimationFrame(frame);
+    function startLoop() {
+      if (!rafId && isVisible && !document.hidden) {
+        rafId = requestAnimationFrame(frame);
+      }
+    }
+
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        isVisible = entries[0] ? entries[0].isIntersecting : true;
+        if (isVisible) startLoop();
+      }, { threshold: 0.01 });
+      io.observe(canvas);
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) startLoop();
+    });
+
+    startLoop();
   }
 
   /* ------------------------------------------------
@@ -235,8 +259,12 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    init3DCanvas();
     init3DTilt();
     initProjectControls();
+    if ("requestIdleCallback" in window) {
+      requestIdleCallback(init3DCanvas, { timeout: 250 });
+    } else {
+      setTimeout(init3DCanvas, 60);
+    }
   });
 })();
