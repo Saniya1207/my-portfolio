@@ -1,359 +1,195 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Blog | Saniya Farooqui &mdash; Full Stack Developer Notes</title>
-<meta name="description" content="Articles by Saniya Farooqui on building KisanX with MERN and React Native, PHP vs MERN stack trade-offs, JWT and OTP authentication, and life as a B.Sc. IT student in Mumbai.">
-<meta name="author" content="Saniya Farooqui">
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-<meta name="language" content="en-IN">
-<meta name="geo.region" content="IN-MH">
-<meta name="geo.placename" content="Virar, Mumbai Metropolitan Region, Maharashtra, India">
-
-<link rel="canonical" href="https://www.saniya.me/blog/">
-<link rel="alternate" hreflang="en" href="https://www.saniya.me/blog/">
-<link rel="alternate" hreflang="en-in" href="https://www.saniya.me/blog/">
-<link rel="alternate" hreflang="x-default" href="https://www.saniya.me/blog/">
-
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://www.saniya.me/blog/">
-<meta property="og:site_name" content="Saniya Farooqui &mdash; Portfolio">
-<meta property="og:title" content="Blog | Saniya Farooqui &mdash; Full Stack Developer Notes">
-<meta property="og:description" content="Articles by Saniya Farooqui on building KisanX with MERN and React Native, PHP vs MERN stack trade-offs, JWT and OTP authentication, and life as a B.Sc. IT student in Mumbai.">
-<meta property="og:locale" content="en_IN">
-<meta property="og:image" content="https://www.saniya.me/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Blog | Saniya Farooqui &mdash; Full Stack Developer Notes">
-<meta name="twitter:description" content="Articles by Saniya Farooqui on building KisanX with MERN and React Native, PHP vs MERN stack trade-offs, JWT and OTP authentication, and life as a B.Sc. IT student in Mumbai.">
-<meta name="twitter:image" content="https://www.saniya.me/og-image.jpg">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {"@type":"ListItem","position":1,"name":"Home","item":"https://www.saniya.me/"},
-    {"@type":"ListItem","position":2,"name":"Blog","item":"https://www.saniya.me/blog/"}
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Blog",
-  "@id": "https://www.saniya.me/blog/#blog",
-  "url": "https://www.saniya.me/blog/",
-  "name": "Saniya Farooqui &mdash; Developer Notes",
-  "description": "Articles by Saniya Farooqui on building KisanX with MERN and React Native, PHP vs MERN stack trade-offs, JWT and OTP authentication, and life as a B.Sc. IT student in Mumbai.",
-  "inLanguage": "en-IN",
-  "author": {"@type":"Person","name":"Saniya Farooqui","url":"https://www.saniya.me/"},
-  "blogPost": [
-    {"@type":"BlogPosting","headline":"How I Built KisanX Using MERN Stack and React Native","url":"https://www.saniya.me/blog/how-i-built-kisanx/"},
-    {"@type":"BlogPosting","headline":"My Journey as a B.Sc IT Student and Full Stack Developer","url":"https://www.saniya.me/blog/full-stack-journey/"},
-    {"@type":"BlogPosting","headline":"PHP vs MERN Stack: Lessons From Building Real Projects","url":"https://www.saniya.me/blog/php-vs-mern/"},
-    {"@type":"BlogPosting","headline":"Top Full Stack Projects Built by Saniya Farooqui","url":"https://www.saniya.me/blog/top-fullstack-projects/"},
-    {"@type":"BlogPosting","headline":"React Native JWT Authentication with OTP Verification","url":"https://www.saniya.me/blog/react-native-jwt-otp/"}
-  ]
-}
-</script>
-
-
-
-<script>
-  (function () {
-    try {
-      var saved = localStorage.getItem('theme');
-      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-    } catch (e) {}
-  })();
-</script>
-<link rel="dns-prefetch" href="https://fonts.googleapis.com">
-<link rel="dns-prefetch" href="https://fonts.gstatic.com">
-<link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
-<link rel="dns-prefetch" href="https://www.googletagmanager.com">
-<link rel="dns-prefetch" href="https://www.google-analytics.com">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="font"
-      href="https://fonts.gstatic.com/s/bebasneue/v14/JTUSjIg69CK48gW7PXooxW5rygbi49c.woff2"
-      type="font/woff2" crossorigin fetchpriority="high">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,700;1,400&family=Special+Elite&family=Oswald:wght@400;600;700&family=Source+Serif+4:wght@300;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css">
-
-<link rel="icon"             type="image/png" sizes="32x32"   href="/favicon-32.png">
-<link rel="icon"             type="image/png" sizes="192x192" href="/favicon-192.png">
-<link rel="icon"             type="image/png" sizes="512x512" href="/favicon-512.png">
-<link rel="icon"             type="image/svg+xml"  href="/logo.svg">
-<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
-<link rel="mask-icon"        href="/logo.svg" color="#3d1228">
-<link rel="shortcut icon"    type="image/png" href="/favicon-32.png">
-<link rel="manifest"         href="/site.webmanifest">
-
-<meta name="theme-color" content="#fdf2f6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#241019"  media="(prefers-color-scheme: dark)">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Saniya Farooqui">
-<meta name="format-detection" content="telephone=no">
-
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-GHS85ETTRD"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-GHS85ETTRD', { send_page_view: true });
-</script>
+<meta name="description" content="Articles by Saniya Farooqui on building InstantSellMart, KisanX with MERN and React Native, PHP vs MERN stack trade-offs, JWT and OTP authentication, and life as a B.Sc. IT student in Mumbai." />
+<meta name="author" content="Saniya Farooqui" />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+<link rel="canonical" href="https://www.saniya.me/blog/" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="icon" type="image/svg+xml" href="/logo.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/css/editorial-pink.css?v=1.3" />
 </head>
 <body>
-
-<nav id="mainNav">
-  <div class="nav-bar">
-    <a href="/" class="nav-brand">
-      <img src="/logo.svg" alt="Saniya Farooqui Logo" width="44" height="44" style="border-radius:10px;display:block;">
-    </a>
-    <ul id="navLinks" class="nav-links-desktop">
-      <li><a href="/">Home</a></li>
-      <li><a href="/#profile">About</a></li>
-      <li><a href="/#skills">Skills</a></li>
-      <li><a href="/#projects">Projects</a></li>
-      <li><a href="/services/">Services</a></li>
-      <li><a href="/blog/" class="active">Blog</a></li>
-      <li><a href="/#experience">Experience</a></li>
-      <li><a href="/#certifications">Certifications</a></li>
-      <li><a href="/#contact">Contact</a></li>
-    </ul>
-    <div class="nav-right-actions">
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
-        <span class="icon-moon">&#9789;</span><span class="icon-sun">&#9728;&#65039;</span>
-      </button>
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
   </div>
 
-  <div id="navOverlay">
-    <div class="overlay-inner">
-      <ul class="overlay-links">
-        <li><a href="/"                class="ov-link"><span class="ov-num">01</span><span>Home</span></a></li>
-        <li><a href="/#profile"         class="ov-link"><span class="ov-num">02</span><span>About &amp; Profile</span></a></li>
-        <li><a href="/#skills"          class="ov-link"><span class="ov-num">03</span><span>Skills &amp; Stack</span></a></li>
-        <li><a href="/#projects"        class="ov-link"><span class="ov-num">04</span><span>Projects &amp; Work</span></a></li>
-        <li><a href="/services/"        class="ov-link"><span class="ov-num">05</span><span>Services I Offer</span></a></li>
-        <li><a href="/blog/"           class="ov-link active"><span class="ov-num">06</span><span>Blog Articles</span></a></li>
-        <li><a href="/#certifications"  class="ov-link"><span class="ov-num">07</span><span>Certifications</span></a></li>
-        <li><a href="/#contact"         class="ov-link"><span class="ov-num">08</span><span>Contact &amp; Hire</span></a></li>
-      </ul>
-      <div class="ov-theme-row">
-        <span class="ov-theme-label">Theme</span>
-        <button class="theme-toggle" id="themeToggleOverlay" type="button" aria-label="Toggle dark mode">
-          <span class="icon-moon">&#9789;</span><span class="icon-sun">&#9728;&#65039;</span>
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="/" class="brand-logo" aria-label="Saniya Farooqui Home">
+        <img src="/assets/images/sf-logo.webp" alt="Saniya Farooqui SF Logo" class="brand-logo-img" width="60" height="44" />
+      </a>
+      <span class="nav-divider" aria-hidden="true"></span>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="/" class="nav-link">HOME</a>
+        <a href="/#about" class="nav-link">ABOUT</a>
+        <a href="/#skills" class="nav-link">SKILLS</a>
+        <a href="/#projects" class="nav-link">PROJECTS</a>
+        <a href="/services/" class="nav-link">SERVICES</a>
+        <a href="/blog/" class="nav-link active">BLOG</a>
+        <a href="/#experience" class="nav-link">EXPERIENCE</a>
+        <a href="/#certifications" class="nav-link">CERTIFICATIONS</a>
+        <a href="/#achievements" class="nav-link">ACHIEVEMENTS</a>
+        <a href="/#contact" class="nav-link">CONTACT</a>
+        <div class="mobile-menu-footer">
+          <div class="mobile-menu-connect-title">Let’s Connect ♡</div>
+          <div class="mobile-menu-contact-row">
+            <a href="https://wa.me/917666886033" target="_blank" rel="noopener" class="mobile-contact-chip primary">💬 WhatsApp</a>
+            <a href="mailto:saniya122400@gmail.com" class="mobile-contact-chip">✉ Email</a>
+            <a href="https://github.com/Saniya1207" target="_blank" rel="noopener" class="mobile-contact-chip">GitHub</a>
+            <a href="https://www.linkedin.com/in/saniya-farooqui-dev/" target="_blank" rel="noopener" class="mobile-contact-chip">LinkedIn</a>
+            <a href="/RESUME.pdf" download class="mobile-contact-chip">📄 Resume</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="nav-right">
+        <a href="/#contact" class="availability-pill">
+          <span class="status-dot"></span>
+          <span>Available for Work</span>
+          <span class="pill-sparkle">✦</span>
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
         </button>
       </div>
-
-      <div class="ov-socials">
-        <a href="https://github.com/Saniya1207" target="_blank" class="ov-social">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-          GitHub
-        </a>
-        <a href="https://www.linkedin.com/in/saniya-farooqui-dev/" target="_blank" class="ov-social">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          LinkedIn
-        </a>
-        <a href="https://wa.me/917666886033" target="_blank" class="ov-social">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-          WhatsApp
-        </a>
-        <a href="mailto:saniya122400@gmail.com" class="ov-social">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          Email
-        </a>
-      </div>
-
     </div>
-  </div>
-</nav>
+  </header>
 
-<div class="breadcrumb-bar">
-  <ol>
-    <li><a href="/">Home</a></li>
-    <li aria-current="page">Blog</li>
-  </ol>
-</div>
-<section class="page-head">
-  <div class="grid-bg" style="opacity:0.3"></div>
-  <p class="page-kicker">ENGINEERING &amp; ARCHITECTURE NOTES</p>
-  <h1>DEVELOPER BLOG</h1>
-  <p class="page-sub">In-depth technical writeups on InstantSellMart's reverse-commerce architecture, taking KisanX from PHP to production MERN/React Native, JWT authentication, fintech integrations, and real-world full-stack engineering.</p>
-</section>
-
-<section class="subpage-section">
-  <div class="subpage-inner wide reveal">
-    <div class="blog-featured-grid">
-
-      <article class="blog-card-elevated reveal">
-        <div class="blog-card-meta">
-          <span class="blog-tag-pill">Case Study · Production Marketplace</span>
-          <span class="blog-read-time">⏱ 8 min read</span>
-        </div>
-        <h3 class="blog-card-heading">
-          <a href="/blog/how-we-built-instantsellmart/">How We Built InstantSellMart: High-Performance Appliance Resale &amp; Doorstep Logistics</a>
-        </h3>
-        <p class="blog-card-excerpt">The complete engineering breakdown behind InstantSellMart (instantsellmart.com) — architecting a resilient reverse-commerce backend with PHP 8.2 &amp; MySQL, automated RazorpayX digital payouts, Google Analytics 4 conversion tracking, and 2-hour doorstep logistics in Mumbai.</p>
-        <div class="blog-card-footer">
-          <span class="blog-author">By Saniya Farooqui &middot; Co-Built with <a href="https://aniketdubey.in" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;font-weight:600;">Aniket Dubey</a></span>
-          <a href="/blog/how-we-built-instantsellmart/" class="blog-link-arrow">Read Article →</a>
-        </div>
-      </article>
-
-      <article class="blog-card-elevated reveal">
-        <div class="blog-card-meta">
-          <span class="blog-tag-pill">Case Study · Avishkar</span>
-          <span class="blog-read-time">⏱ 7 min read</span>
-        </div>
-        <h3 class="blog-card-heading">
-          <a href="/blog/how-i-built-kisanx/">How I Built KisanX Using MERN Stack and React Native</a>
-        </h3>
-        <p class="blog-card-excerpt">The complete technical decisions, architecture trade-offs, and database schema behind taking KisanX from an initial PHP prototype to a production MERN + React Native mobile ecosystem presented at Mumbai University's Avishkar convention.</p>
-        <div class="blog-card-footer">
-          <span class="blog-author">By Saniya Farooqui &middot; Co-Founded with <a href="https://aniketdubey.in" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;font-weight:600;">Aniket Dubey</a></span>
-          <a href="/blog/how-i-built-kisanx/" class="blog-link-arrow">Read Article →</a>
-        </div>
-      </article>
-
-      <article class="blog-card-elevated reveal" style="transition-delay:0.1s">
-        <div class="blog-card-meta">
-          <span class="blog-tag-pill">Architecture</span>
-          <span class="blog-read-time">⏱ 5 min read</span>
-        </div>
-        <h3 class="blog-card-heading">
-          <a href="/blog/php-vs-mern/">PHP vs MERN Stack: Lessons From Building Real Projects</a>
-        </h3>
-        <p class="blog-card-excerpt">What actually changes in architecture, state management, session handling, and API design when you transition from server-rendered PHP/MySQL to decoupled MERN single-page applications.</p>
-        <div class="blog-card-footer">
-          <span class="blog-author">By Saniya Farooqui</span>
-          <a href="/blog/php-vs-mern/" class="blog-link-arrow">Read Article →</a>
-        </div>
-      </article>
-
-      <article class="blog-card-elevated reveal" style="transition-delay:0.15s">
-        <div class="blog-card-meta">
-          <span class="blog-tag-pill">Mobile &amp; Security</span>
-          <span class="blog-read-time">⏱ 6 min read</span>
-        </div>
-        <h3 class="blog-card-heading">
-          <a href="/blog/react-native-jwt-otp/">React Native JWT Authentication with OTP Verification</a>
-        </h3>
-        <p class="blog-card-excerpt">A production blueprint for handling secure token storage via Expo SecureStore, automatic token refreshing, and SMS OTP verification flows in React Native mobile apps.</p>
-        <div class="blog-card-footer">
-          <span class="blog-author">By Saniya Farooqui</span>
-          <a href="/blog/react-native-jwt-otp/" class="blog-link-arrow">Read Article →</a>
-        </div>
-      </article>
-
-      <article class="blog-card-elevated reveal" style="transition-delay:0.2s">
-        <div class="blog-card-meta">
-          <span class="blog-tag-pill">Engineering Review</span>
-          <span class="blog-read-time">⏱ 6 min read</span>
-        </div>
-        <h3 class="blog-card-heading">
-          <a href="/blog/top-fullstack-projects/">Top Full Stack Projects Built by Saniya Farooqui</a>
-        </h3>
-        <p class="blog-card-excerpt">An architectural walkthrough of KisanX, Nidhi Pharmaceuticals, The Capital Home, and Vastu Properties — what each commercial and research project taught me about choosing the right stack.</p>
-        <div class="blog-card-footer">
-          <span class="blog-author">By Saniya Farooqui</span>
-          <a href="/blog/top-fullstack-projects/" class="blog-link-arrow">Read Article →</a>
-        </div>
-      </article>
-
-      <article class="blog-card-elevated reveal" style="transition-delay:0.25s">
-        <div class="blog-card-meta">
-          <span class="blog-tag-pill">Career &amp; Growth</span>
-          <span class="blog-read-time">⏱ 4 min read</span>
-        </div>
-        <h3 class="blog-card-heading">
-          <a href="/blog/full-stack-journey/">My Journey as a B.Sc IT Student and Full Stack Developer</a>
-        </h3>
-        <p class="blog-card-excerpt">Balancing academic excellence (FY 8.73, SY 8.30, Sem V 8.23) with shipping real production code, 5 IIT Bombay certifications, client projects, and university research conventions.</p>
-        <div class="blog-card-footer">
-          <span class="blog-author">By Saniya Farooqui</span>
-          <a href="/blog/full-stack-journey/" class="blog-link-arrow">Read Article →</a>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-
-<footer>
-  <div class="footer-grid"></div>
-  <div class="footer-glow"></div>
-
-  <div class="footer-inner">
-    <div class="footer-top">
-
-      <div class="footer-brand-block">
-      <div class="footer-name"><span>S</span>ANIYA<br><span>F</span>AROOQUI</div>
-      <div class="footer-tagline">Full-Stack Developer &nbsp;&middot;&nbsp; MERN &nbsp;&middot;&nbsp; React Native &nbsp;&middot;&nbsp; Open to Opportunities</div>
+  <main>
+    <section class="section" style="padding-top:52px;padding-bottom:28px;">
+      <div class="container">
+        <div class="eyebrow">✦ ENGINEERING &amp; ARCHITECTURE NOTES ✦</div>
+        <h1 class="section-title" style="font-size:clamp(2.4rem,4.4vw,3.6rem);">Developer Blog <span class="heart">♡</span></h1>
+        <p class="section-body" style="max-width:680px;margin-bottom:0;">
+          In-depth technical writeups on InstantSellMart's reverse-commerce architecture, taking KisanX from PHP to production MERN/React Native, JWT authentication, fintech integrations, and real-world full-stack engineering.
+        </p>
       </div>
+    </section>
 
-      <div class="footer-monogram">
-        <img src="/logo.svg" alt="Saniya Farooqui Logo" width="90" height="90" style="display:block;">
-      </div>
+    <section class="section" style="padding-top:20px;">
+      <div class="container">
+        <div class="projects-detailed-grid">
 
-      <div class="footer-links-block">
-        <div class="footer-links-label">Connect with me</div>
-        <div class="footer-socials">
-          <a href="https://github.com/Saniya1207" target="_blank" class="footer-social-btn" title="GitHub">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <a href="/blog/how-we-built-instantsellmart/" class="detailed-project-card" data-tilt-3d style="text-decoration:none;">
+            <div class="detailed-proj-thumb">
+              <span class="project-screen-badge">Case Study · 8 min read</span>
+              <img src="/assets/images/blog-instantsellmart.webp" alt="How We Built InstantSellMart" loading="lazy" decoding="async" />
+            </div>
+            <div class="detailed-proj-meta">
+              <h3>How We Built InstantSellMart: Appliance Resale &amp; Doorstep Logistics</h3>
+              <div class="detailed-proj-stack">PHP 8.2 · MySQL · RazorpayX · GA4</div>
+              <p class="detailed-proj-desc">Architecting a resilient reverse-commerce backend, automated RazorpayX payouts, GA4 telemetry, and 2-hour doorstep logistics in Mumbai.</p>
+            </div>
+            <div class="detailed-proj-actions">
+              <span class="btn btn-primary btn-sm">Read Article →</span>
+            </div>
           </a>
-          <a href="https://www.linkedin.com/in/saniya-farooqui-dev/" target="_blank" class="footer-social-btn" title="LinkedIn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+
+          <a href="/blog/how-i-built-kisanx/" class="detailed-project-card" data-tilt-3d style="text-decoration:none;">
+            <div class="detailed-proj-thumb">
+              <span class="project-screen-badge">Avishkar · 7 min read</span>
+              <img src="/assets/images/blog-kisanx-app.webp" alt="How I Built KisanX" loading="lazy" decoding="async" />
+            </div>
+            <div class="detailed-proj-meta">
+              <h3>How I Built KisanX Using MERN Stack and React Native</h3>
+              <div class="detailed-proj-stack">MERN · React Native · PHP/MySQL</div>
+              <p class="detailed-proj-desc">Technical decisions, architecture trade-offs, and database schema behind taking KisanX from PHP prototype to production mobile ecosystem.</p>
+            </div>
+            <div class="detailed-proj-actions">
+              <span class="btn btn-primary btn-sm">Read Article →</span>
+            </div>
           </a>
-          <a href="https://wa.me/917666886033" target="_blank" class="footer-social-btn" title="WhatsApp">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+
+          <a href="/blog/php-vs-mern/" class="detailed-project-card" data-tilt-3d style="text-decoration:none;">
+            <div class="detailed-proj-thumb">
+              <span class="project-screen-badge">Architecture · 5 min read</span>
+              <img src="/assets/images/blog-php-mern.webp" alt="PHP vs MERN Stack" loading="lazy" decoding="async" />
+            </div>
+            <div class="detailed-proj-meta">
+              <h3>PHP vs MERN Stack: Lessons From Building Real Projects</h3>
+              <div class="detailed-proj-stack">Backend · State · API Design</div>
+              <p class="detailed-proj-desc">What actually changes in architecture, state management, session handling, and API design when transitioning from PHP/MySQL to MERN.</p>
+            </div>
+            <div class="detailed-proj-actions">
+              <span class="btn btn-primary btn-sm">Read Article →</span>
+            </div>
           </a>
-          <a href="mailto:saniya122400@gmail.com" class="footer-social-btn" title="Email">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+
+          <a href="/blog/react-native-jwt-otp/" class="detailed-project-card" data-tilt-3d style="text-decoration:none;">
+            <div class="detailed-proj-thumb">
+              <span class="project-screen-badge">Mobile &amp; Security · 6 min read</span>
+              <img src="/assets/images/blog-rn-jwt.webp" alt="React Native JWT Authentication" loading="lazy" decoding="async" />
+            </div>
+            <div class="detailed-proj-meta">
+              <h3>React Native JWT Authentication with OTP Verification</h3>
+              <div class="detailed-proj-stack">Expo SecureStore · JWT · OTP</div>
+              <p class="detailed-proj-desc">A production blueprint for secure token storage via Expo SecureStore, automatic token refreshing, and SMS OTP flows in React Native.</p>
+            </div>
+            <div class="detailed-proj-actions">
+              <span class="btn btn-primary btn-sm">Read Article →</span>
+            </div>
           </a>
+
+          <a href="/blog/top-fullstack-projects/" class="detailed-project-card" data-tilt-3d style="text-decoration:none;">
+            <div class="detailed-proj-thumb">
+              <span class="project-screen-badge">Engineering Review · 6 min read</span>
+              <img src="/assets/images/blog-fullstack.webp" alt="Top Full Stack Projects" loading="lazy" decoding="async" />
+            </div>
+            <div class="detailed-proj-meta">
+              <h3>Top Full Stack Projects Built by Saniya Farooqui</h3>
+              <div class="detailed-proj-stack">KisanX · Nidhi Pharma · Websites</div>
+              <p class="detailed-proj-desc">An architectural walkthrough of KisanX, Nidhi Pharmaceuticals, The Capital Home, and Vastu Properties — choosing the right stack.</p>
+            </div>
+            <div class="detailed-proj-actions">
+              <span class="btn btn-primary btn-sm">Read Article →</span>
+            </div>
+          </a>
+
+          <a href="/blog/full-stack-journey/" class="detailed-project-card" data-tilt-3d style="text-decoration:none;">
+            <div class="detailed-proj-thumb">
+              <span class="project-screen-badge">Career &amp; Growth · 4 min read</span>
+              <img src="/assets/images/about-desk.webp" alt="My Journey as a B.Sc IT Student" loading="lazy" decoding="async" />
+            </div>
+            <div class="detailed-proj-meta">
+              <h3>My Journey as a B.Sc IT Student and Full Stack Developer</h3>
+              <div class="detailed-proj-stack">GPA 8.23 · IIT Bombay · Clients</div>
+              <p class="detailed-proj-desc">Balancing academic excellence (FY 8.73, SY 8.30, Sem V 8.23) with shipping real production code, 5 IIT Bombay certs, and client work.</p>
+            </div>
+            <div class="detailed-proj-actions">
+              <span class="btn btn-primary btn-sm">Read Article →</span>
+            </div>
+          </a>
+
         </div>
       </div>
+    </section>
+  </main>
 
-    </div>
-
-    <!-- Quick Nav -->
-    <div class="footer-nav">
-      <a href="/">Home</a>
-      <a href="/#profile">About</a>
-      <a href="/#skills">Skills</a>
-      <a href="/#projects">Projects</a>
-      <a href="/blog/">Blog</a>
-      <a href="/#experience">Experience</a>
-      <a href="/#journey">Journey</a>
-      <a href="/#why-hire-me">Why Me</a>
-      <a href="/#certifications">Certifications</a>
-      <a href="/#contact">Contact</a>
-      <a href="/#faq">FAQ</a>
-    </div>
-
-    <div class="footer-bottom">
-      <div class="footer-copy">&copy; <span>2026</span> Saniya Farooqui &mdash; All rights reserved</div>
-      <div class="footer-status">
-        <span class="footer-dot"></span>
-        Open to opportunities
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <img src="/assets/images/sf-logo.webp" alt="Saniya Farooqui SF Logo" class="footer-logo-img" width="52" height="38" />
+        <span class="copyright">© 2026 Saniya Farooqui. All rights reserved.</span>
+      </div>
+      <div class="footer-right">
+        <span class="footer-tagline">Build. Innovate. Inspire. ♡</span>
       </div>
     </div>
+  </footer>
 
-  </div>
-</footer>
+  <button type="button" class="mobile-top-fab" id="mobileTopFab" aria-label="Scroll back to top">↑</button>
 
-<script src="/assets/js/site.js"></script>
+  <script src="/assets/js/editorial-pink.js" defer></script>
 </body>
 </html>

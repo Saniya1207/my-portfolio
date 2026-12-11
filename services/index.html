@@ -1,520 +1,295 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
-<script>
-  (function () {
-    try {
-      var saved = localStorage.getItem('theme');
-      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-    } catch (e) {}
-  })();
-</script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-
-<title>Services I Offer | Saniya Farooqui &mdash; Freelance Web &amp; App Developer</title>
-<meta name="description" content="Hire Saniya Farooqui for freelance web development, custom MERN/PHP web apps, e-commerce stores, React Native mobile apps, landing pages, and SEO in Mumbai &amp; remotely worldwide.">
-<meta name="author" content="Saniya Farooqui">
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-<meta name="language" content="en-IN">
-<meta name="geo.region" content="IN-MH">
-<meta name="geo.placename" content="Virar, Mumbai Metropolitan Region, Maharashtra, India">
-
-<link rel="canonical" href="https://www.saniya.me/services/">
-<link rel="alternate" hreflang="en" href="https://www.saniya.me/services/">
-<link rel="alternate" hreflang="en-in" href="https://www.saniya.me/services/">
-<link rel="alternate" hreflang="x-default" href="https://www.saniya.me/services/">
-
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://www.saniya.me/services/">
-<meta property="og:site_name" content="Saniya Farooqui &mdash; Portfolio">
-<meta property="og:title" content="Services I Offer | Saniya Farooqui &mdash; Freelance Web &amp; App Developer">
-<meta property="og:description" content="Custom business websites, full-stack MERN &amp; PHP web apps, e-commerce platforms, React Native apps, and SEO optimization.">
-<meta property="og:locale" content="en_IN">
-<meta property="og:image" content="https://www.saniya.me/og-image.jpg">
-
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Services I Offer | Saniya Farooqui">
-<meta name="twitter:description" content="Freelance full-stack web &amp; mobile app development services in Mumbai &amp; worldwide.">
-<meta name="twitter:image" content="https://www.saniya.me/og-image.jpg">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {"@type":"ListItem","position":1,"name":"Home","item":"https://www.saniya.me/"},
-    {"@type":"ListItem","position":2,"name":"Services","item":"https://www.saniya.me/services/"}
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "Saniya Farooqui — Freelance Web & App Development",
-  "url": "https://www.saniya.me/services/",
-  "areaServed": ["Mumbai", "Vasai-Virar", "Thane", "India", "Worldwide"],
-  "serviceType": [
-    "Custom Business Websites",
-    "Full-Stack Web Applications (MERN / PHP)",
-    "E-Commerce & Booking Platforms",
-    "React Native Mobile Apps",
-    "High-Converting Landing Pages",
-    "Website Redesign & Local SEO"
-  ]
-}
-</script>
-
-<link rel="dns-prefetch" href="https://fonts.googleapis.com">
-<link rel="dns-prefetch" href="https://fonts.gstatic.com">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,700;1,400&family=Special+Elite&family=Oswald:wght@400;600;700&family=Source+Serif+4:wght@300;400;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,700;1,400&family=Special+Elite&family=Oswald:wght@400;600;700&family=Source+Serif+4:wght@300;400;600&display=swap"></noscript>
-<link rel="stylesheet" href="/assets/css/style.css">
-
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
-<link rel="icon" type="image/svg+xml" href="/logo.svg">
-<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
-<link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#fdf2f6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#241019" media="(prefers-color-scheme: dark)">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Services I Offer | Saniya Farooqui — Freelance Web &amp; App Developer</title>
+<meta name="description" content="Hire Saniya Farooqui for freelance web development, custom MERN/PHP web apps, e-commerce stores, React Native mobile apps, landing pages, and SEO in Mumbai &amp; remotely worldwide." />
+<meta name="author" content="Saniya Farooqui" />
+<link rel="canonical" href="https://www.saniya.me/services/" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="icon" type="image/svg+xml" href="/logo.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/css/editorial-pink.css?v=1.3" />
 </head>
 <body>
-
-<div id="scrollProgress" aria-hidden="true"></div>
-
-<nav id="mainNav">
-  <div class="nav-bar">
-    <a href="/" class="nav-brand">
-      <img src="/logo.svg" alt="Saniya Farooqui Logo" width="34" height="34" style="border-radius:8px;display:block;">
-      <span class="nav-brand-text">Saniya Farooqui</span>
-    </a>
-    <ul id="navLinks" class="nav-links-desktop">
-      <li><a href="/">Home</a></li>
-      <li><a href="/#profile">About</a></li>
-      <li><a href="/#skills">Skills</a></li>
-      <li><a href="/#projects">Projects</a></li>
-      <li><a href="/services/" class="active">Services</a></li>
-      <li><a href="/blog/">Blog</a></li>
-      <li><a href="/#experience">Experience</a></li>
-      <li><a href="/#certifications">Certifications</a></li>
-      <li><a href="/#contact">Contact</a></li>
-    </ul>
-    <div class="nav-right-actions">
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
-        <span class="icon-moon">&#9789;</span><span class="icon-sun">&#9728;&#65039;</span>
-      </button>
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
   </div>
 
-  <div id="navOverlay">
-    <div class="overlay-inner">
-      <ul class="overlay-links">
-        <li><a href="/" class="ov-link"><span class="ov-num">01</span><span>Home</span></a></li>
-        <li><a href="/#profile" class="ov-link"><span class="ov-num">02</span><span>About &amp; Profile</span></a></li>
-        <li><a href="/#skills" class="ov-link"><span class="ov-num">03</span><span>Skills &amp; Stack</span></a></li>
-        <li><a href="/#projects" class="ov-link"><span class="ov-num">04</span><span>Projects &amp; Case Studies</span></a></li>
-        <li><a href="/services/" class="ov-link active"><span class="ov-num">05</span><span>Services I Offer</span></a></li>
-        <li><a href="/blog/" class="ov-link"><span class="ov-num">06</span><span>Blog Articles</span></a></li>
-        <li><a href="/#certifications" class="ov-link"><span class="ov-num">07</span><span>Certifications</span></a></li>
-        <li><a href="/#contact" class="ov-link"><span class="ov-num">08</span><span>Contact &amp; Hire</span></a></li>
-      </ul>
-      <div class="ov-theme-row">
-        <span class="ov-theme-label">Theme Mode</span>
-        <button class="theme-toggle" id="themeToggleOverlay" type="button" aria-label="Toggle dark mode">
-          <span class="icon-moon">&#9789;</span><span class="icon-sun">&#9728;&#65039;</span>
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="/" class="brand-logo" aria-label="Saniya Farooqui Home">
+        <img src="/assets/images/sf-logo.webp" alt="Saniya Farooqui SF Logo" class="brand-logo-img" width="60" height="44" />
+      </a>
+      <span class="nav-divider" aria-hidden="true"></span>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="/" class="nav-link">HOME</a>
+        <a href="/#about" class="nav-link">ABOUT</a>
+        <a href="/#skills" class="nav-link">SKILLS</a>
+        <a href="/#projects" class="nav-link">PROJECTS</a>
+        <a href="/services/" class="nav-link active">SERVICES</a>
+        <a href="/blog/" class="nav-link">BLOG</a>
+        <a href="/#experience" class="nav-link">EXPERIENCE</a>
+        <a href="/#certifications" class="nav-link">CERTIFICATIONS</a>
+        <a href="/#achievements" class="nav-link">ACHIEVEMENTS</a>
+        <a href="/#contact" class="nav-link">CONTACT</a>
+        <div class="mobile-menu-footer">
+          <div class="mobile-menu-connect-title">Let’s Connect ♡</div>
+          <div class="mobile-menu-contact-row">
+            <a href="https://wa.me/917666886033" target="_blank" rel="noopener" class="mobile-contact-chip primary">💬 WhatsApp</a>
+            <a href="mailto:saniya122400@gmail.com" class="mobile-contact-chip">✉ Email</a>
+            <a href="https://github.com/Saniya1207" target="_blank" rel="noopener" class="mobile-contact-chip">GitHub</a>
+            <a href="https://www.linkedin.com/in/saniya-farooqui-dev/" target="_blank" rel="noopener" class="mobile-contact-chip">LinkedIn</a>
+            <a href="/RESUME.pdf" download class="mobile-contact-chip">📄 Resume</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="nav-right">
+        <a href="#quote-builder" class="availability-pill">
+          <span class="status-dot"></span>
+          <span>Available for Work</span>
+          <span class="pill-sparkle">✦</span>
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
         </button>
       </div>
     </div>
-  </div>
-</nav>
+  </header>
 
-<main>
-  <!-- HERO -->
-  <section class="services-hero-section">
-    <canvas class="hero-3d-canvas" id="hero3dCanvas" aria-hidden="true"></canvas>
-    <div class="grid-bg" style="opacity:0.4;"></div>
-    <div class="services-hero-inner">
-      <div class="hero-availability-pill" data-tilt-3d>
-        <span class="avail-dot"></span>
-        <span>OPEN FOR FREELANCE PROJECTS &amp; INTERNSHIPS</span>
+  <main>
+    <!-- HERO -->
+    <section class="section" style="padding-top:54px;">
+      <div class="container split-layout">
+        <div class="section-left">
+          <div class="eyebrow">✦ WHAT I OFFER ✦</div>
+          <h1 class="section-title" style="font-size:clamp(2.5rem,4.4vw,3.8rem);">Services I Offer <span class="heart">♡</span></h1>
+          <div class="stack-pill" style="margin-bottom:16px;">FREELANCE WEB &amp; APP DEVELOPMENT &nbsp;•&nbsp; MUMBAI &amp; WORLDWIDE</div>
+          <p class="section-body">
+            From custom business websites to full-stack MERN/PHP platforms, e-commerce stores, and React Native mobile apps — shipped with 100% source code ownership and milestone-based delivery.
+          </p>
+          <div class="hero-actions" style="margin-bottom:0;">
+            <a href="#quote-builder" class="btn btn-primary">
+              <span>Build Project Scope</span>
+              <span class="btn-circle-arrow">→</span>
+            </a>
+            <a href="https://wa.me/917666886033?text=Hi%20Saniya%2C%20I%20visited%20your%20Services%20page%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="btn btn-outline">
+              <span>Chat on WhatsApp ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="services-grid" style="grid-template-columns:repeat(2,1fr);">
+          <div class="service-card" data-tilt-3d>
+            <div class="service-icon">🌐</div>
+            <h3>Custom Business Websites</h3>
+            <p>5–10 Days · Fast, mobile-first, SEO-ready websites with zero bloat.</p>
+          </div>
+          <div class="service-card" data-tilt-3d>
+            <div class="service-icon">⚙️</div>
+            <h3>Full-Stack Apps (MERN / PHP)</h3>
+            <p>2–5 Weeks · Auth, dashboards, REST APIs, MySQL/MongoDB/Firebase.</p>
+          </div>
+          <div class="service-card" data-tilt-3d>
+            <div class="service-icon">🛒</div>
+            <h3>E-Commerce &amp; Booking</h3>
+            <p>2–4 Weeks · Dynamic pricing, Razorpay/UPI, WhatsApp checkout &amp; admin.</p>
+          </div>
+          <div class="service-card" data-tilt-3d>
+            <div class="service-icon">📱</div>
+            <h3>React Native Mobile Apps</h3>
+            <p>3–6 Weeks · Cross-platform Android &amp; iOS apps with OTP/JWT auth.</p>
+          </div>
+          <div class="service-card" data-tilt-3d>
+            <div class="service-icon">🎯</div>
+            <h3>High-Converting Landing Pages</h3>
+            <p>3–5 Days · Lead-gen pages for startups, clinics &amp; real estate.</p>
+          </div>
+          <div class="service-card" data-tilt-3d>
+            <div class="service-icon">🚀</div>
+            <h3>Redesign &amp; Local SEO</h3>
+            <p>3–7 Days · Core Web Vitals, JSON-LD schema &amp; UI/UX refresh.</p>
+          </div>
+        </div>
       </div>
-      <h1 class="section-title" style="margin-top:16px;font-size:clamp(42px,6vw,74px);line-height:0.95;">SERVICES I OFFER</h1>
-      <div class="section-divider anim-draw"></div>
-      <p class="source-tag">CUSTOM WEBSITES &middot; FULL-STACK APPS &middot; E-COMMERCE &middot; REACT NATIVE &middot; MUMBAI &amp; REMOTE WORLDWIDE</p>
-      <p class="services-hero-lead">
-        Whether you need a high-converting business website, a full-stack SaaS or e-commerce platform, or a mobile app built from scratch &mdash; I ship production-ready software with 100% source code ownership, clean UI, and milestone-based delivery.
-      </p>
-      <div class="services-hero-actions">
-        <a href="#quote-builder" class="card-btn primary" style="font-size:12px;letter-spacing:1.5px;">Build Your Project Scope ↓</a>
-        <a href="/#projects" class="card-btn" style="font-size:12px;letter-spacing:1.5px;">See Live Client Work →</a>
-        <a href="https://wa.me/917666886033?text=Hi%20Saniya%2C%20I%20visited%20your%20Services%20page%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="card-btn" style="font-size:12px;letter-spacing:1.5px;">Chat on WhatsApp ↗</a>
+    </section>
+
+    <!-- CLIENT PROOF -->
+    <section class="section">
+      <div class="container split-layout">
+        <div class="section-left">
+          <div class="eyebrow">✦ LIVE IN PRODUCTION ✦</div>
+          <h2 class="section-title">Client Platforms<br/>Shipped <span class="heart">♡</span></h2>
+          <p class="section-body">
+            Real commercial platforms built for clients — inspect the first screen of each live deployment.
+          </p>
+          <a href="/#projects" class="btn btn-outline-soft">
+            <span>View project details</span>
+            <span class="btn-arrow-ne">↗</span>
+          </a>
+        </div>
+
+        <div class="projects-showcase" style="grid-template-columns:repeat(3,1fr);">
+          <a href="https://www.instantsellmart.com/" target="_blank" rel="noopener" class="project-card" data-tilt-3d style="text-decoration:none;">
+            <div class="project-mockup">
+              <span class="project-screen-badge">💼 Client Paid</span>
+              <img src="/assets/images/instantsellmart-home.webp" alt="InstantSellMart first screen" width="960" height="600" loading="lazy" decoding="async" class="project-screen-img" />
+            </div>
+            <div class="project-footer">
+              <div>
+                <h3>InstantSellMart</h3>
+                <p>PHP 8.2 · MySQL · RazorpayX</p>
+              </div>
+              <span class="project-arrow">↗</span>
+            </div>
+          </a>
+
+          <a href="https://nidhipharmaceutical.com/" target="_blank" rel="noopener" class="project-card" data-tilt-3d style="text-decoration:none;">
+            <div class="project-mockup">
+              <span class="project-screen-badge">💼 Client Paid</span>
+              <img src="/assets/images/nidhipharma-home.webp" alt="Nidhi Pharmaceuticals first screen" width="960" height="600" loading="lazy" decoding="async" class="project-screen-img" />
+            </div>
+            <div class="project-footer">
+              <div>
+                <h3>Nidhi Pharmaceuticals</h3>
+                <p>Firebase · Firestore · Security.js</p>
+              </div>
+              <span class="project-arrow">↗</span>
+            </div>
+          </a>
+
+          <a href="https://new-sitara-e2669.web.app/" target="_blank" rel="noopener" class="project-card" data-tilt-3d style="text-decoration:none;">
+            <div class="project-mockup">
+              <span class="project-screen-badge">💼 Client Paid</span>
+              <img src="/assets/images/newsitara-home.webp" alt="New Sitara Khata PWA first screen" width="960" height="600" loading="lazy" decoding="async" class="project-screen-img" />
+            </div>
+            <div class="project-footer">
+              <div>
+                <h3>New Sitara Khata PWA</h3>
+                <p>Firebase · Offline PWA · Chart.js</p>
+              </div>
+              <span class="project-arrow">↗</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE QUOTE BUILDER -->
+    <section id="quote-builder" class="section">
+      <div class="container">
+        <div class="quote-box">
+          <div class="eyebrow">✦ INTERACTIVE SCOPE BUILDER ✦</div>
+          <h2 class="section-title" style="margin-bottom:8px;">Start Your Project <span class="heart">♡</span></h2>
+          <p class="section-body" style="max-width:600px;">Select your project type, add-ons, and timeline below to send a tailored brief directly to my WhatsApp.</p>
+
+          <div style="display:grid;gap:18px;margin-bottom:24px;">
+            <div>
+              <strong style="font-size:0.82rem;color:var(--plum);letter-spacing:0.06em;">1. PROJECT TYPE</strong>
+              <div class="quote-pills" id="quoteTypePills">
+                <button type="button" class="quote-pill active" data-value="Custom Business Website">Business Website</button>
+                <button type="button" class="quote-pill" data-value="Full-Stack Web App (MERN / PHP)">Full-Stack Web App</button>
+                <button type="button" class="quote-pill" data-value="E-Commerce / Booking Store">E-Commerce Store</button>
+                <button type="button" class="quote-pill" data-value="React Native Mobile App">Mobile App</button>
+                <button type="button" class="quote-pill" data-value="Landing Page / Redesign">Landing Page / Redesign</button>
+              </div>
+            </div>
+
+            <div>
+              <strong style="font-size:0.82rem;color:var(--plum);letter-spacing:0.06em;">2. KEY ADD-ONS (OPTIONAL)</strong>
+              <div class="quote-pills" id="quoteAddonPills">
+                <button type="button" class="quote-pill" data-value="Admin Dashboard">Admin Dashboard</button>
+                <button type="button" class="quote-pill" data-value="Razorpay / UPI Payments">Razorpay / UPI</button>
+                <button type="button" class="quote-pill" data-value="WhatsApp Lead / Order Flow">WhatsApp Integration</button>
+                <button type="button" class="quote-pill" data-value="Local SEO & Analytics">SEO &amp; Analytics</button>
+              </div>
+            </div>
+
+            <div>
+              <strong style="font-size:0.82rem;color:var(--plum);letter-spacing:0.06em;">3. TARGET TIMELINE</strong>
+              <div class="quote-pills" id="quoteTimePills">
+                <button type="button" class="quote-pill active" data-value="ASAP (1–2 Weeks)">ASAP (1–2 Weeks)</button>
+                <button type="button" class="quote-pill" data-value="2–4 Weeks">2–4 Weeks</button>
+                <button type="button" class="quote-pill" data-value="Long-Term / Retainer">Long-Term / Retainer</button>
+              </div>
+            </div>
+
+            <div>
+              <label for="quoteNotes" style="font-size:0.82rem;font-weight:700;color:var(--plum);letter-spacing:0.06em;">4. BRIEF NOTE (OPTIONAL)</label>
+              <input type="text" id="quoteNotes" class="quote-input" placeholder="e.g., Need a clinic booking site or MVP for my startup..." />
+            </div>
+          </div>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button type="button" id="sendQuoteWhatsApp" class="btn btn-primary">
+              <span>Send Scope on WhatsApp</span>
+              <span class="btn-circle-arrow">→</span>
+            </button>
+            <a href="mailto:saniya122400@gmail.com?subject=Freelance%20Project%20Inquiry" class="btn btn-outline">Email Instead ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <img src="/assets/images/sf-logo.webp" alt="Saniya Farooqui SF Logo" class="footer-logo-img" width="52" height="38" />
+        <span class="copyright">© 2026 Saniya Farooqui. All rights reserved.</span>
+      </div>
+      <div class="footer-right">
+        <span class="footer-tagline">Build. Innovate. Inspire. ♡</span>
       </div>
     </div>
-  </section>
+  </footer>
 
-  <!-- 6 CORE SERVICES -->
-  <section class="services-catalog-section">
-    <div class="grid-bg" style="opacity:0.25;"></div>
-    <div class="services-container">
-      <div class="services-section-head reveal">
-        <p class="source-tag" style="margin-bottom:4px;">END-TO-END PRODUCT ENGINEERING</p>
-        <h2 class="major-title" style="margin-bottom:0;">WHAT I CAN BUILD FOR YOU</h2>
-        <div class="section-divider anim-draw"></div>
-      </div>
+  <button type="button" class="mobile-top-fab" id="mobileTopFab" aria-label="Scroll back to top">↑</button>
 
-      <div class="services-grid-3d">
-        <!-- Service 1 -->
-        <article class="service-card-3d reveal" data-tilt-3d>
-          <div class="service-card-top depth-layer-1">
-            <span class="service-icon-3d">🌐</span>
-            <span class="service-timeline-pill">5–10 Days</span>
-          </div>
-          <h3 class="service-title-3d depth-layer-1">Custom Business Websites</h3>
-          <p class="service-desc-3d">Fast, mobile-first, SEO-structured websites for startups, clinics, agencies, and local businesses — zero template bloat.</p>
-          <ul class="service-deliverables">
-            <li>Responsive desktop, tablet &amp; mobile UI</li>
-            <li>WhatsApp / Contact lead capture</li>
-            <li>Technical SEO, OpenGraph &amp; Analytics</li>
-          </ul>
-          <div class="service-card-footer depth-layer-2">
-            <a href="https://wa.me/917666886033?text=Hi%20Saniya%2C%20I%20want%20a%20quote%20for%20a%20Custom%20Business%20Website." target="_blank" rel="noopener" class="card-btn primary" style="font-size:11px;">Request Quote ↗</a>
-          </div>
-        </article>
-
-        <!-- Service 2 -->
-        <article class="service-card-3d reveal" data-tilt-3d>
-          <div class="service-card-top depth-layer-1">
-            <span class="service-icon-3d">⚙️</span>
-            <span class="service-timeline-pill">2–5 Weeks</span>
-          </div>
-          <h3 class="service-title-3d depth-layer-1">Full-Stack Web Apps (MERN / PHP)</h3>
-          <p class="service-desc-3d">Custom portals, SaaS dashboards, and internal tools built with React, Node.js, Express, PHP 8.2, MySQL, MongoDB, or Firebase.</p>
-          <ul class="service-deliverables">
-            <li>Secure JWT / OTP / Role-based auth</li>
-            <li>REST APIs &amp; relational / NoSQL DBs</li>
-            <li>Admin control towers &amp; live webhooks</li>
-          </ul>
-          <div class="service-card-footer depth-layer-2">
-            <a href="https://wa.me/917666886033?text=Hi%20Saniya%2C%20I%20want%20a%20quote%20for%20a%20Full-Stack%20Web%20App." target="_blank" rel="noopener" class="card-btn primary" style="font-size:11px;">Request Quote ↗</a>
-          </div>
-        </article>
-
-        <!-- Service 3 -->
-        <article class="service-card-3d reveal" data-tilt-3d>
-          <div class="service-card-top depth-layer-1">
-            <span class="service-icon-3d">🛒</span>
-            <span class="service-timeline-pill">2–4 Weeks</span>
-          </div>
-          <h3 class="service-title-3d depth-layer-1">E-Commerce &amp; Booking Platforms</h3>
-          <p class="service-desc-3d">Complete online stores and reverse-commerce platforms with dynamic pricing, cart flows, Razorpay/UPI payouts, and order tracking.</p>
-          <ul class="service-deliverables">
-            <li>Tiered / dynamic pricing engines</li>
-            <li>Razorpay / UPI &amp; WhatsApp checkout</li>
-            <li>Real-time inventory &amp; order status</li>
-          </ul>
-          <div class="service-card-footer depth-layer-2">
-            <a href="https://wa.me/917666886033?text=Hi%20Saniya%2C%20I%20want%20a%20quote%20for%20an%20E-Commerce%20or%20Booking%20Platform." target="_blank" rel="noopener" class="card-btn primary" style="font-size:11px;">Request Quote ↗</a>
-          </div>
-        </article>
-
-        <!-- Service 4 -->
-        <article class="service-card-3d reveal" data-tilt-3d>
-          <div class="service-card-top depth-layer-1">
-            <span class="service-icon-3d">📱</span>
-            <span class="service-timeline-pill">3–6 Weeks</span>
-          </div>
-          <h3 class="service-title-3d depth-layer-1">React Native Mobile Apps</h3>
-          <p class="service-desc-3d">Cross-platform Android &amp; iOS apps with smooth navigation, OTP/JWT authentication, offline resilience, and API sync.</p>
-          <ul class="service-deliverables">
-            <li>Single codebase for Android &amp; iOS</li>
-            <li>Push notifications &amp; OTP flows</li>
-            <li>Backend API + database integration</li>
-          </ul>
-          <div class="service-card-footer depth-layer-2">
-            <a href="https://wa.me/917666886033?text=Hi%20Saniya%2C%20I%20want%20a%20quote%20for%20a%20React%20Native%20Mobile%20App." target="_blank" rel="noopener" class="card-btn primary" style="font-size:11px;">Request Quote ↗</a>
-          </div>
-        </article>
-
-        <!-- Service 5 -->
-        <article class="service-card-3d reveal" data-tilt-3d>
-          <div class="service-card-top depth-layer-1">
-            <span class="service-icon-3d">🎯</span>
-            <span class="service-timeline-pill">3–5 Days</span>
-          </div>
-          <h3 class="service-title-3d depth-layer-1">High-Converting Landing Pages</h3>
-          <p class="service-desc-3d">Focused, fast-loading campaign pages for real estate launches, coaching institutes, clinics, and D2C product drops.</p>
-          <ul class="service-deliverables">
-            <li>Interactive 3D/motion UI sections</li>
-            <li>Sub-second load &amp; Core Web Vitals</li>
-            <li>Direct WhatsApp &amp; email lead routing</li>
-          </ul>
-          <div class="service-card-footer depth-layer-2">
-            <a href="https://wa.me/917666886033?text=Hi%20Saniya%2C%20I%20want%20a%20quote%20for%20a%20High-Converting%20Landing%20Page." target="_blank" rel="noopener" class="card-btn primary" style="font-size:11px;">Request Quote ↗</a>
-          </div>
-        </article>
-
-        <!-- Service 6 -->
-        <article class="service-card-3d reveal" data-tilt-3d>
-          <div class="service-card-top depth-layer-1">
-            <span class="service-icon-3d">🚀</span>
-            <span class="service-timeline-pill">3–7 Days</span>
-          </div>
-          <h3 class="service-title-3d depth-layer-1">Redesign, Speed &amp; Local SEO</h3>
-          <p class="service-desc-3d">Modernize outdated websites with a fresh UI/UX, mobile responsiveness, JSON-LD structured data, and search visibility.</p>
-          <ul class="service-deliverables">
-            <li>Core Web Vitals &amp; asset optimization</li>
-            <li>Schema.org JSON-LD &amp; sitemap setup</li>
-            <li>Accessibility &amp; mobile UX overhaul</li>
-          </ul>
-          <div class="service-card-footer depth-layer-2">
-            <a href="https://wa.me/917666886033?text=Hi%20Saniya%2C%20I%20want%20a%20quote%20for%20Website%20Redesign%20%26%20SEO." target="_blank" rel="noopener" class="card-btn primary" style="font-size:11px;">Request Quote ↗</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- LIVE CLIENT PROOF STRIP -->
-  <section class="services-proof-section">
-    <div class="grid-bg" style="opacity:0.3;"></div>
-    <div class="services-container">
-      <div class="services-section-head reveal">
-        <p class="source-tag" style="margin-bottom:4px;">SHIPPED &amp; LIVE IN PRODUCTION</p>
-        <h2 class="major-title" style="margin-bottom:0;">RECENT CLIENT PLATFORMS</h2>
-        <div class="section-divider anim-draw"></div>
-      </div>
-
-      <div class="client-proof-grid">
-        <div class="client-proof-card reveal" data-tilt-3d>
-          <div class="browser-3d-frame">
-            <div class="browser-3d-bar">
-              <div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div>
-              <span class="browser-3d-url">instantsellmart.com</span>
-            </div>
-            <div class="browser-3d-viewport">
-              <img src="/assets/images/instantsellmart-home.webp" alt="InstantSellMart first screen screenshot" width="960" height="600" loading="lazy" decoding="async">
-            </div>
-          </div>
-          <div class="client-proof-meta">
-            <span class="project-badge-pill">💼 Client Paid Project</span>
-            <h3>InstantSellMart</h3>
-            <p>Reverse-commerce appliance resale &amp; 2-hour doorstep pickup platform with PHP 8.2, MySQL &amp; RazorpayX payouts.</p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
-              <a href="https://www.instantsellmart.com/" target="_blank" rel="noopener" class="card-btn primary" style="font-size:11px;">Visit Live Site ↗</a>
-              <a href="/#projects" class="card-btn" style="font-size:11px;">Interactive 3D Case Study →</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="client-proof-card reveal" data-tilt-3d>
-          <div class="browser-3d-frame">
-            <div class="browser-3d-bar">
-              <div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div>
-              <span class="browser-3d-url">nidhipharmaceutical.com</span>
-            </div>
-            <div class="browser-3d-viewport">
-              <img src="/assets/images/nidhipharma-home.webp" alt="Nidhi Pharmaceuticals first screen screenshot" width="960" height="600" loading="lazy" decoding="async">
-            </div>
-          </div>
-          <div class="client-proof-meta">
-            <span class="project-badge-pill">💼 Client Paid Project</span>
-            <h3>Nidhi Pharmaceuticals</h3>
-            <p>International medicine marketplace with 20+ categories, tiered volume pricing, Firebase Firestore &amp; WhatsApp Express.</p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
-              <a href="https://nidhipharmaceutical.com/" target="_blank" rel="noopener" class="card-btn primary" style="font-size:11px;">Visit Live Site ↗</a>
-              <a href="/#projects" class="card-btn" style="font-size:11px;">Interactive 3D Case Study →</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- HOW WE WORK (4 STEPS) -->
-  <section class="services-process-section">
-    <div class="services-container">
-      <div class="services-section-head reveal">
-        <p class="source-tag" style="margin-bottom:4px;">TRANSPARENT MILESTONE WORKFLOW</p>
-        <h2 class="major-title" style="margin-bottom:0;">HOW WE WORK TOGETHER</h2>
-        <div class="section-divider anim-draw"></div>
-      </div>
-      <div class="process-grid-3d">
-        <div class="process-step-3d reveal" data-tilt-3d>
-          <div class="process-num">01</div>
-          <h3>Discovery &amp; Scope</h3>
-          <p>We align on your goals, target audience, features, timeline, and a clear milestone quote within 24 hours.</p>
-        </div>
-        <div class="process-step-3d reveal" data-tilt-3d>
-          <div class="process-num">02</div>
-          <h3>UI &amp; Architecture</h3>
-          <p>I design the responsive layout, database schema, and API structure before writing production code.</p>
-        </div>
-        <div class="process-step-3d reveal" data-tilt-3d>
-          <div class="process-num">03</div>
-          <h3>Build &amp; Live Demos</h3>
-          <p>You get staging links at each milestone so you can test features on desktop and mobile in real time.</p>
-        </div>
-        <div class="process-step-3d reveal" data-tilt-3d>
-          <div class="process-num">04</div>
-          <h3>Launch &amp; Handover</h3>
-          <p>Deployment, SSL, SEO/Analytics setup, 100% source code ownership, and post-launch support.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- INTERACTIVE QUOTE BUILDER -->
-  <section id="quote-builder" class="services-quote-section">
-    <div class="grid-bg" style="opacity:0.3;"></div>
-    <div class="services-container">
-      <div class="quote-box-3d reveal" data-tilt-3d>
-        <div class="quote-box-header">
-          <p class="source-tag" style="margin-bottom:4px;">INTERACTIVE SCOPE BUILDER</p>
-          <h2 class="major-title" style="margin-bottom:6px;">START YOUR PROJECT</h2>
-          <p style="font-family:'Source Serif 4',serif;font-size:14px;color:var(--text-light);font-weight:300;">Select what you need below and send your tailored brief directly to my WhatsApp or Email.</p>
-        </div>
-
-        <div class="quote-builder-grid">
-          <div class="quote-field">
-            <label class="quote-label">1. Project Type</label>
-            <div class="quote-pills" id="quoteTypePills">
-              <button type="button" class="quote-pill active" data-value="Custom Business Website">Business Website</button>
-              <button type="button" class="quote-pill" data-value="Full-Stack Web App (MERN / PHP)">Full-Stack Web App</button>
-              <button type="button" class="quote-pill" data-value="E-Commerce / Booking Store">E-Commerce Store</button>
-              <button type="button" class="quote-pill" data-value="React Native Mobile App">Mobile App</button>
-              <button type="button" class="quote-pill" data-value="Landing Page / Redesign">Landing Page / Redesign</button>
-            </div>
-          </div>
-
-          <div class="quote-field">
-            <label class="quote-label">2. Key Add-Ons (Select any)</label>
-            <div class="quote-pills" id="quoteAddonPills">
-              <button type="button" class="quote-pill multi" data-value="Admin Dashboard">Admin Dashboard</button>
-              <button type="button" class="quote-pill multi" data-value="Razorpay / UPI Payments">Razorpay / UPI</button>
-              <button type="button" class="quote-pill multi" data-value="WhatsApp Order / Lead Flow">WhatsApp Integration</button>
-              <button type="button" class="quote-pill multi" data-value="Local SEO &amp; Analytics">SEO &amp; Analytics</button>
-              <button type="button" class="quote-pill multi" data-value="3D Interactive UI">3D Interactive UI</button>
-            </div>
-          </div>
-
-          <div class="quote-field">
-            <label class="quote-label">3. Target Timeline</label>
-            <div class="quote-pills" id="quoteTimePills">
-              <button type="button" class="quote-pill active" data-value="ASAP (1–2 Weeks)">ASAP (1–2 Weeks)</button>
-              <button type="button" class="quote-pill" data-value="Flexible (2–4 Weeks)">2–4 Weeks</button>
-              <button type="button" class="quote-pill" data-value="Long-Term / Internship / Retainer">Long-Term / Retainer</button>
-            </div>
-          </div>
-
-          <div class="quote-field">
-            <label class="quote-label" for="quoteNotes">4. Brief Note (Optional)</label>
-            <input type="text" id="quoteNotes" class="quote-input" placeholder="e.g., Need a clinic booking site or MVP for my startup...">
-          </div>
-        </div>
-
-        <div class="quote-actions">
-          <button type="button" id="sendQuoteWhatsApp" class="card-btn primary" style="font-size:12px;letter-spacing:1.5px;">📲 Send Scope on WhatsApp →</button>
-          <a href="mailto:saniya122400@gmail.com?subject=Freelance%20Project%20Inquiry" class="card-btn" style="font-size:12px;letter-spacing:1.5px;">✉️ Email Instead</a>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="footer-grid"></div>
-  <div class="footer-glow"></div>
-  <div class="footer-inner">
-    <div class="footer-top">
-      <div class="footer-brand-block">
-        <div class="footer-name"><span>S</span>ANIYA<br><span>F</span>AROOQUI</div>
-        <div class="footer-tagline">Freelance Full-Stack Developer &nbsp;&middot;&nbsp; MERN &nbsp;&middot;&nbsp; React Native &nbsp;&middot;&nbsp; Open for Projects &amp; Internships</div>
-      </div>
-      <div class="footer-monogram">
-        <img src="/logo.svg" alt="Saniya Farooqui Logo" width="90" height="90" style="display:block;">
-      </div>
-      <div class="footer-links-block">
-        <div class="footer-links-label">Connect with me</div>
-        <div class="footer-socials">
-          <a href="https://github.com/Saniya1207" target="_blank" class="footer-social-btn" title="GitHub">GH</a>
-          <a href="https://www.linkedin.com/in/saniya-farooqui-dev/" target="_blank" class="footer-social-btn" title="LinkedIn">in</a>
-          <a href="https://wa.me/917666886033" target="_blank" class="footer-social-btn" title="WhatsApp">WA</a>
-          <a href="mailto:saniya122400@gmail.com" class="footer-social-btn" title="Email">@</a>
-        </div>
-      </div>
-    </div>
-    <div class="footer-nav">
-      <a href="/">Home</a>
-      <a href="/#profile">About</a>
-      <a href="/#skills">Skills</a>
-      <a href="/#projects">Projects</a>
-      <a href="/services/">Services</a>
-      <a href="/blog/">Blog</a>
-      <a href="/#experience">Experience</a>
-      <a href="/#certifications">Certifications</a>
-      <a href="/#contact">Contact</a>
-    </div>
-    <div class="footer-bottom">
-      <div class="footer-copy">&copy; <span>2026</span> Saniya Farooqui &mdash; All rights reserved</div>
-      <div class="footer-status">
-        <span class="footer-dot"></span>
-        Open for Freelance Projects &amp; Internships
-      </div>
-    </div>
-  </div>
-</footer>
-
-<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
-
-<script src="/assets/js/site.js" defer></script>
-<script src="/assets/js/3d-interactive.js" defer></script>
-<script>
-(function () {
-  var typePills = document.querySelectorAll('#quoteTypePills .quote-pill');
-  var timePills = document.querySelectorAll('#quoteTimePills .quote-pill');
-  var addonPills = document.querySelectorAll('#quoteAddonPills .quote-pill');
-
-  function bindSingle(group) {
-    group.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        group.forEach(function (b) { b.classList.remove('active'); });
-        btn.classList.add('active');
+  <script src="/assets/js/editorial-pink.js" defer></script>
+  <script>
+    (function () {
+      var typePills = document.querySelectorAll("#quoteTypePills .quote-pill");
+      var timePills = document.querySelectorAll("#quoteTimePills .quote-pill");
+      var addonPills = document.querySelectorAll("#quoteAddonPills .quote-pill");
+      function bindSingle(group) {
+        group.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            group.forEach(function (b) { b.classList.remove("active"); });
+            btn.classList.add("active");
+          });
+        });
+      }
+      bindSingle(typePills);
+      bindSingle(timePills);
+      addonPills.forEach(function (btn) {
+        btn.addEventListener("click", function () { btn.classList.toggle("active"); });
       });
-    });
-  }
-  bindSingle(typePills);
-  bindSingle(timePills);
-  addonPills.forEach(function (btn) {
-    btn.addEventListener('click', function () { btn.classList.toggle('active'); });
-  });
-
-  var sendBtn = document.getElementById('sendQuoteWhatsApp');
-  if (sendBtn) {
-    sendBtn.addEventListener('click', function () {
-      var activeType = document.querySelector('#quoteTypePills .quote-pill.active');
-      var activeTime = document.querySelector('#quoteTimePills .quote-pill.active');
-      var addons = Array.from(document.querySelectorAll('#quoteAddonPills .quote-pill.active')).map(function (b) {
-        return b.dataset.value;
-      });
-      var notes = (document.getElementById('quoteNotes') || {}).value || '';
-      var msg =
-        "Hi Saniya! I'd like to discuss a freelance project:\n\n" +
-        "• Project Type: " + (activeType ? activeType.dataset.value : 'Custom Website') + "\n" +
-        "• Add-Ons: " + (addons.length ? addons.join(', ') : 'None selected') + "\n" +
-        "• Timeline: " + (activeTime ? activeTime.dataset.value : 'Flexible') +
-        (notes.trim() ? "\n• Notes: " + notes.trim() : '');
-      window.open('https://wa.me/917666886033?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-    });
-  }
-})();
-</script>
+      var sendBtn = document.getElementById("sendQuoteWhatsApp");
+      if (sendBtn) {
+        sendBtn.addEventListener("click", function () {
+          var activeType = document.querySelector("#quoteTypePills .quote-pill.active");
+          var activeTime = document.querySelector("#quoteTimePills .quote-pill.active");
+          var addons = Array.from(document.querySelectorAll("#quoteAddonPills .quote-pill.active")).map(function (b) { return b.dataset.value; });
+          var notes = (document.getElementById("quoteNotes") || {}).value || "";
+          var msg =
+            "Hi Saniya! I'd like to discuss a freelance project:\n\n" +
+            "• Project Type: " + (activeType ? activeType.dataset.value : "Custom Website") + "\n" +
+            "• Add-Ons: " + (addons.length ? addons.join(", ") : "None selected") + "\n" +
+            "• Timeline: " + (activeTime ? activeTime.dataset.value : "Flexible") +
+            (notes.trim() ? "\n• Notes: " + notes.trim() : "");
+          window.open("https://wa.me/917666886033?text=" + encodeURIComponent(msg), "_blank", "noopener");
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

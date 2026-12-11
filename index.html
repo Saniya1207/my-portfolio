@@ -550,2583 +550,810 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Google Fonts loaded asynchronously to eliminate render blocking -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,700;1,400&family=Special+Elite&family=Oswald:wght@400;600;700&family=Source+Serif+4:wght@300;400;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,700;1,400&family=Special+Elite&family=Oswald:wght@400;600;700&family=Source+Serif+4:wght@300;400;600&display=swap"></noscript>
-<link rel="stylesheet" href="/assets/css/style.css?v=2.4">
-<style>
-  #navLinks,
-  .nav-links-desktop {
-    display: none !important;
-  }
-  #navOverlay {
-    display: none;
-  }
-  @media (min-width: 1024px) {
-    #navLinks,
-    .nav-links-desktop {
-      display: flex !important;
-      visibility: visible !important;
-      opacity: 1 !important;
-      position: static !important;
-      flex-wrap: nowrap !important;
-      white-space: nowrap !important;
-    }
-    .hamburger {
-      display: none !important;
-    }
-    #navOverlay {
-      display: none !important;
-    }
-  }
-  @media (max-width: 1023px) {
-    .hamburger {
-      display: flex !important;
-    }
-  }
-</style>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/css/editorial-pink.css?v=1.4">
 </head>
 <body>
-<div class="ambient-bg-wrapper" aria-hidden="true">
-  <div class="ambient-orb ambient-orb-1"></div>
-  <div class="ambient-orb ambient-orb-2"></div>
-  <div class="ambient-orb ambient-orb-3"></div>
-  <div class="ambient-mouse-spotlight" id="ambientSpotlight"></div>
-</div>
-<div class="ambient-noise-layer" aria-hidden="true"></div>
-
-<div id="scrollProgress" aria-hidden="true"></div>
-<div class="custom-cursor-dot" id="cursorDot" aria-hidden="true"></div>
-<div class="custom-cursor-ring" id="cursorRing" aria-hidden="true"></div>
-
-<nav id="mainNav">
-  <div class="nav-bar">
-    <a href="#home" class="nav-brand">
-      <img src="/logo.svg" alt="Saniya Farooqui Logo" width="34" height="34" style="border-radius:8px;display:block;">
-      <span class="nav-brand-text">Saniya Farooqui</span>
-    </a>
-    <ul id="navLinks" class="nav-links-desktop">
-      <li><a href="#home" class="active">Home</a></li>
-      <li><a href="#profile">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="/services/">Services</a></li>
-      <li><a href="/blog/">Blog</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#certifications">Certifications</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <div class="nav-right-actions">
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
-        <span class="icon-moon">&#9789;</span><span class="icon-sun">&#9728;&#65039;</span>
-      </button>
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
   </div>
 
-  <!-- Mobile dropdown menu -->
-  <div id="navOverlay">
-    <div class="overlay-inner">
-      <ul class="overlay-links">
-        <li><a href="#home"            class="ov-link"><span class="ov-num">01</span><span>Home</span></a></li>
-        <li><a href="#profile"         class="ov-link"><span class="ov-num">02</span><span>About &amp; Profile</span></a></li>
-        <li><a href="#skills"          class="ov-link"><span class="ov-num">03</span><span>Skills &amp; Stack</span></a></li>
-        <li><a href="#projects"        class="ov-link"><span class="ov-num">04</span><span>Projects &amp; Case Studies</span></a></li>
-        <li><a href="/services/"       class="ov-link"><span class="ov-num">05</span><span>Services I Offer</span></a></li>
-        <li><a href="/blog/"           class="ov-link"><span class="ov-num">06</span><span>Blog Articles</span></a></li>
-        <li><a href="#certifications"  class="ov-link"><span class="ov-num">07</span><span>Certifications</span></a></li>
-        <li><a href="#contact"         class="ov-link"><span class="ov-num">08</span><span>Contact &amp; Hire</span></a></li>
-      </ul>
-      <div class="ov-theme-row">
-        <span class="ov-theme-label">Theme Mode</span>
-        <button class="theme-toggle" id="themeToggleOverlay" type="button" aria-label="Toggle dark mode">
-          <span class="icon-moon">&#9789;</span><span class="icon-sun">&#9728;&#65039;</span>
-        </button>
-      </div>
-      <div class="ov-socials">
-        <a href="https://github.com/Saniya1207" target="_blank" class="ov-social">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-          GitHub
-        </a>
-        <a href="https://www.linkedin.com/in/saniya-farooqui-dev/" target="_blank" class="ov-social">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          LinkedIn
-        </a>
-        <a href="https://wa.me/917666886033" target="_blank" class="ov-social" style="background:rgba(37,211,102,0.15); border-color:rgba(37,211,102,0.35); color:#25d366;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-          WhatsApp
-        </a>
-      </div>
-    </div>
-  </div>
-</nav>
-
-<section id="home">
-  <canvas class="hero-3d-canvas" id="hero3dCanvas" aria-hidden="true"></canvas>
-  <div class="grid-bg"></div>
-  <div class="hero-inner">
-    <div class="hero-sky"></div>
-
-    <div class="hero-left">
-      <div class="hero-availability-pill" data-tilt-3d>
-        <span class="avail-dot"></span>
-        <span>OPEN FOR FREELANCE PROJECTS &amp; INTERNSHIPS</span>
-      </div>
-      <h1 class="hero-name" id="heroName">SANIYA<br>FAROOQUI</h1>
-      <p class="hero-title hero-title-anim">Freelance Full-Stack Web &amp; App Developer &nbsp;·&nbsp; MERN Stack &nbsp;·&nbsp; React Native</p>
-      <p class="hero-bio" style="font-family:'Source Serif 4',serif;font-size:14px;line-height:1.75;color:var(--text-light);margin-top:18px;max-width:390px;font-weight:300;">I design and ship high-converting websites, SaaS dashboards, and full-stack web &amp; mobile apps for startups and businesses — from database to deployment.<br><strong style="font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:1px;color:var(--dark);font-weight:600;">2 Live Client Platforms Shipped &nbsp;·&nbsp; Co-Founder of KisanX &nbsp;·&nbsp; Open to Freelance &amp; Internships</strong></p>
-      <div class="hero-cta-btns" style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;">
-        <a href="#projects" class="card-btn primary" style="font-size:12px;letter-spacing:1.5px;">Explore 3D Projects ↓</a>
-        <a href="/services/" class="card-btn" style="font-size:12px;letter-spacing:1.5px;">Services I Offer →</a>
-        <a href="/RESUME.pdf" class="card-btn" style="font-size:12px;letter-spacing:1.5px;" download>Resume ↓</a>
-      </div>
-    </div>
-
-    <div class="hero-portrait reveal reveal-right">
-      <div class="portrait-placeholder">
-        <svg class="hero-graphic" viewBox="20 30 560 500" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive developer code editor illustration">
-  <defs>
-    <linearGradient id="heroGoldLine" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fdedf3"/>
-      <stop offset="100%" stop-color="#e8a0bb"/>
-    </linearGradient>
-
-    <linearGradient id="editorWindowBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1e0c18"/>
-      <stop offset="50%" stop-color="#150711"/>
-      <stop offset="100%" stop-color="#0d030a"/>
-    </linearGradient>
-
-    <linearGradient id="editorBorderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f472b6" stop-opacity="0.85"/>
-      <stop offset="50%" stop-color="#c084fc" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.75"/>
-    </linearGradient>
-
-    <linearGradient id="tabActiveBg" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#2a1222"/>
-      <stop offset="100%" stop-color="#1e0c18"/>
-    </linearGradient>
-
-    <filter id="heroWindowShadow" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="16" stdDeviation="22" flood-color="#3d1228" flood-opacity="0.6"/>
-    </filter>
-
-    <filter id="badgeGlow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.4"/>
-    </filter>
-  </defs>
-
-  <!-- 4 Corner framing ornaments snugly framing the code window -->
-  <g stroke="var(--dark)" stroke-width="2.5" stroke-linecap="round" opacity="0.6">
-    <path d="M52 70 V42 H82" fill="none"/>
-    <path d="M550 70 V42 H520" fill="none"/>
-    <path d="M52 468 V496 H82" fill="none"/>
-    <path d="M550 468 V496 H520" fill="none"/>
-  </g>
-
-  <!-- Decorative subtle developer symbols -->
-  <g font-family="'Oswald', sans-serif" font-weight="600" fill="var(--dark)" opacity="0.45">
-    <text x="46" y="108" font-size="16" letter-spacing="1">&lt;/&gt;</text>
-    <text x="540" y="105" font-size="16" letter-spacing="1">{ }</text>
-  </g>
-
-  <!-- MAIN PROMINENT CODE EDITOR WINDOW -->
-  <g transform="translate(300 270) rotate(-2) translate(-230 -180)" filter="url(#heroWindowShadow)">
-    <!-- Outer Window Frame -->
-    <rect x="0" y="0" width="460" height="360" rx="14" fill="url(#editorWindowBg)" stroke="url(#editorBorderGrad)" stroke-width="2"/>
-
-    <!-- Window Header / Titlebar -->
-    <rect x="0" y="0" width="460" height="40" rx="14" fill="#14060f"/>
-    <rect x="0" y="24" width="460" height="16" fill="#14060f"/>
-    <line x1="0" y1="40" x2="460" y2="40" stroke="rgba(244,114,182,0.18)" stroke-width="1"/>
-
-    <!-- Window Traffic Light Controls -->
-    <circle cx="20" cy="20" r="5.5" fill="#ff5f56"/>
-    <circle cx="36" cy="20" r="5.5" fill="#ffbd2e"/>
-    <circle cx="52" cy="20" r="5.5" fill="#27c93f"/>
-
-    <!-- ==================== TABS ==================== -->
-    <!-- Tab 1: KisanX (Active by default) -->
-    <g id="tabBtnKisanX" transform="translate(70, 7)" style="cursor:pointer; pointer-events:all;" onclick="switchHeroTab('kisanx')">
-      <rect id="tabBgKisanX" width="122" height="33" rx="6" fill="url(#tabActiveBg)" stroke="rgba(244,114,182,0.4)" stroke-width="1" pointer-events="all"/>
-      <rect id="tabLineKisanX" x="0" y="31" width="122" height="2" fill="#f472b6"/>
-      <text id="tabTextKisanX" x="14" y="21" font-family="'Fira Code', 'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#fdedf3" pointer-events="none">🌾 KisanX.tsx</text>
-    </g>
-
-    <!-- Tab 2: InstantSellMart (PHP) -->
-    <g id="tabBtnSellMart" transform="translate(198, 7)" style="cursor:pointer; pointer-events:all;" onclick="switchHeroTab('sellmart')">
-      <rect id="tabBgSellMart" width="128" height="33" rx="6" fill="rgba(255,255,255,0.001)" stroke="transparent" stroke-width="1" pointer-events="all"/>
-      <rect id="tabLineSellMart" x="0" y="31" width="128" height="2" fill="transparent"/>
-      <text id="tabTextSellMart" x="12" y="21" font-family="'Fira Code', 'JetBrains Mono', Consolas, monospace" font-size="10.5" fill="#e8a0bb" opacity="0.65" pointer-events="none">⚡ SellMart.php</text>
-    </g>
-
-    <!-- Tab 3: Nidhi Pharmaceuticals (JS/PHP) -->
-    <g id="tabBtnPharma" transform="translate(332, 7)" style="cursor:pointer; pointer-events:all;" onclick="switchHeroTab('pharma')">
-      <rect id="tabBgPharma" width="122" height="33" rx="6" fill="rgba(255,255,255,0.001)" stroke="transparent" stroke-width="1" pointer-events="all"/>
-      <rect id="tabLinePharma" x="0" y="31" width="122" height="2" fill="transparent"/>
-      <text id="tabTextPharma" x="12" y="21" font-family="'Fira Code', 'JetBrains Mono', Consolas, monospace" font-size="10.5" fill="#e8a0bb" opacity="0.55" pointer-events="none">💊 Pharma.js</text>
-    </g>
-
-    <!-- Gutter line -->
-    <line x1="38" y1="40" x2="38" y2="334" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
-
-    <!-- Gutter line numbers -->
-    <g font-family="'Fira Code', 'JetBrains Mono', Consolas, monospace" font-size="9.5" fill="#e8a0bb" opacity="0.35" text-anchor="end">
-      <text x="30" y="65">1</text>
-      <text x="30" y="88">2</text>
-      <text x="30" y="111">3</text>
-      <text x="30" y="134">4</text>
-      <text x="30" y="157">5</text>
-      <text x="30" y="180">6</text>
-      <text x="30" y="203">7</text>
-      <text x="30" y="226">8</text>
-      <text x="30" y="249">9</text>
-      <text x="30" y="272">10</text>
-      <text x="30" y="295">11</text>
-      <text x="30" y="318">12</text>
-    </g>
-
-    <!-- ==================== CODE SNIPPET 1: KISANX.TSX ==================== -->
-    <g id="codeKisanX" font-family="'Fira Code', 'JetBrains Mono', Consolas, monospace" font-size="10.5" letter-spacing="0.2">
-      <!-- Line 1 -->
-      <text x="48" y="65">
-        <tspan fill="#f472b6" font-weight="600">import</tspan>
-        <tspan fill="#fdf2f8"> { </tspan>
-        <tspan fill="#38bdf8">useState</tspan>
-        <tspan fill="#fdf2f8">, </tspan>
-        <tspan fill="#38bdf8">useEffect</tspan>
-        <tspan fill="#fdf2f8"> } </tspan>
-        <tspan fill="#f472b6" font-weight="600">from</tspan>
-        <tspan fill="#4ade80"> 'react'</tspan>
-        <tspan fill="#fdf2f8">;</tspan>
-      </text>
-
-      <!-- Line 2 -->
-      <text x="48" y="88">
-        <tspan fill="#f472b6" font-weight="600">import</tspan>
-        <tspan fill="#fdf2f8"> { </tspan>
-        <tspan fill="#38bdf8">View</tspan>
-        <tspan fill="#fdf2f8">, </tspan>
-        <tspan fill="#38bdf8">Text</tspan>
-        <tspan fill="#fdf2f8">, </tspan>
-        <tspan fill="#38bdf8">TouchableOpacity</tspan>
-        <tspan fill="#fdf2f8"> } </tspan>
-        <tspan fill="#f472b6" font-weight="600">from</tspan>
-        <tspan fill="#4ade80"> 'react-native'</tspan>
-        <tspan fill="#fdf2f8">;</tspan>
-      </text>
-
-      <!-- Line 3 -->
-      <text x="48" y="111" fill="#c084fc" font-style="italic" opacity="0.85">
-        // 🌾 KisanX: Direct Farmer Marketplace
-      </text>
-
-      <!-- Line 4 -->
-      <text x="48" y="134">
-        <tspan fill="#f472b6" font-weight="600">export const</tspan>
-        <tspan fill="#38bdf8"> ProduceCard</tspan>
-        <tspan fill="#f43f5e"> = </tspan>
-        <tspan fill="#fdf2f8">({ </tspan>
-        <tspan fill="#fbbf24">crop</tspan>
-        <tspan fill="#fdf2f8">, </tspan>
-        <tspan fill="#fbbf24">farmer</tspan>
-        <tspan fill="#fdf2f8"> }) =&gt; {</tspan>
-      </text>
-
-      <!-- Line 5 -->
-      <text x="64" y="157">
-        <tspan fill="#f472b6" font-weight="600">const</tspan>
-        <tspan fill="#fdf2f8"> [</tspan>
-        <tspan fill="#fbbf24">cartQty</tspan>
-        <tspan fill="#fdf2f8">, </tspan>
-        <tspan fill="#38bdf8">setCartQty</tspan>
-        <tspan fill="#fdf2f8">] = </tspan>
-        <tspan fill="#38bdf8">useState</tspan>
-        <tspan fill="#fdf2f8">(</tspan>
-        <tspan fill="#fbbf24">1</tspan>
-        <tspan fill="#fdf2f8">);</tspan>
-      </text>
-
-      <!-- Line 6 -->
-      <text x="64" y="180">
-        <tspan fill="#f472b6" font-weight="600">const</tspan>
-        <tspan fill="#38bdf8"> handleDirectOrder</tspan>
-        <tspan fill="#f43f5e"> = </tspan>
-        <tspan fill="#f472b6" font-weight="600">async</tspan>
-        <tspan fill="#fdf2f8"> () =&gt; {</tspan>
-      </text>
-
-      <!-- Line 7 -->
-      <text x="80" y="203">
-        <tspan fill="#f472b6" font-weight="600">await</tspan>
-        <tspan fill="#38bdf8"> api</tspan>
-        <tspan fill="#fdf2f8">.</tspan>
-        <tspan fill="#38bdf8">post</tspan>
-        <tspan fill="#fdf2f8">(</tspan>
-        <tspan fill="#4ade80">'/api/orders/direct'</tspan>
-        <tspan fill="#fdf2f8">, {</tspan>
-      </text>
-
-      <!-- Line 8 -->
-      <text x="96" y="226">
-        <tspan fill="#fbbf24">cropId</tspan>
-        <tspan fill="#fdf2f8">: crop.</tspan>
-        <tspan fill="#fbbf24">_id</tspan>
-        <tspan fill="#fdf2f8">, </tspan>
-        <tspan fill="#fbbf24">farmerUPI</tspan>
-        <tspan fill="#fdf2f8">: farmer.</tspan>
-        <tspan fill="#fbbf24">vpa</tspan>
-      </text>
-
-      <!-- Line 9 -->
-      <text x="80" y="249" fill="#fdf2f8">});</text>
-
-      <!-- Line 10 -->
-      <text x="64" y="272">
-        <tspan fill="#fdf2f8">};</tspan>
-      </text>
-
-      <!-- Line 11 -->
-      <text x="64" y="295">
-        <tspan fill="#f472b6" font-weight="600">return</tspan>
-        <tspan fill="#fdf2f8"> &lt;</tspan>
-        <tspan fill="#38bdf8">MarketView</tspan>
-        <tspan fill="#fbbf24"> crop</tspan>
-        <tspan fill="#fdf2f8">={crop} </tspan>
-        <tspan fill="#fbbf24">onBuy</tspan>
-        <tspan fill="#fdf2f8">={handleDirectOrder} /&gt;;</tspan>
-      </text>
-
-      <!-- Line 12 -->
-      <text x="48" y="318" fill="#fdf2f8">};</text>
-      <rect x="66" y="307" width="7" height="13" fill="#f472b6" rx="1">
-        <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
-      </rect>
-    </g>
-
-    <!-- ==================== CODE SNIPPET 2: SELLMART.PHP ==================== -->
-    <g id="codeSellMart" font-family="'Fira Code', 'JetBrains Mono', Consolas, monospace" font-size="10.5" letter-spacing="0.2" style="display:none;">
-      <!-- Line 1 -->
-      <text x="48" y="65">
-        <tspan fill="#f43f5e" font-weight="600">&lt;?php</tspan>
-        <tspan fill="#f472b6"> declare</tspan>
-        <tspan fill="#fdf2f8">(strict_types=1);</tspan>
-      </text>
-
-      <!-- Line 2 -->
-      <text x="48" y="88">
-        <tspan fill="#f472b6" font-weight="600">namespace</tspan>
-        <tspan fill="#38bdf8"> InstantSellMart\\Fintech</tspan>
-        <tspan fill="#fdf2f8">;</tspan>
-      </text>
-
-      <!-- Line 3 -->
-      <text x="48" y="111" fill="#c084fc" font-style="italic" opacity="0.85">
-        // ⚡ RazorpayX Instant Doorstep IMPS/UPI Payout
-      </text>
-
-      <!-- Line 4 -->
-      <text x="48" y="134">
-        <tspan fill="#f472b6" font-weight="600">final class</tspan>
-        <tspan fill="#38bdf8"> PayoutEngine</tspan>
-        <tspan fill="#fdf2f8"> {</tspan>
-      </text>
-
-      <!-- Line 5 -->
-      <text x="64" y="157">
-        <tspan fill="#f472b6" font-weight="600">public function</tspan>
-        <tspan fill="#38bdf8"> disburse</tspan>
-        <tspan fill="#fdf2f8">(Order $order): </tspan>
-        <tspan fill="#fbbf24">array</tspan>
-        <tspan fill="#fdf2f8"> {</tspan>
-      </text>
-
-      <!-- Line 6 -->
-      <text x="80" y="180">
-        <tspan fill="#fbbf24">$payout</tspan>
-        <tspan fill="#fdf2f8"> = </tspan>
-        <tspan fill="#fbbf24">$this</tspan>
-        <tspan fill="#fdf2f8">-&gt;</tspan>
-        <tspan fill="#38bdf8">razorpayx</tspan>
-        <tspan fill="#fdf2f8">-&gt;</tspan>
-        <tspan fill="#38bdf8">payouts</tspan>
-        <tspan fill="#fdf2f8">-&gt;</tspan>
-        <tspan fill="#38bdf8">create</tspan>
-        <tspan fill="#fdf2f8">([</tspan>
-      </text>
-
-      <!-- Line 7 -->
-      <text x="96" y="203">
-        <tspan fill="#4ade80">'account_number'</tspan>
-        <tspan fill="#fdf2f8"> =&gt; </tspan>
-        <tspan fill="#fbbf24">$order</tspan>
-        <tspan fill="#fdf2f8">-&gt;</tspan>
-        <tspan fill="#fbbf24">vendorUPI</tspan>
-        <tspan fill="#fdf2f8">,</tspan>
-      </text>
-
-      <!-- Line 8 -->
-      <text x="96" y="226">
-        <tspan fill="#4ade80">'amount'</tspan>
-        <tspan fill="#fdf2f8"> =&gt; </tspan>
-        <tspan fill="#fbbf24">$order</tspan>
-        <tspan fill="#fdf2f8">-&gt;</tspan>
-        <tspan fill="#fbbf24">valuation</tspan>
-        <tspan fill="#fdf2f8"> * 100,</tspan>
-      </text>
-
-      <!-- Line 9 -->
-      <text x="96" y="249">
-        <tspan fill="#4ade80">'mode'</tspan>
-        <tspan fill="#fdf2f8"> =&gt; </tspan>
-        <tspan fill="#4ade80">'UPI'</tspan>
-        <tspan fill="#fdf2f8">, </tspan>
-        <tspan fill="#4ade80">'purpose'</tspan>
-        <tspan fill="#fdf2f8"> =&gt; </tspan>
-        <tspan fill="#4ade80">'payout'</tspan>
-      </text>
-
-      <!-- Line 10 -->
-      <text x="80" y="272">
-        <tspan fill="#fdf2f8">]);</tspan>
-      </text>
-
-      <!-- Line 11 -->
-      <text x="80" y="295">
-        <tspan fill="#f472b6" font-weight="600">return</tspan>
-        <tspan fill="#fdf2f8"> [</tspan>
-        <tspan fill="#4ade80">'status'</tspan>
-        <tspan fill="#fdf2f8"> =&gt; </tspan>
-        <tspan fill="#4ade80">'disbursed'</tspan>
-        <tspan fill="#fdf2f8">, </tspan>
-        <tspan fill="#4ade80">'verified'</tspan>
-        <tspan fill="#fdf2f8"> =&gt; </tspan>
-        <tspan fill="#f472b6">true</tspan>
-        <tspan fill="#fdf2f8">];</tspan>
-      </text>
-
-      <!-- Line 12 -->
-      <text x="64" y="318" fill="#fdf2f8">}</text>
-      <text x="48" y="338" fill="#fdf2f8">}</text>
-      <rect x="58" y="327" width="7" height="13" fill="#f472b6" rx="1">
-        <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
-      </rect>
-    </g>
-
-    <!-- ==================== CODE SNIPPET 3: PHARMA.JS ==================== -->
-    <g id="codePharma" font-family="'Fira Code', 'JetBrains Mono', Consolas, monospace" font-size="10.5" letter-spacing="0.2" style="display:none;">
-      <!-- Line 1 -->
-      <text x="48" y="65">
-        <tspan fill="#f472b6" font-weight="600">import</tspan>
-        <tspan fill="#fdf2f8"> { </tspan>
-        <tspan fill="#38bdf8">db</tspan>
-        <tspan fill="#fdf2f8"> } </tspan>
-        <tspan fill="#f472b6" font-weight="600">from</tspan>
-        <tspan fill="#4ade80"> './firebase.config.js'</tspan>
-        <tspan fill="#fdf2f8">;</tspan>
-      </text>
-
-      <!-- Line 2 -->
-      <text x="48" y="88">
-        <tspan fill="#f472b6" font-weight="600">import</tspan>
-        <tspan fill="#fdf2f8"> { </tspan>
-        <tspan fill="#38bdf8">doc</tspan>
-        <tspan fill="#fdf2f8">, </tspan>
-        <tspan fill="#38bdf8">updateDoc</tspan>
-        <tspan fill="#fdf2f8">, </tspan>
-        <tspan fill="#38bdf8">increment</tspan>
-        <tspan fill="#fdf2f8"> } </tspan>
-        <tspan fill="#f472b6" font-weight="600">from</tspan>
-        <tspan fill="#4ade80"> 'firebase/firestore'</tspan>
-        <tspan fill="#fdf2f8">;</tspan>
-      </text>
-
-      <!-- Line 3 -->
-      <text x="48" y="111" fill="#c084fc" font-style="italic" opacity="0.85">
-        // 💊 Proportional Pill Tier Pricing (30-500 Units)
-      </text>
-
-      <!-- Line 4 -->
-      <text x="48" y="134">
-        <tspan fill="#f472b6" font-weight="600">export function</tspan>
-        <tspan fill="#38bdf8"> calculateTierPrice</tspan>
-        <tspan fill="#fdf2f8">(</tspan>
-        <tspan fill="#fbbf24">units</tspan>
-        <tspan fill="#fdf2f8">, </tspan>
-        <tspan fill="#fbbf24">baseRate</tspan>
-        <tspan fill="#fdf2f8">) {</tspan>
-      </text>
-
-      <!-- Line 5 -->
-      <text x="64" y="157">
-        <tspan fill="#f472b6" font-weight="600">const</tspan>
-        <tspan fill="#fbbf24"> disc</tspan>
-        <tspan fill="#f43f5e"> = </tspan>
-        <tspan fill="#fbbf24">units</tspan>
-        <tspan fill="#fdf2f8"> &gt;= </tspan>
-        <tspan fill="#fbbf24">500</tspan>
-        <tspan fill="#fdf2f8"> ? </tspan>
-        <tspan fill="#fbbf24">0.35</tspan>
-        <tspan fill="#fdf2f8"> : (</tspan>
-        <tspan fill="#fbbf24">units</tspan>
-        <tspan fill="#fdf2f8"> &gt;= </tspan>
-        <tspan fill="#fbbf24">100</tspan>
-        <tspan fill="#fdf2f8"> ? </tspan>
-        <tspan fill="#fbbf24">0.20</tspan>
-        <tspan fill="#fdf2f8"> : </tspan>
-        <tspan fill="#fbbf24">0.05</tspan>
-        <tspan fill="#fdf2f8">);</tspan>
-      </text>
-
-      <!-- Line 6 -->
-      <text x="64" y="180">
-        <tspan fill="#f472b6" font-weight="600">return</tspan>
-        <tspan fill="#38bdf8"> Math</tspan>
-        <tspan fill="#fdf2f8">.</tspan>
-        <tspan fill="#38bdf8">round</tspan>
-        <tspan fill="#fdf2f8">(</tspan>
-        <tspan fill="#fbbf24">units</tspan>
-        <tspan fill="#fdf2f8"> * </tspan>
-        <tspan fill="#fbbf24">baseRate</tspan>
-        <tspan fill="#fdf2f8"> * (</tspan>
-        <tspan fill="#fbbf24">1</tspan>
-        <tspan fill="#fdf2f8"> - </tspan>
-        <tspan fill="#fbbf24">disc</tspan>
-        <tspan fill="#fdf2f8">));</tspan>
-      </text>
-
-      <!-- Line 7 -->
-      <text x="48" y="203" fill="#fdf2f8">}</text>
-
-      <!-- Line 8 -->
-      <text x="48" y="226" fill="#c084fc" font-style="italic" opacity="0.85">
-        // 🔒 Atomic Firestore Inventory Decrement
-      </text>
-
-      <!-- Line 9 -->
-      <text x="48" y="249">
-        <tspan fill="#f472b6" font-weight="600">export async function</tspan>
-        <tspan fill="#38bdf8"> decrementStock</tspan>
-        <tspan fill="#fdf2f8">(</tspan>
-        <tspan fill="#fbbf24">id</tspan>
-        <tspan fill="#fdf2f8">, </tspan>
-        <tspan fill="#fbbf24">qty</tspan>
-        <tspan fill="#fdf2f8">) {</tspan>
-      </text>
-
-      <!-- Line 10 -->
-      <text x="64" y="272">
-        <tspan fill="#f472b6" font-weight="600">const</tspan>
-        <tspan fill="#fbbf24"> ref</tspan>
-        <tspan fill="#fdf2f8"> = </tspan>
-        <tspan fill="#38bdf8">doc</tspan>
-        <tspan fill="#fdf2f8">(</tspan>
-        <tspan fill="#38bdf8">db</tspan>
-        <tspan fill="#fdf2f8">, </tspan>
-        <tspan fill="#4ade80">'products'</tspan>
-        <tspan fill="#fdf2f8">, </tspan>
-        <tspan fill="#fbbf24">id</tspan>
-        <tspan fill="#fdf2f8">);</tspan>
-      </text>
-
-      <!-- Line 11 -->
-      <text x="64" y="295">
-        <tspan fill="#f472b6" font-weight="600">await</tspan>
-        <tspan fill="#38bdf8"> updateDoc</tspan>
-        <tspan fill="#fdf2f8">(</tspan>
-        <tspan fill="#fbbf24">ref</tspan>
-        <tspan fill="#fdf2f8">, { </tspan>
-        <tspan fill="#fbbf24">stock</tspan>
-        <tspan fill="#fdf2f8">: </tspan>
-        <tspan fill="#38bdf8">increment</tspan>
-        <tspan fill="#fdf2f8">(-</tspan>
-        <tspan fill="#fbbf24">qty</tspan>
-        <tspan fill="#fdf2f8">) });</tspan>
-      </text>
-
-      <!-- Line 12 -->
-      <text x="48" y="318" fill="#fdf2f8">}</text>
-      <rect x="62" y="307" width="7" height="13" fill="#f472b6" rx="1">
-        <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
-      </rect>
-    </g>
-
-    <!-- Bottom Editor Status Bar -->
-    <rect x="0" y="336" width="460" height="24" rx="0" fill="#11050d"/>
-    <rect x="0" y="346" width="460" height="14" rx="14" fill="#11050d"/>
-    <line x1="0" y1="336" x2="460" y2="336" stroke="rgba(244,114,182,0.12)" stroke-width="1"/>
-    
-    <g font-family="'Fira Code', 'JetBrains Mono', Consolas, monospace" font-size="9" fill="#e8a0bb" opacity="0.75">
-      <text id="heroStatusLeft" x="14" y="352">🌿 main*  ·  TypeScript React  ·  UTF-8</text>
-      <text id="heroStatusRight" x="446" y="352" text-anchor="end" fill="#4ade80">✓ 0 Errors  ·  100% Tests</text>
-    </g>
-  </g>
-
-  <!-- FLOATING BADGES (Rendered ON TOP of window, snug along edges) -->
-  <!-- Floating Tech Badge 1: Top Right -->
-  <g id="heroBadge1" transform="translate(340, 52) rotate(3)" filter="url(#badgeGlow)">
-    <rect width="185" height="34" rx="17" fill="#190713" stroke="#38bdf8" stroke-width="1.6" opacity="0.95"/>
-    <circle cx="20" cy="17" r="4.5" fill="#38bdf8"/>
-    <text id="heroBadge1Text" x="32" y="21.5" font-family="'Oswald', sans-serif" font-size="10.5" font-weight="600" letter-spacing="1" fill="#bae6fd">⚡ RAZORPAYX FINTECH</text>
-  </g>
-
-  <!-- Floating Tech Badge 2: Bottom Left -->
-  <g id="heroBadge2" transform="translate(38, 442) rotate(-3)" filter="url(#badgeGlow)">
-    <rect width="180" height="34" rx="17" fill="#190713" stroke="#4ade80" stroke-width="1.6" opacity="0.95"/>
-    <circle cx="20" cy="17" r="4.5" fill="#4ade80"/>
-    <text id="heroBadge2Text" x="32" y="21.5" font-family="'Oswald', sans-serif" font-size="10.5" font-weight="600" letter-spacing="1" fill="#dcfce7">🌾 KISANX · D2C AGRI</text>
-  </g>
-
-  <!-- Floating Tech Badge 3: Bottom Right -->
-  <g id="heroBadge3" transform="translate(335, 452) rotate(2)" filter="url(#badgeGlow)">
-    <rect width="190" height="34" rx="17" fill="#190713" stroke="#f472b6" stroke-width="1.6" opacity="0.95"/>
-    <circle cx="20" cy="17" r="4.5" fill="#f472b6"/>
-    <text id="heroBadge3Text" x="32" y="21.5" font-family="'Oswald', sans-serif" font-size="10.5" font-weight="600" letter-spacing="1" fill="#fce7f3">🔒 HMAC-SHA256 VERIFIED</text>
-  </g>
-
-  <!-- Monogram glyph, bottom right, subtle signature -->
-  <text x="515" y="488" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" font-style="italic" fill="url(#heroGoldLine)" opacity="0.6">SF</text>
-</svg>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="profile">
-  <div class="grid-bg" style="opacity:0.4"></div>
-  <div class="profile-inner">
-    <div class="profile-bio reveal reveal-left">
-      <h2 class="section-title">PROFESSIONAL<br>PROFILE</h2>
-      <div class="section-divider anim-draw"></div>
-      <p>Saniya Farooqui is a B.Sc. IT student at Mumbai University (Sem V) and a full-stack web developer in Mumbai &amp; Vasai-Virar who ships real products. Co-Founder of <strong style="font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:0.5px;">KisanX</strong> — a live agricultural marketplace built with PHP, MERN stack, and React Native. Selected at Avishkar Research Convention, Mumbai University. Available for freelance website design and custom web app projects for businesses in Mumbai, Vasai-Virar, Nallasopara, Palghar, and anyone searching for a reliable web developer near them.</p>
-      <p>Certified by <strong style="font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:0.5px;">IIT Bombay (5x)</strong> · Deloitte job simulations (Tech + Cybersecurity) via Forage · 7 external certifications. Actively taking on freelance web &amp; app projects for startups and businesses, while remaining open to software engineering internships and entry-level roles.</p>
-    </div>
-
-    <div class="profile-numbers reveal reveal-right">
-      <span class="by-numbers-label">Achievements at a glance</span>
-
-      <div class="stat-card">
-        <div class="stat-icon">🏆</div>
-        <div class="stat-info">
-          <div class="stat-label">Projects Shipped (Deployed)</div>
-          <div class="stat-bar" style="--fill: 85%"></div>
-        </div>
-        <div class="stat-value">5+</div>
-      </div>
-
-      <div class="stat-card">
-        <div class="stat-icon">📜</div>
-        <div class="stat-info">
-          <div class="stat-label">Certifications Earned</div>
-          <div class="stat-bar" style="--fill: 60%"></div>
-        </div>
-        <div class="stat-value">7</div>
-      </div>
-
-      <div class="stat-card">
-        <div class="stat-icon">💻</div>
-        <div class="stat-info">
-          <div class="stat-label">Technologies Mastered</div>
-          <div class="stat-bar" style="--fill: 80%"></div>
-        </div>
-        <div class="stat-value">12</div>
-      </div>
-
-      <div class="stat-card">
-        <div class="stat-icon">🎓</div>
-        <div class="stat-info">
-          <div class="stat-label">Sem V GPA (B.Sc. IT)</div>
-          <div class="stat-bar" style="--fill: 82.3%"></div>
-        </div>
-        <div class="stat-value">8.23</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="skills">
-  <div class="grid-bg" style="opacity:0.35"></div>
-  <div style="max-width:1100px;margin:0 auto;padding-top:0" class="reveal">
-    <h2 class="section-title">TECHNICAL SKILLS</h2>
-    <div class="section-divider anim-draw"></div>
-    <p class="source-tag">FRONTEND · BACKEND · DATABASE · TOOLS · OTHER</p>
-  </div>
-
-  <div class="skills-grid reveal-stagger">
-    <div class="skill-card">
-      <div class="skill-icon" style="color:#e34f26;font-family:'Bebas Neue';font-size:13px;letter-spacing:0">HTML</div>
-      <div class="skill-name">HTML5</div>
-      <div class="skill-level">Frontend · Semantic Markup · Accessibility</div>
-      <div class="skill-bar-outer"><div class="skill-bar-inner" style="width:0" data-width="95%"></div></div>
-    </div>
-
-    <div class="skill-card">
-      <div class="skill-icon" style="color:#264de4;font-family:'Bebas Neue';font-size:13px;letter-spacing:0">CSS</div>
-      <div class="skill-name">CSS3</div>
-      <div class="skill-level">Frontend · Responsive Design · Animations · Flexbox/Grid</div>
-      <div class="skill-bar-outer"><div class="skill-bar-inner" style="width:0" data-width="90%"></div></div>
-    </div>
-
-    <div class="skill-card">
-      <div class="skill-icon" style="color:#f7df1e;font-family:'Bebas Neue';font-size:13px;letter-spacing:0">JS</div>
-      <div class="skill-name">JavaScript (ES6+)</div>
-      <div class="skill-level">Frontend · DOM · Async/Await · APIs</div>
-      <div class="skill-bar-outer"><div class="skill-bar-inner" style="width:0" data-width="85%"></div></div>
-    </div>
-
-    <div class="skill-card">
-      <div class="skill-icon" style="color:#61dafb">⚛</div>
-      <div class="skill-name">React.js</div>
-      <div class="skill-level">Frontend · Hooks · State Management · Component Design</div>
-      <div class="skill-bar-outer"><div class="skill-bar-inner" style="width:0" data-width="88%"></div></div>
-    </div>
-
-    <div class="skill-card">
-      <div class="skill-icon" style="color:#ff2d20;font-family:'Bebas Neue';font-size:14px;letter-spacing:0">PHP</div>
-      <div class="skill-name">PHP / MySQL</div>
-      <div class="skill-level">Backend · Server-side Logic · CRUD · Auth</div>
-      <div class="skill-bar-outer"><div class="skill-bar-inner" style="width:0" data-width="78%"></div></div>
-    </div>
-
-    <div class="skill-card">
-      <div class="skill-icon" style="color:#6cc24a">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="#6cc24a"><path d="M12 1.85L2 7.27v9.46L12 22.15l10-5.42V7.27L12 1.85z"/></svg>
-      </div>
-      <div class="skill-name">Node.js</div>
-      <div class="skill-level">Backend · Express.js · REST APIs · Middleware</div>
-      <div class="skill-bar-outer"><div class="skill-bar-inner" style="width:0" data-width="82%"></div></div>
-    </div>
-
-    <div class="skill-card">
-      <div class="skill-icon" style="color:#13aa52;font-family:'Bebas Neue';font-size:15px;letter-spacing:0">MDB</div>
-      <div class="skill-name">MongoDB</div>
-      <div class="skill-level">Database · NoSQL · Mongoose · Schema Design</div>
-      <div class="skill-bar-outer"><div class="skill-bar-inner" style="width:0" data-width="78%"></div></div>
-    </div>
-
-    <div class="skill-card">
-      <div class="skill-icon" style="color:#e44d26;font-family:'Bebas Neue';font-size:13px;letter-spacing:0">GIT</div>
-      <div class="skill-name">Git & GitHub</div>
-      <div class="skill-level">Tools · Version Control · Branching · Collaboration</div>
-      <div class="skill-bar-outer"><div class="skill-bar-inner" style="width:0" data-width="82%"></div></div>
-    </div>
-  </div>
-
-  <div class="skills-infographic reveal reveal-scale">
-    <div class="infographic-stat">
-      <span class="infographic-pct" data-value="92"></span>
-      <span class="infographic-lbl">Frontend</span>
-    </div>
-    <div style="width:1px;height:50px;background:var(--dark);opacity:0.2"></div>
-    <div class="infographic-stat">
-      <span class="infographic-pct" data-value="85"></span>
-      <span class="infographic-lbl">Backend</span>
-    </div>
-    <div style="width:1px;height:50px;background:var(--dark);opacity:0.2"></div>
-    <div class="infographic-stat">
-      <span class="infographic-pct" data-value="80"></span>
-      <span class="infographic-lbl">Database</span>
-    </div>
-    <div style="width:1px;height:50px;background:var(--dark);opacity:0.2"></div>
-    <div class="infographic-stat">
-      <span class="infographic-pct" data-value="88"></span>
-      <span class="infographic-lbl">MERN Stack</span>
-    </div>
-  </div>
-</section>
-
-<section id="projects">
-  <div class="grid-bg" style="opacity:0.3"></div>
-
-  <!-- ===== FEATURED MAJOR PROJECTS (FIRST) ===== -->
-  <div class="major-projects-section reveal">
-    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:6px;">
-      <div>
-        <p class="source-tag" style="margin-bottom:4px;">COMMERCIAL CLIENT PLATFORMS &amp; RESEARCH FLAGSHIPS</p>
-        <h2 class="major-title" style="margin-bottom:0;">FEATURED PROJECTS</h2>
-      </div>
-    </div>
-    <div class="section-divider anim-draw" style="margin-bottom:20px;"></div>
-
-    <!-- Interactive Project Filter Bar -->
-    <div class="proj-filter-bar" id="projectFilterBar">
-      <button type="button" class="proj-filter-btn active" data-filter="all">All Projects</button>
-      <button type="button" class="proj-filter-btn" data-filter="client">💼 Client Projects (2)</button>
-      <button type="button" class="proj-filter-btn" data-filter="flagship">🏆 Flagship Research</button>
-      <button type="button" class="proj-filter-btn" data-filter="websites">🌐 Client Websites</button>
-    </div>
-
-    <!-- ===== 2 PAID CLIENT PROJECTS WITH FIRST-SCREEN SCREENSHOTS ===== -->
-    <div class="client-showcase-grid" data-proj-category="client">
-
-      <!-- CLIENT PROJECT 1: INSTANTSELLMART -->
-      <article class="client-showcase-card" data-tilt-3d>
-        <div class="browser-3d-frame">
-          <div class="browser-3d-bar">
-            <div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div>
-            <span class="browser-3d-url">instantsellmart.com</span>
-          </div>
-          <a href="https://www.instantsellmart.com" target="_blank" rel="noopener" class="browser-3d-viewport" style="display:block;" title="Visit InstantSellMart live site">
-            <img src="/assets/images/instantsellmart-home.webp" alt="InstantSellMart homepage first screen screenshot" width="960" height="600" loading="lazy" decoding="async">
-          </a>
-        </div>
-
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <div class="major-project-name" style="margin-bottom:0;font-size:24px;">InstantSellMart</div>
-          <span class="project-badge-pill">💼 Client Paid Project</span>
-        </div>
-        <p style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:1.6px;color:var(--accent2);text-transform:uppercase;margin:0;">Appliance Resale &amp; 2-Hr Doorstep Logistics &middot; PHP 8.2 &middot; MySQL &middot; RazorpayX</p>
-
-        <div class="client-card-tabs">
-          <button type="button" class="client-tab-btn active" data-tab="overview">Overview</button>
-          <button type="button" class="client-tab-btn" data-tab="arch">Architecture</button>
-          <button type="button" class="client-tab-btn" data-tab="role">My Role</button>
-        </div>
-
-        <div class="client-tab-panel active" data-panel="overview">
-          End-to-end reverse-commerce platform for selling ACs, refrigerators, and washing machines in Mumbai with <strong>2-hour doorstep pickup</strong>, free AC uninstallation, algorithmic instant quotes, and cashless UPI/bank payouts. Co-built with partner <a href="https://aniketdubey.in" target="_blank" rel="noopener" style="color:var(--accent2);text-decoration:underline;">Aniket Dubey</a>.
-        </div>
-        <div class="client-tab-panel" data-panel="arch">
-          RESTful PHP 8.2 backend, InnoDB relational schema with composite indexing, RazorpayX payout automation with HMAC-SHA256 signed webhooks, offline-ready PWA service worker, and GA4 conversion telemetry.
-          <div class="client-stack-row">
-            <span class="pm-stack-pill">PHP 8.2</span>
-            <span class="pm-stack-pill">MySQL</span>
-            <span class="pm-stack-pill">RazorpayX</span>
-            <span class="pm-stack-pill">PWA</span>
-          </div>
-        </div>
-        <div class="client-tab-panel" data-panel="role">
-          Architected the PHP 8.2 REST APIs, database schema, RazorpayX webhook verification, GA4 event tracking, mobile bottom-bar navigation UX, and brand visual identity.
-        </div>
-
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px;">
-          <a href="https://www.instantsellmart.com" target="_blank" rel="noopener" class="card-btn primary" style="font-size:11px;">Visit Live Site ↗</a>
-          <a href="https://github.com/Saniya1207/InstantSellMart" target="_blank" rel="noopener" class="card-btn" style="font-size:11px;">⌥ GitHub</a>
-          <a href="/blog/how-we-built-instantsellmart/" class="card-btn" style="font-size:11px;">Case Study →</a>
-        </div>
-      </article>
-
-      <!-- CLIENT PROJECT 2: NIDHI PHARMACEUTICALS -->
-      <article class="client-showcase-card" data-tilt-3d>
-        <div class="browser-3d-frame">
-          <div class="browser-3d-bar">
-            <div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div>
-            <span class="browser-3d-url">nidhipharmaceutical.com</span>
-          </div>
-          <a href="https://nidhipharmaceutical.com/" target="_blank" rel="noopener" class="browser-3d-viewport" style="display:block;" title="Visit Nidhi Pharmaceuticals live site">
-            <img src="/assets/images/nidhipharma-home.webp" alt="Nidhi Pharmaceuticals homepage first screen screenshot" width="960" height="600" loading="lazy" decoding="async">
-          </a>
-        </div>
-
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <div class="major-project-name" style="margin-bottom:0;font-size:24px;">Nidhi Pharmaceuticals</div>
-          <span class="project-badge-pill">💼 Client Paid Project</span>
-        </div>
-        <p style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:1.6px;color:var(--accent2);text-transform:uppercase;margin:0;">International Medicine Marketplace &middot; Firebase &middot; Firestore &middot; Security.js</p>
-
-        <div class="client-card-tabs">
-          <button type="button" class="client-tab-btn active" data-tab="overview">Overview</button>
-          <button type="button" class="client-tab-btn" data-tab="arch">Architecture</button>
-          <button type="button" class="client-tab-btn" data-tab="role">My Role</button>
-        </div>
-
-        <div class="client-tab-panel active" data-panel="overview">
-          Commercial international medicine marketplace spanning <strong>20+ specialized medical domains</strong> with proportional tiered pricing (30–500 units), dual-channel checkout (Web Cart + 1-Click WhatsApp Express), and live order tracking. Co-built with partner <a href="https://aniketdubey.in" target="_blank" rel="noopener" style="color:var(--accent2);text-decoration:underline;">Aniket Dubey</a>.
-        </div>
-        <div class="client-tab-panel" data-panel="arch">
-          Serverless Google Firebase &amp; Cloud Firestore reactive collections, atomic inventory decrement, custom <code>security.js</code> Anti-XSS &amp; rate limiters, Google Apps Script email webhooks, and <code>/admin</code> control tower.
-          <div class="client-stack-row">
-            <span class="pm-stack-pill">Firebase</span>
-            <span class="pm-stack-pill">Firestore</span>
-            <span class="pm-stack-pill">ES6+ JS</span>
-            <span class="pm-stack-pill">Security.js</span>
-          </div>
-        </div>
-        <div class="client-tab-panel" data-panel="role">
-          Designed Cloud Firestore collections, proportional volume pricing engine, custom <code>security.js</code> protections, Apps Script email webhook dispatches, and responsive mega-navigation.
-        </div>
-
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px;">
-          <a href="https://nidhipharmaceutical.com/" target="_blank" rel="noopener" class="card-btn primary" style="font-size:11px;">Visit Live Site ↗</a>
-          <a href="https://github.com/Saniya1207/nidhi-pharmaceutical" target="_blank" rel="noopener" class="card-btn" style="font-size:11px;">⌥ GitHub</a>
-        </div>
-      </article>
-
-    </div>
-
-    <!-- ===== MAJOR PROJECT 3: KISANX ===== -->
-    <div class="major-project-item" data-proj-category="flagship">
-      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
-        <div class="major-project-name" style="margin-bottom:0;font-size:26px;">KisanX</div>
-        <span class="project-badge-pill" style="background:var(--accent2);color:var(--paper2);">🏆 Avishkar 2024–25 Flagship</span>
-        <span class="project-badge-pill" style="background:rgba(217,70,130,0.15);color:var(--accent2);border:1px solid rgba(217,70,130,0.25);">Co-Founded &amp; Built with partner <a href="https://aniketdubey.in" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;font-weight:600;">Aniket Dubey</a></span>
-        <span class="project-badge-pill" style="background:rgba(45,106,79,0.15);color:#2d6a4f;border:1px solid rgba(45,106,79,0.25);">Mumbai University Selected</span>
-      </div>
-      <p style="font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:2px;color:var(--accent2);text-transform:uppercase;margin-bottom:12px;">Full-Stack Agricultural Direct-to-Consumer Marketplace &middot; PHP &middot; MySQL &middot; MERN &middot; React Native</p>
-      
-      <p class="major-desc" style="max-width:850px;margin-bottom:12px;"><strong style="font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:1px;color:var(--dark)">THE PROBLEM:</strong> Indian farmers lose income to middlemen — no direct buyer access, poor price discovery, no digital platform built for them.</p>
-      
-      <p class="major-desc" style="max-width:850px;margin-bottom:12px;"><strong style="font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:1px;color:var(--dark)">THE SOLUTION:</strong> KisanX — a full-stack Direct-to-Consumer marketplace co-founded and built with partner <a href="https://aniketdubey.in" target="_blank" rel="noopener" style="color:var(--accent2);font-weight:600;text-decoration:underline;">Aniket Dubey</a>. Web app (PHP/MySQL) + mobile app (MERN + React Native). JWT auth, cloud deployment on Render. Developer: architecture → API → UI → mobile → deployment.</p>
-      
-      <p class="major-desc" style="max-width:850px;margin-bottom:18px;"><strong style="font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:1px;color:var(--dark)">RECOGNITION:</strong> Presented and selected at the Avishkar Inter-Collegiate Research Convention, Mumbai University 2024–25 in Agriculture &amp; Animal Husbandry.</p>
-
-      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px;">
-        <a href="/blog/how-i-built-kisanx/" class="card-btn primary">Read KisanX Case Study on Blog →</a>
-        <a href="https://github.com/Saniya1207/kisanX" class="card-btn" target="_blank" rel="noopener">View on GitHub ↗</a>
-      </div>
-
-      <div class="major-phases">
-        <div class="phase-card phase-card-anim">
-          <div class="phase-header">Phase 1: Web Application</div>
-          <div class="phase-body">
-            <div class="web-mockup">
-              <div class="mockup-bar">
-                <div class="mockup-dot"></div>
-                <div class="mockup-dot"></div>
-                <div class="mockup-dot"></div>
-                <span style="font-family:'Oswald',sans-serif;font-size:10px;color:var(--text-light);letter-spacing:1px;background:rgba(0,0,0,0.05);padding:2px 10px;border-radius:10px;margin-left:8px;flex:1;text-align:center;">kisanx.onrender.com / marketplace</span>
-              </div>
-              <div class="mockup-content" style="background:linear-gradient(135deg, #1b4332 0%, #081c15 100%);padding:12px 14px;display:flex;flex-direction:column;gap:8px;width:100%;box-sizing:border-box;">
-                <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <span style="font-family:'Oswald',sans-serif;font-size:12px;color:#74c69d;letter-spacing:1px;font-weight:700;">🌾 KISANX AGROMART</span>
-                  <span style="font-family:'Oswald',sans-serif;font-size:9px;color:#d8f3dc;background:rgba(116,198,157,0.2);border:1px solid rgba(116,198,157,0.35);padding:2px 8px;border-radius:4px;">🚜 DIRECT-FROM-FARM</span>
-                </div>
-                <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:6px;">
-                  <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:6px;padding:6px 4px;text-align:center;">
-                    <span style="font-size:14px;display:block;">🌾</span>
-                    <div style="font-family:'Oswald',sans-serif;font-size:9px;color:#e2e8f0;margin-top:2px;">Sharbati Wheat</div>
-                    <div style="font-size:8px;color:#74c69d;font-weight:600;">₹42/kg · Fresh</div>
-                  </div>
-                  <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:6px;padding:6px 4px;text-align:center;">
-                    <span style="font-size:14px;display:block;">🥭</span>
-                    <div style="font-family:'Oswald',sans-serif;font-size:9px;color:#e2e8f0;margin-top:2px;">Alphonso Mango</div>
-                    <div style="font-size:8px;color:#74c69d;font-weight:600;">₹650/doz · Farm</div>
-                  </div>
-                  <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:6px;padding:6px 4px;text-align:center;">
-                    <span style="font-size:14px;display:block;">🌻</span>
-                    <div style="font-family:'Oswald',sans-serif;font-size:9px;color:#e2e8f0;margin-top:2px;">Mustard Oil</div>
-                    <div style="font-size:8px;color:#74c69d;font-weight:600;">₹180/L · Pure</div>
-                  </div>
-                </div>
-                <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,0.3);padding:4px 8px;border-radius:4px;border:1px solid rgba(255,255,255,0.08);">
-                  <span style="font-size:9px;color:#95d5b2;display:flex;align-items:center;gap:4px;">
-                    <span style="color:#52b788;">●</span> Zero Middlemen &middot; Fair Farmer Pricing
-                  </span>
-                  <span style="font-size:9px;color:#d8f3dc;font-weight:600;">🛒 Live Cart</span>
-                </div>
-              </div>
-            </div>
-            <p style="font-size:12px;color:var(--text-light);line-height:1.6;margin-bottom:12px;font-family:'Source Serif 4',serif;font-weight:300;"><strong style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:1px;color:var(--dark)">Stack:</strong> PHP · MySQL · HTML/CSS/JS · Session Auth · Fully Responsive</p>
-            <div class="phase-btns">
-              <a href="https://github.com/Saniya1207/kisanX" target="_blank" rel="noopener" class="card-btn primary" style="font-size:11px">⌥ GitHub Repo</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="phase-card phase-card-anim">
-          <div class="phase-header">Phase 2: Mobile Application</div>
-          <div class="phase-body">
-            <div class="mobile-mockup">
-              <div class="phone-frame">
-                <div class="phone-notch"></div>
-                <div class="phone-screen">
-                  <svg width="55" height="100" viewBox="0 0 55 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="55" height="8" fill="rgba(0,0,0,0.3)"/>
-                    <rect y="8" width="55" height="14" fill="rgba(255,255,255,0.15)"/>
-                    <rect x="4" y="26" width="47" height="22" rx="3" fill="rgba(255,255,255,0.2)"/>
-                    <text x="14" y="40" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="10">🌿</text>
-                    <rect y="86" width="55" height="14" fill="rgba(0,0,0,0.3)"/>
-                  </svg>
-                </div>
-              </div>
-              <div class="phone-frame">
-                <div class="phone-notch"></div>
-                <div class="phone-screen" style="background:linear-gradient(135deg,#2d6a4f 0%,#1b4332 100%)">
-                  <svg width="55" height="100" viewBox="0 0 55 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="8" y="44" width="6" height="10" rx="1" fill="#74c69d"/>
-                    <rect x="17" y="38" width="6" height="16" rx="1" fill="#52b788"/>
-                    <rect x="26" y="32" width="6" height="22" rx="1" fill="#40916c"/>
-                  </svg>
-                </div>
-              </div>
-            </div>
-            <p style="font-size:12px;color:var(--text-light);line-height:1.6;margin-bottom:12px;font-family:'Source Serif 4',serif;font-weight:300;"><strong style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:1px;color:var(--dark)">Stack:</strong> React Native (Expo) · Node.js · MongoDB · JWT Auth · Deployed on Render · Android</p>
-            <div class="phase-btns">
-              <a href="https://github.com/Saniya1207/kisanx-backend" target="_blank" rel="noopener" class="card-btn primary" style="font-size:11px">⌥ Backend Repo</a>
-              <a href="https://github.com/Saniya1207/kisanx-frontend" target="_blank" rel="noopener" class="card-btn" style="font-size:11px">⌥ Frontend Repo</a>
-              <a href="https://github.com/Anniix/aniket-portfolio/releases/download/v1.0/KisanX.apk" class="card-btn" style="font-size:11px">⬇ Download APK</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===== MINOR PROJECTS & CLIENT WEBSITES (FOLLOWS FEATURED) ===== -->
-  <div class="minor-projects-section" data-proj-category="websites" style="margin-top:64px;">
-    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:6px;">
-      <div>
-        <p class="source-tag" style="margin-bottom:4px;">WEB APPLICATIONS &amp; CLIENT DELIVERIES</p>
-        <h2 class="minor-projects-title reveal" style="margin-bottom:0;">MINOR PROJECTS</h2>
-      </div>
-    </div>
-    <div class="section-divider anim-draw" style="margin-bottom:28px;"></div>
-
-    <div class="minor-carousel">
-      <div class="minor-cards-track" id="minorTrack">
-
-        <div class="minor-card">
-          <div class="minor-card-img" style="background:linear-gradient(135deg, #5a7a5a 0%, #3a5a3a 100%)">
-            <div class="img-label">Live Website</div>
-            <svg width="100" height="80" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.6">
-              <polygon points="50,5 5,40 95,40" fill="#c8d8a8"/>
-              <rect x="20" y="40" width="60" height="35" fill="#e8e0c0"/>
-              <rect x="38" y="52" width="24" height="23" fill="#7a5a30"/>
-              <rect x="22" y="45" width="14" height="12" fill="#a0c8e0" stroke="#888" stroke-width="1"/>
-              <rect x="64" y="45" width="14" height="12" fill="#a0c8e0" stroke="#888" stroke-width="1"/>
-            </svg>
-          </div>
-          <div class="minor-card-body">
-            <div class="minor-card-name">The Capital Home Website</div>
-            <div class="minor-card-sub" style="margin-bottom:8px;">Real estate business needed a fast, professional digital presence — no CMS, no bloat. Built a mobile-first landing page with clear CTAs and zero dependencies. Live &amp; active.</div>
-            <div class="minor-card-sub" style="margin-bottom:8px;"><strong style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:1px;color:var(--dark)">STACK:</strong> HTML · CSS · JavaScript · Fully Responsive</div>
-            <div class="tech-stack">
-              <div class="tech-badge" style="background:#e34f26;color:#fff" title="HTML">H</div>
-              <div class="tech-badge" style="background:#264de4;color:#fff" title="CSS">C</div>
-              <div class="tech-badge" style="background:#f7df1e;color:#000" title="JS">JS</div>
-            </div>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
-              <a href="https://anniix.github.io/capital-home/" class="card-btn primary" target="_blank" rel="noopener">Visit Live Site ↗</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="minor-card">
-          <div class="minor-card-img" style="background:linear-gradient(135deg, #8a7a5a 0%, #6a5a3a 100%)">
-            <div class="img-label">Live Demo ↗</div>
-            <svg width="120" height="80" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.6">
-              <rect x="10" y="30" width="45" height="45" fill="#d4c090"/>
-              <polygon points="32,10 10,30 55,30" fill="#c09060"/>
-              <rect x="20" y="45" width="12" height="10" fill="#a0c8e0"/>
-              <rect x="36" y="45" width="12" height="10" fill="#a0c8e0"/>
-              <rect x="22" y="55" width="8" height="20" fill="#7a5a30"/>
-              <rect x="65" y="20" width="50" height="55" fill="#e8dfc0"/>
-              <polygon points="90,5 65,20 115,20" fill="#c09060"/>
-              <rect x="72" y="35" width="14" height="12" fill="#a0c8e0"/>
-              <rect x="92" y="35" width="14" height="12" fill="#a0c8e0"/>
-              <rect x="79" y="47" width="10" height="28" fill="#7a5a30"/>
-            </svg>
-          </div>
-          <div class="minor-card-body">
-            <div class="minor-card-name">Vastu Properties Website</div>
-            <div class="minor-card-sub" style="margin-bottom:8px;">Property business needed filterable listings — not a static brochure. Rebuilt as a React app with dynamic filtering, clean component architecture, and a layout that scales as inventory grows.</div>
-            <div class="minor-card-sub" style="margin-bottom:8px;"><strong style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:1px;color:var(--dark)">STACK:</strong> React · JavaScript · Dynamic Filtering · Responsive</div>
-            <div class="tech-stack">
-              <div class="tech-badge" style="background:#61dafb;color:#000" title="React">⚛</div>
-              <div class="tech-badge" style="background:#f7df1e;color:#000" title="JS">JS</div>
-            </div>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
-              <a href="https://anniix.github.io/vastuproperties/" class="card-btn primary" target="_blank" rel="noopener">Visit Live Site ↗</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="minor-card">
-          <div class="minor-card-img" style="background:linear-gradient(135deg, #5a5a8a 0%, #3a3a6a 100%)">
-            <div class="img-label">This Site</div>
-            <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.6">
-              <rect x="20" y="10" width="40" height="60" rx="6" fill="#d4d4f4"/>
-              <rect x="30" y="8" width="20" height="5" rx="2" fill="#888"/>
-              <rect x="25" y="22" width="30" height="8" rx="3" fill="#9898e8"/>
-              <rect x="25" y="34" width="20" height="4" rx="2" fill="#bbb"/>
-              <rect x="25" y="42" width="24" height="4" rx="2" fill="#bbb"/>
-            </svg>
-          </div>
-          <div class="minor-card-body">
-            <div class="minor-card-name">Developer Portfolio</div>
-            <div class="minor-card-sub" style="margin-bottom:8px;">Most developer portfolios are templated and forgettable. Built this from scratch — hand-coded animations, scroll reveals, 3D effects, orbit icons. No frameworks. Every line deliberate.</div>
-            <div class="minor-card-sub" style="margin-bottom:8px;"><strong style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:1px;color:var(--dark)">STACK:</strong> HTML · CSS · Vanilla JS · Zero Dependencies</div>
-            <div class="tech-stack">
-              <div class="tech-badge" style="background:#e34f26;color:#fff">H</div>
-              <div class="tech-badge" style="background:#264de4;color:#fff">C</div>
-              <div class="tech-badge" style="background:#f7df1e;color:#000">JS</div>
-            </div>
-            <a href="https://github.com/Saniya1207" class="card-btn primary" target="_blank" rel="noopener">GitHub Profile ↗</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="carousel-nav">
-      <button class="carousel-btn prev" id="prevBtn" onclick="slideMinor(-1)">&#8592;</button>
-      <button class="carousel-btn next" id="nextBtn" onclick="slideMinor(1)">&#8594;</button>
-    </div>
-  </div>
-</section>
-
-<!-- ===== BLOG SECTION ===== -->
-<section id="blog" class="blog-section">
-  <div class="grid-bg" style="opacity:0.25"></div>
-  <div style="max-width:1100px;margin:0 auto" class="reveal">
-    <div class="blog-header-row">
-      <div>
-        <p class="source-tag" style="margin-bottom:6px;">ENGINEERING NOTES &amp; ARCHITECTURE CASE STUDIES</p>
-        <h2 class="section-title" style="margin-bottom:0;">DEVELOPER BLOG</h2>
-      </div>
-      <a href="/blog/" class="card-btn primary" style="font-size:12px;letter-spacing:1.5px;">VIEW ALL 6 ARTICLES →</a>
-    </div>
-    <div class="section-divider anim-draw" style="margin-top:16px;"></div>
-
-    <div class="blog-featured-grid">
-      <!-- Blog Card 1 -->
-      <article class="blog-card-elevated reveal">
-        <div class="blog-card-meta">
-          <span class="blog-tag-pill">Case Study &middot; Production Marketplace</span>
-          <span class="blog-read-time">⏱ 8 min read</span>
-        </div>
-        <h3 class="blog-card-heading">
-          <a href="/blog/how-we-built-instantsellmart/">How We Built InstantSellMart: High-Performance Appliance Resale &amp; Doorstep Logistics</a>
-        </h3>
-        <p class="blog-card-excerpt">
-          The engineering breakdown behind InstantSellMart (instantsellmart.com) — architecting a resilient reverse-commerce backend with PHP 8.2 &amp; MySQL, automated RazorpayX digital payouts, Google Analytics 4 conversion tracking, and 2-hour doorstep logistics.
-        </p>
-        <div class="blog-card-footer">
-          <span class="blog-author">By Saniya Farooqui</span>
-          <a href="/blog/how-we-built-instantsellmart/" class="blog-link-arrow">Read Article →</a>
-        </div>
-      </article>
-
-      <!-- Blog Card 2 -->
-      <article class="blog-card-elevated reveal" style="transition-delay:0.1s">
-        <div class="blog-card-meta">
-          <span class="blog-tag-pill">Case Study &middot; Avishkar</span>
-          <span class="blog-read-time">⏱ 7 min read</span>
-        </div>
-        <h3 class="blog-card-heading">
-          <a href="/blog/how-i-built-kisanx/">How I Built KisanX Using MERN Stack &amp; React Native</a>
-        </h3>
-        <p class="blog-card-excerpt">
-          The technical decisions, architecture trade-offs, and complete rebuild behind taking KisanX from an initial PHP prototype to a full production MERN + React Native mobile ecosystem.
-        </p>
-        <div class="blog-card-footer">
-          <span class="blog-author">By Saniya Farooqui</span>
-          <a href="/blog/how-i-built-kisanx/" class="blog-link-arrow">Read Article →</a>
-        </div>
-      </article>
-
-      <!-- Blog Card 2 -->
-      <article class="blog-card-elevated reveal" style="transition-delay:0.1s">
-        <div class="blog-card-meta">
-          <span class="blog-tag-pill">Architecture</span>
-          <span class="blog-read-time">⏱ 5 min read</span>
-        </div>
-        <h3 class="blog-card-heading">
-          <a href="/blog/php-vs-mern/">PHP vs MERN Stack: Hard Lessons From Building Real Projects</a>
-        </h3>
-        <p class="blog-card-excerpt">
-          An honest, production-driven comparison of monolithic PHP/MySQL vs decoupled MERN architecture — authentication, API design, scalability, and developer experience.
-        </p>
-        <div class="blog-card-footer">
-          <span class="blog-author">By Saniya Farooqui</span>
-          <a href="/blog/php-vs-mern/" class="blog-link-arrow">Read Article →</a>
-        </div>
-      </article>
-
-      <!-- Blog Card 3 -->
-      <article class="blog-card-elevated reveal" style="transition-delay:0.2s">
-        <div class="blog-card-meta">
-          <span class="blog-tag-pill">Mobile &amp; Security</span>
-          <span class="blog-read-time">⏱ 6 min read</span>
-        </div>
-        <h3 class="blog-card-heading">
-          <a href="/blog/react-native-jwt-otp/">React Native JWT Auth with OTP Verification End-to-End</a>
-        </h3>
-        <p class="blog-card-excerpt">
-          Complete implementation blueprint for handling secure token storage, automatic token refreshing, and SMS OTP verification flows in React Native Expo mobile apps.
-        </p>
-        <div class="blog-card-footer">
-          <span class="blog-author">By Saniya Farooqui</span>
-          <a href="/blog/react-native-jwt-otp/" class="blog-link-arrow">Read Article →</a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="experience">
-  <div class="grid-bg" style="opacity:0.35"></div>
-  <div style="max-width:1100px;margin:0 auto" class="reveal">
-    <h2 class="section-title">EXPERIENCE</h2>
-    <div class="section-divider anim-draw"></div>
-  </div>
-
-  <div class="experience-grid">
-    <div class="exp-column exp-col-anim" data-tilt-3d>
-      <div class="exp-col-title">Freelance Experience</div>
-
-      <div class="exp-item">
-        <div class="exp-item-title">💼 Freelance Full-Stack Web &amp; App Developer</div>
-        <div class="exp-item-sub">Independent Client Delivery &nbsp;·&nbsp; Remote &amp; Mumbai</div>
-        <div class="exp-item-date">Jan 2026 – Present &nbsp;·&nbsp; 2 Major Paid Client Platforms Shipped</div>
-        <div class="exp-item-sub" style="margin-top:8px;font-size:12px;">Delivered end-to-end commercial web platforms from scoping &amp; UI/UX to backend APIs, database design, payment/webhook automation, and live deployment.</div>
-      </div>
-
-      <div class="exp-item">
-        <div class="exp-item-title">⚡ InstantSellMart (Client Platform)</div>
-        <div class="exp-item-sub">Architected PHP 8.2 REST APIs, MySQL schema, RazorpayX instant payout webhooks (HMAC-SHA256), PWA service worker, and GA4 telemetry.</div>
-        <div class="exp-item-date">instantsellmart.com &nbsp;·&nbsp; Production</div>
-      </div>
-
-      <div class="exp-item">
-        <div class="exp-item-title">💊 Nidhi Pharmaceuticals (Client Platform)</div>
-        <div class="exp-item-sub">Built Cloud Firestore medicine catalog across 20+ categories, tiered volume pricing engine, custom <code>security.js</code> protections, and <code>/admin</code> portal.</div>
-        <div class="exp-item-date">nidhipharmaceutical.com &nbsp;·&nbsp; Production</div>
-      </div>
-    </div>
-
-    <div class="exp-column exp-col-anim">
-      <div class="exp-col-title">Education</div>
-
-      <div class="exp-item">
-        <div class="exp-item-title">🎓 B.Sc. Information Technology</div>
-        <div class="exp-item-sub">Patkar-Varde College, Mumbai University · Semester V (Current)</div>
-        <div class="exp-item-date">FY GPA: 8.73 &nbsp;·&nbsp; SY GPA: 8.30 &nbsp;·&nbsp; Sem V GPA: 8.23 &nbsp;·&nbsp; Consistent Top Performer</div>
-        <div class="exp-item-sub" style="margin-top:8px;font-size:12px;">Software Engineering · Data Structures · Web Technologies · Database Management · IT Security. Built 2 production projects, earned 7 external certifications, maintained strong GPA.</div>
-      </div>
-
-      <div class="exp-item">
-        <div class="exp-item-title">🏫 HSC — Commerce</div>
-        <div class="exp-item-sub">Kapol School and College, Maharashtra State Board</div>
-        <div class="exp-item-date">March 2024 &nbsp;·&nbsp; 86.17% &nbsp;·&nbsp; Best Personality Award</div>
-        <div class="exp-item-sub" style="margin-top:8px;font-size:12px;">Best Personality Award — leadership, communication, and team contribution. Skills that carry directly into professional settings.</div>
-      </div>
-
-      <div class="exp-item">
-        <div class="exp-item-title">📜 SSC</div>
-        <div class="exp-item-sub">Maharashtra State Board</div>
-        <div class="exp-item-date">March 2022 &nbsp;·&nbsp; 85.60%</div>
-      </div>
-    </div>
-
-    <div class="exp-column exp-col-anim">
-      <div class="exp-col-title">Research</div>
-
-      <div class="exp-item">
-        <div class="exp-item-title">📊 Avishkar Research Convention</div>
-        <div class="exp-item-sub">KisanX — Direct-to-Consumer Platform for Farmers. Designed, built, and presented a working prototype and research paper at Mumbai University's inter-collegiate research convention. Selected from multiple institutional entries.</div>
-        <div class="exp-item-date">Mumbai University &nbsp;·&nbsp; 2024–25</div>
-      </div>
-
-      <div class="exp-item">
-        <div class="exp-item-title">🔬 Agricultural Supply Chain Research</div>
-        <div class="exp-item-sub">Identified technology-driven solutions to supply chain inefficiencies in Indian agriculture. Research directly informed the design and feature set of KisanX.</div>
-        <div class="exp-item-date">2024 &nbsp;·&nbsp; Applied Research</div>
-      </div>
-    </div>
-
-    <div class="exp-column exp-col-anim">
-      <div class="exp-col-title">Job Simulations</div>
-
-      <div class="exp-item">
-        <div class="exp-item-title">💻 Technology Job Simulation</div>
-        <div class="exp-item-sub"><strong style="font-family:'Oswald';font-size:11px;letter-spacing:0.5px;">Role:</strong> Software Developer Intern (Simulated) &nbsp;·&nbsp; <strong style="font-family:'Oswald';font-size:11px;letter-spacing:0.5px;">Org:</strong> Deloitte via Forage</div>
-        <div class="exp-item-date">March 2026 &nbsp;·&nbsp; Verified Digital Credential</div>
-        <div class="exp-item-sub" style="margin-top:8px;font-size:12px;">Completed enterprise software development tasks per Deloitte standards — structured problem-solving, code review, and professional documentation.</div>
-      </div>
-
-      <div class="exp-item">
-        <div class="exp-item-title">🛡️ Cybersecurity Job Simulation</div>
-        <div class="exp-item-sub"><strong style="font-family:'Oswald';font-size:11px;letter-spacing:0.5px;">Role:</strong> Security Analyst (Simulated) &nbsp;·&nbsp; <strong style="font-family:'Oswald';font-size:11px;letter-spacing:0.5px;">Org:</strong> Deloitte via Forage</div>
-        <div class="exp-item-date">June 2025 &nbsp;·&nbsp; Verified Digital Credential</div>
-        <div class="exp-item-sub" style="margin-top:8px;font-size:12px;">Threat analysis, security assessments, and incident response in simulated enterprise environments. Applied directly in development via JWT auth, input validation, and secure API design.</div>
-      </div>
-
-      <div class="virtual-logos">
-        <div class="virtual-logo logo-deloitte">Deloitte.</div>
-        <div class="virtual-logo logo-forage">forage</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== JOURNEY SECTION ===== -->
-<section id="journey">
-  <div class="grid-bg" style="opacity:0.3"></div>
-  <div style="max-width:1100px; margin:0 auto; padding:100px 60px 80px;">
-    <h2 class="section-title reveal">MY JOURNEY</h2>
-    <div class="section-divider anim-draw"></div>
-    <p class="source-tag">THE PATH THAT SHAPED ME</p>
-
-    <div class="journey-timeline">
-
-      <div class="journey-item reveal">
-        <div class="journey-icon">💻</div>
-        <div class="journey-content">
-          <div class="journey-year">2024</div>
-          <h3 class="journey-heading">The Spark — First Line of Code</h3>
-          <p class="journey-desc">Started B.Sc. IT — curiosity turned discipline. Went from first HTML tag to building backends with PHP and MySQL in under a year.</p>
-          <span class="journey-badge">🎯 Foundation Built</span>
-        </div>
-      </div>
-
-      <div class="journey-item reveal">
-        <div class="journey-icon">🌾</div>
-        <div class="journey-content">
-          <div class="journey-year">2025</div>
-          <h3 class="journey-heading">KisanX — From Idea to Reality</h3>
-          <p class="journey-desc">Built KisanX end-to-end — database, backend APIs, web UI, and mobile app. Selected and presented at Avishkar Research Convention, Mumbai University.</p>
-          <span class="journey-badge">🏆 Avishkar 2024–25 · Research Convention</span>
-        </div>
-      </div>
-
-      <div class="journey-item reveal">
-        <div class="journey-icon">🔐</div>
-        <div class="journey-content">
-          <div class="journey-year">2025</div>
-          <h3 class="journey-heading">Industry Exposure — Deloitte Simulations</h3>
-          <p class="journey-desc">Two Deloitte simulations via Forage: Technology & Cybersecurity. Enterprise workflows, threat analysis, and professional delivery standards.</p>
-          <span class="journey-badge">Deloitte · Technology & Cybersecurity</span>
-        </div>
-      </div>
-
-      <div class="journey-item reveal">
-        <div class="journey-icon">📚</div>
-        <div class="journey-content">
-          <div class="journey-year">2025</div>
-          <h3 class="journey-heading">Certifications — Sharpening the Toolkit</h3>
-          <p class="journey-desc">IIT Bombay (5x) — Advanced C++, PHP & MySQL, R, HTML. Python for Cyber Security via CS4ALL/Erasmus+. 7 verifiable certifications total.</p>
-          <span class="journey-badge">IIT Bombay · CS4ALL · Erasmus+</span>
-        </div>
-      </div>
-
-      <div class="journey-item reveal">
-        <div class="journey-icon">🚀</div>
-        <div class="journey-content">
-          <div class="journey-year">2026 → Now</div>
-          <h3 class="journey-heading">Freelance Client Delivery &amp; Full-Stack Engineering</h3>
-          <p class="journey-desc">Sem V. Shipping production paid client platforms (InstantSellMart &amp; Nidhi Pharmaceuticals), deepening React &amp; system design, and open to both freelance projects and software engineering internships.</p>
-          <span class="journey-badge">🎯 Open for Freelance &amp; Internships — 2026</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ===== WHY HIRE ME SECTION ===== -->
-<section id="why-hire-me" style="background:var(--paper);padding:100px 60px 80px;min-height:auto;position:relative;overflow:hidden;">
-  <div class="grid-bg" style="opacity:0.3"></div>
-  <div style="max-width:1100px;margin:0 auto;">
-    <h2 class="section-title reveal">WHY WORK WITH ME</h2>
-    <div class="section-divider anim-draw"></div>
-    <p class="source-tag">WHAT I BRING TO YOUR TEAM OR PROJECT</p>
-
-    <div class="brand-grid">
-
-      <div class="brand-card reveal">
-        <div class="brand-card-icon">⚡</div>
-        <h3 class="brand-card-title">Full-Stack Capability</h3>
-        <p class="brand-card-desc">React · Node.js · PHP · MongoDB · MySQL · React Native. One developer, end-to-end — no handoff delays, no context gaps.</p>
-      </div>
-
-      <div class="brand-card reveal">
-        <div class="brand-card-icon">✅</div>
-        <h3 class="brand-card-title">Clean Code Practices</h3>
-        <p class="brand-card-desc">Consistent naming, logical structure, clear separation of concerns. Code the next developer will actually thank you for.</p>
-      </div>
-
-      <div class="brand-card reveal">
-        <div class="brand-card-icon">📱</div>
-        <h3 class="brand-card-title">Responsive by Default</h3>
-        <p class="brand-card-desc">Mobile-first is the starting point, not a checkbox. Every interface — portfolio, KisanX, client sites — works on every screen.</p>
-      </div>
-
-      <div class="brand-card reveal">
-        <div class="brand-card-icon">🔄</div>
-        <h3 class="brand-card-title">Fast Learner</h3>
-        <p class="brand-card-desc">HTML to cross-platform mobile apps with JWT auth in under two years. New stack? Give me a week.</p>
-      </div>
-
-      <div class="brand-card reveal">
-        <div class="brand-card-icon">🧩</div>
-        <h3 class="brand-card-title">Full Ownership</h3>
-        <p class="brand-card-desc">KisanX — research, schema, APIs, UI, mobile, deployment. I know what ownership means: accountable for every decision, not just my slice.</p>
-      </div>
-
-      <div class="brand-card reveal">
-        <div class="brand-card-icon">🔍</div>
-        <h3 class="brand-card-title">Attention to Detail</h3>
-        <p class="brand-card-desc">Thoughtful error handling, consistent UI patterns, correct edge-case behaviour. The details are where good software becomes great.</p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ===== CURRENTLY LEARNING SECTION ===== -->
-<section id="learning" style="background:var(--bg2);padding:100px 20px 80px;min-height:auto;position:relative;overflow:hidden;">
-  <div class="grid-bg" style="opacity:0.3"></div>
-  <div style="max-width:1100px;margin:0 auto;">
-    <h2 class="section-title reveal">CURRENTLY LEARNING</h2>
-    <div class="section-divider anim-draw"></div>
-    <p class="source-tag">ALWAYS GROWING · ALWAYS BUILDING</p>
-
-    <div class="skills-grid reveal-stagger learning-grid" style="margin-top:32px;">
-
-      <div class="skill-card">
-        <div class="skill-icon" style="color:#f7df1e;font-family:'Bebas Neue';font-size:13px;letter-spacing:0">JS</div>
-        <div class="skill-name">Advanced JavaScript</div>
-        <div class="skill-level">Closures · Async/Await · Event Loop · Design Patterns</div>
-        <div class="skill-bar-outer"><div class="skill-bar-inner" style="width:0" data-width="70%"></div></div>
-      </div>
-
-      <div class="skill-card">
-        <div class="skill-icon" style="color:#61dafb">⚛</div>
-        <div class="skill-name">React.js (Advanced)</div>
-        <div class="skill-level">Hooks · Context API · Performance Optimization · Testing</div>
-        <div class="skill-bar-outer"><div class="skill-bar-inner" style="width:0" data-width="65%"></div></div>
-      </div>
-
-      <div class="skill-card">
-        <div class="skill-icon" style="color:#6cc24a;font-family:'Bebas Neue';font-size:12px;letter-spacing:0">API</div>
-        <div class="skill-name">REST API Design</div>
-        <div class="skill-level">Best Practices · Versioning · Auth · Documentation · Testing</div>
-        <div class="skill-bar-outer"><div class="skill-bar-inner" style="width:0" data-width="72%"></div></div>
-      </div>
-
-      <div class="skill-card">
-        <div class="skill-icon" style="color:var(--accent2);font-family:'Bebas Neue';font-size:11px;letter-spacing:0">SYS</div>
-        <div class="skill-name">System Design</div>
-        <div class="skill-level">Scalability · Load Balancing · Caching · Database Design</div>
-        <div class="skill-bar-outer"><div class="skill-bar-inner" style="width:0" data-width="40%"></div></div>
-      </div>
-
-    </div>
-
-    <div class="skills-infographic reveal reveal-scale" style="margin-top:24px;">
-      <div class="infographic-stat">
-        <span style="font-family:'Bebas Neue',cursive;font-size:40px;display:block;color:var(--dark)">4+</span>
-        <span class="infographic-lbl">Active Learning Tracks</span>
-      </div>
-      <div style="width:1px;height:50px;background:var(--dark);opacity:0.2"></div>
-      <div class="infographic-stat">
-        <span style="font-family:'Bebas Neue',cursive;font-size:40px;display:block;color:var(--dark)">7+</span>
-        <span class="infographic-lbl">Certifications Earned</span>
-      </div>
-      <div style="width:1px;height:50px;background:var(--dark);opacity:0.2"></div>
-      <div class="infographic-stat">
-        <span style="font-family:'Bebas Neue',cursive;font-size:40px;display:block;color:var(--dark)">2</span>
-        <span class="infographic-lbl">Industry Simulations</span>
-      </div>
-      <div style="width:1px;height:50px;background:var(--dark);opacity:0.2"></div>
-      <div class="infographic-stat">
-        <span style="font-family:'Bebas Neue',cursive;font-size:40px;display:block;color:var(--dark)">∞</span>
-        <span class="infographic-lbl">Curiosity Remaining</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== BRAND SECTION ===== -->
-<section id="brand">
-  <div class="grid-bg" style="opacity:0.25"></div>
-  <div style="max-width:1100px; margin:0 auto; padding:100px 60px 80px;">
-    <h2 class="section-title reveal">THE BRAND BEHIND THE CODE</h2>
-    <div class="section-divider anim-draw"></div>
-    <p class="source-tag">WHO IS SANIYA FAROOQUI?</p>
-
-    <div class="brand-grid">
-
-      <div class="brand-card reveal">
-        <div class="brand-card-icon">🎯</div>
-        <h3 class="brand-card-title">Passion for Technology</h3>
-        <p class="brand-card-desc">I build software because it's genuinely interesting — understanding why systems fail and how to make them better drives every project.</p>
-      </div>
-
-      <div class="brand-card reveal">
-        <div class="brand-card-icon">🔨</div>
-        <h3 class="brand-card-title">Building Useful Software</h3>
-        <p class="brand-card-desc">KisanX was built to help farmers, not to show off tech skills. The best code makes someone's work easier or life better.</p>
-      </div>
-
-      <div class="brand-card reveal">
-        <div class="brand-card-icon">📚</div>
-        <h3 class="brand-card-title">Learning Mindset</h3>
-        <p class="brand-card-desc">HTML → MERN → React Native in two years. I follow where problems lead, not where comfort stays.</p>
-      </div>
-
-      <div class="brand-card reveal">
-        <div class="brand-card-icon">🚀</div>
-        <h3 class="brand-card-title">Career Goals</h3>
-        <p class="brand-card-desc">Software engineering role (web or mobile) where I can contribute to real systems, get mentored, and grow fast by doing the work.</p>
-      </div>
-
-    </div>
-
-    <div class="brand-statement reveal">
-      <span class="brand-quote-mark">"</span>
-      <p class="brand-quote">I'm not building a career — I'm building useful things. The career will follow.</p>
-      <span class="brand-author">— Saniya Farooqui</span>
-    </div>
-
-  </div>
-</section>
-
-<section id="certifications">
-  <div class="grid-bg" style="opacity:0.3"></div>
-  <div class="cert-inner">
-    <h2 class="section-title reveal">CERTIFICATIONS</h2>
-    <div class="section-divider anim-draw"></div>
-
-    <table class="cert-table reveal">
-      <thead>
-        <tr><th style="width:40px"></th>
-        <th>Credentials</th>
-        <th style="text-align:right">Date</th>
-      </thead>
-      <tbody>
-        <tr class="cert-row">
-          <td class="cert-icon-cell"><div class="cert-icon-box">🔐</div></td>
-          <td>
-            <div class="cert-name">Python for Cyber Security</div>
-            <div class="cert-type">Patkar-Varde College &nbsp;·&nbsp; CS4ALL / Erasmus+ Programme &nbsp;·&nbsp; Issued: Dec 2025</div>
-            <div class="cert-type" style="margin-top:4px;color:var(--accent2);">Skills: Python scripting · Cybersecurity fundamentals · Threat analysis · Secure coding practices</div>
-          </td>
-          <td class="cert-score">
-            <div class="score-badge">Oct–Dec 2025</div>
-          </td>
-        </tr>
-        <tr class="cert-row">
-          <td class="cert-icon-cell"><div class="cert-icon-box">📜</div></td>
-          <td>
-            <div class="cert-name">Advanced C++ Training</div>
-            <div class="cert-type">IIT Bombay — Spoken Tutorial &nbsp;·&nbsp; Issued: Mar 2025</div>
-            <div class="cert-type" style="margin-top:4px;color:var(--accent2);">Skills: OOP in C++ · Memory management · STL · Templates · File handling</div>
-          </td>
-          <td class="cert-score">
-            <div class="score-badge">Mar 2025</div>
-          </td>
-        </tr>
-        <tr class="cert-row">
-          <td class="cert-icon-cell"><div class="cert-icon-box">📊</div></td>
-          <td>
-            <div class="cert-name">R Programming Training</div>
-            <div class="cert-type">IIT Bombay — EduPyramids &nbsp;·&nbsp; Issued: Feb 2026</div>
-            <div class="cert-type" style="margin-top:4px;color:var(--accent2);">Skills: R syntax · Data analysis · Statistical computing · Data visualisation</div>
-          </td>
-          <td class="cert-score">
-            <div class="score-badge">Feb 2026</div>
-          </td>
-        </tr>
-        <tr class="cert-row">
-          <td class="cert-icon-cell"><div class="cert-icon-box">🗄️</div></td>
-          <td>
-            <div class="cert-name">PHP &amp; MySQL Training</div>
-            <div class="cert-type">IIT Bombay — EduPyramids &nbsp;·&nbsp; Issued: Sep 2025</div>
-            <div class="cert-type" style="margin-top:4px;color:var(--accent2);">Skills: PHP server-side scripting · MySQL CRUD · Session management · Form handling · Database security</div>
-          </td>
-          <td class="cert-score">
-            <div class="score-badge">Sep 2025</div>
-          </td>
-        </tr>
-        <tr class="cert-row">
-          <td class="cert-icon-cell"><div class="cert-icon-box">🌐</div></td>
-          <td>
-            <div class="cert-name">HTML Training</div>
-            <div class="cert-type">IIT Bombay — Spoken Tutorial &nbsp;·&nbsp; Issued: Oct 2024</div>
-            <div class="cert-type" style="margin-top:4px;color:var(--accent2);">Skills: Semantic HTML5 · Web standards · Accessibility · Forms · Document structure</div>
-          </td>
-          <td class="cert-score">
-            <div class="score-badge">Oct 2024</div>
-          </td>
-        </tr>
-        <tr class="cert-row">
-          <td class="cert-icon-cell"><div class="cert-icon-box">💼</div></td>
-          <td>
-            <div class="cert-name">Technology Job Simulation</div>
-            <div class="cert-type">Deloitte (via Forage) &nbsp;·&nbsp; Verified Digital Credential &nbsp;·&nbsp; Mar 2026</div>
-            <div class="cert-type" style="margin-top:4px;color:var(--accent2);">Skills: Enterprise software development · Structured problem-solving · Code review · Professional documentation</div>
-          </td>
-          <td class="cert-score">
-            <div class="score-badge">Mar 2026</div>
-          </td>
-        </tr>
-        <tr class="cert-row">
-          <td class="cert-icon-cell"><div class="cert-icon-box">🛡️</div></td>
-          <td>
-            <div class="cert-name">Cybersecurity Job Simulation</div>
-            <div class="cert-type">Deloitte (via Forage) &nbsp;·&nbsp; Verified Digital Credential &nbsp;·&nbsp; Jun 2025</div>
-            <div class="cert-type" style="margin-top:4px;color:var(--accent2);">Skills: Threat analysis · Security assessments · Vulnerability identification · Incident response thinking</div>
-          </td>
-          <td class="cert-score">
-            <div class="score-badge">Jun 2025</div>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="workshops-title">Workshops &amp; Webinars</div>
-    <table class="cert-table">
-      <tbody>
-        <tr class="cert-row">
-          <td class="cert-icon-cell"><div class="cert-icon-box">🎯</div></td>
-          <td>
-            <div class="cert-name">Research in IT - AI Unleashed</div>
-            <div class="cert-type">RUSA-Sponsored International Webinar</div>
-          </td>
-          <td class="cert-score">
-            <div class="score-badge">Aug 2024</div>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-    <p style="font-family:'Source Serif 4',serif;font-size:13px;color:var(--text-light);margin-top:24px;font-weight:300;">All 7 credentials verified and authenticated from IIT Bombay, CS4ALL &amp; Deloitte.</p>
-  </div>
-</section>
-
-<!-- ===== SERVICES SECTION (LOCAL & COMMERCIAL SEO) ===== -->
-<section id="services" style="background:var(--bg2);padding:100px 60px 80px;min-height:auto;position:relative;overflow:hidden;">
-  <div class="grid-bg" style="opacity:0.3"></div>
-  <div style="max-width:1100px;margin:0 auto;">
-    <h2 class="section-title reveal">WEB DEVELOPMENT SERVICES</h2>
-    <div class="section-divider anim-draw"></div>
-    <p class="source-tag">MUMBAI · VASAI-VIRAR · NALLASOPARA · PALGHAR · REMOTE WORLDWIDE</p>
-    <p style="font-family:'Source Serif 4',serif;font-size:14px;line-height:1.75;color:var(--text-light);max-width:720px;margin:14px 0 32px;font-weight:300;">Looking for a reliable <strong style="color:var(--dark);font-weight:600;">web developer in Mumbai</strong> or a <strong style="color:var(--dark);font-weight:600;">freelance web developer near you</strong> in Vasai-Virar, Nallasopara, Borivali, or Thane? I design and build fast, mobile-first websites and full-stack apps tailored to convert visitors into customers.</p>
-
-    <div class="brand-grid">
-
-      <div class="brand-card reveal">
-        <div class="brand-card-icon">🌐</div>
-        <h3 class="brand-card-title">Custom Business Websites</h3>
-        <p class="brand-card-desc">Fast, responsive, SEO-ready websites for startups, clinics, real estate agencies, and local businesses in Mumbai &amp; Vasai-Virar.</p>
-      </div>
-
-      <div class="brand-card reveal">
-        <div class="brand-card-icon">⚙️</div>
-        <h3 class="brand-card-title">Full-Stack Web Apps (MERN / PHP)</h3>
-        <p class="brand-card-desc">End-to-end custom web applications with React.js, Node.js, Express, PHP, MySQL &amp; MongoDB — built for scale and security.</p>
-      </div>
-
-      <div class="brand-card reveal">
-        <div class="brand-card-icon">🛒</div>
-        <h3 class="brand-card-title">E-Commerce &amp; Booking Stores</h3>
-        <p class="brand-card-desc">Product catalogs, cart &amp; checkout flows, WhatsApp order integration, and admin dashboards for Indian D2C &amp; local brands.</p>
-      </div>
-
-      <div class="brand-card reveal">
-        <div class="brand-card-icon">📱</div>
-        <h3 class="brand-card-title">React Native Mobile Apps</h3>
-        <p class="brand-card-desc">Cross-platform Android &amp; iOS apps with OTP/JWT authentication, REST APIs, and smooth native-feeling performance.</p>
-      </div>
-
-      <div class="brand-card reveal">
-        <div class="brand-card-icon">🏠</div>
-        <h3 class="brand-card-title">High-Converting Landing Pages</h3>
-        <p class="brand-card-desc">Zero-bloat, fast-loading lead generation pages for real estate, coaching classes, and local service providers.</p>
-      </div>
-
-      <div class="brand-card reveal">
-        <div class="brand-card-icon">🚀</div>
-        <h3 class="brand-card-title">Website Redesign &amp; Local SEO</h3>
-        <p class="brand-card-desc">Fix slow or outdated websites with Core Web Vitals optimization, JSON-LD schema markup, and Mumbai local SEO.</p>
-      </div>
-
-    </div>
-
-    <div style="margin-top:32px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
-      <a href="/services/" class="card-btn primary" style="font-size:12px;letter-spacing:1.5px;">Explore Full Services &amp; Quote Builder →</a>
-      <a href="https://wa.me/917666886033?text=Hi%20Saniya%2C%20I%20saw%20your%20portfolio%20and%20want%20a%20free%20quote%20for%20my%20website." target="_blank" class="card-btn" style="font-size:12px;letter-spacing:1.5px;">Get a Free Quote on WhatsApp →</a>
-      <span style="font-family:'Source Serif 4',serif;font-size:12px;color:var(--text-light);font-weight:300;">100% source code ownership &middot; Milestone-based &middot; Reply within 24h</span>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="grid-bg" style="opacity:0.35"></div>
-  <div style="max-width:1100px;margin:0 auto" class="reveal">
-    <h2 class="section-title">ACHIEVEMENTS &amp; CONTACT</h2>
-    <div class="section-divider anim-draw"></div>
-    <p class="source-tag" style="margin-bottom:0">OPEN TO: FREELANCE PROJECTS &nbsp;·&nbsp; INTERNSHIPS &nbsp;·&nbsp; CUSTOM WEB &amp; APP BUILDS &nbsp;·&nbsp; ENTRY-LEVEL ROLES</p>
-  </div>
-
-  <div class="contact-inner">
-    <div class="contact-reveal">
-      <div style="font-family:'Oswald';font-size:16px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--dark);margin-bottom:20px">
-        Achievements
-      </div>
-
-      <div class="soft-skills-grid reveal-stagger">
-        <div class="soft-skill-item">
-          <div class="soft-skill-icon">🏆</div>
-          <div class="soft-skill-name">Avishkar 2024–25</div>
-          <div class="soft-skill-desc">Presented KisanX at Mumbai University's inter-collegiate research convention — from problem statement to deployed product.</div>
-        </div>
-        <div class="soft-skill-item">
-          <div class="soft-skill-icon">🌾</div>
-          <div class="soft-skill-name">KisanX Platform</div>
-          <div class="soft-skill-desc">Full-stack agricultural marketplace — web (PHP/MySQL) + mobile (MERN + React Native). Developer, architecture to deployment.</div>
-        </div>
-        <div class="soft-skill-item">
-          <div class="soft-skill-icon">💼</div>
-          <div class="soft-skill-name">Deloitte Simulations</div>
-          <div class="soft-skill-desc">Technology & Cybersecurity simulations via Forage — verified credentials, enterprise workflows.</div>
-        </div>
-        <div class="soft-skill-item">
-          <div class="soft-skill-icon">🎓</div>
-          <div class="soft-skill-name">FY 8.73 · SY 8.30 · Sem V 8.23</div>
-          <div class="soft-skill-desc">Consistent top-tier academic GPA across all semesters of B.Sc. IT while shipping production client platforms and earning certifications.</div>
-        </div>
-        <div class="soft-skill-item">
-          <div class="soft-skill-icon">🥇</div>
-          <div class="soft-skill-name">Best Personality Award</div>
-          <div class="soft-skill-desc">HSC recognition for leadership, communication, and positive team contribution.</div>
-        </div>
-        <div class="soft-skill-item">
-          <div class="soft-skill-icon">🏅</div>
-          <div class="soft-skill-name">IIT Bombay Certified</div>
-          <div class="soft-skill-desc">5 IIT Bombay certifications: C++, PHP & MySQL, R Programming, HTML, Python for Cyber Security (CS4ALL/Erasmus+).</div>
-        </div>
-      </div>
-
-      <div class="languages-section">
-        <div class="lang-title">Languages</div>
-        <div class="lang-tags">
-          <span class="lang-tag">English</span>
-          <span class="lang-tag">Hindi</span>
-          <span class="lang-tag">Marathi</span>
-        </div>
-      </div>
-
-      <div class="social-row" style="margin-top:24px">
-        <a class="social-btn" href="https://github.com/Saniya1207" title="GitHub">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-        </a>
-        <a class="social-btn" href="https://www.linkedin.com/in/saniya-farooqui-dev/" title="LinkedIn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-        </a>
-      </div>
-    </div><!-- end contact-reveal -->
-
-    <div class="contact-reveal" style="transition-delay:0.2s">
-      <div class="contact-form-title">GET IN TOUCH</div>
-      <p style="font-family:'Source Serif 4',serif;font-size:13px;line-height:1.75;color:var(--text-light);font-weight:300;margin-bottom:20px;">Freelance projects · Internships · Custom websites &amp; MVPs · Entry-level roles — I'm open. I respond within 24 hours and take every opportunity seriously.</p>
-
-      <!-- Info Cards -->
-      <div class="contact-info-cards">
-        <div class="contact-info-card">
-          <span class="contact-info-icon">✉️</span>
-          <div>
-            <div class="contact-info-label">EMAIL</div>
-            <a href="mailto:saniya122400@gmail.com" class="contact-info-value">saniya122400@gmail.com</a>
-          </div>
-        </div>
-        <div class="contact-info-card">
-          <span class="contact-info-icon">📍</span>
-          <div>
-            <div class="contact-info-label">LOCATION</div>
-            <div class="contact-info-value">Virar, Mumbai, India</div>
-          </div>
-        </div>
-      </div>
-
-      <a href="https://wa.me/917666886033" class="download-btn" style="margin-top:10px;" target="_blank">
-        📲 MESSAGE ON WHATSAPP
+  <!-- Top Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="brand-logo" aria-label="Saniya Farooqui Home">
+        <img src="/assets/images/sf-logo.webp" alt="Saniya Farooqui SF Logo" class="brand-logo-img" width="60" height="44" />
       </a>
-      <a href="/RESUME.pdf" class="download-btn">⬇ DOWNLOAD CV (PDF)</a>
+      <span class="nav-divider" aria-hidden="true"></span>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">HOME</a>
+        <a href="#about" class="nav-link">ABOUT</a>
+        <a href="#skills" class="nav-link">SKILLS</a>
+        <a href="#projects" class="nav-link">PROJECTS</a>
+        <a href="/services/" class="nav-link">SERVICES</a>
+        <a href="/blog/" class="nav-link">BLOG</a>
+        <a href="#experience" class="nav-link">EXPERIENCE</a>
+        <a href="#certifications" class="nav-link">CERTIFICATIONS</a>
+        <a href="#achievements" class="nav-link">ACHIEVEMENTS</a>
+        <a href="#contact" class="nav-link">CONTACT</a>
+        <div class="mobile-menu-footer">
+          <div class="mobile-menu-connect-title">Let’s Connect ♡</div>
+          <div class="mobile-menu-contact-row">
+            <a href="https://wa.me/917666886033" target="_blank" rel="noopener" class="mobile-contact-chip primary">💬 WhatsApp</a>
+            <a href="mailto:saniya122400@gmail.com" class="mobile-contact-chip">✉ Email</a>
+            <a href="https://github.com/Saniya1207" target="_blank" rel="noopener" class="mobile-contact-chip">GitHub</a>
+            <a href="https://www.linkedin.com/in/saniya-farooqui-dev/" target="_blank" rel="noopener" class="mobile-contact-chip">LinkedIn</a>
+            <a href="/RESUME.pdf" download class="mobile-contact-chip">📄 Resume</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="nav-right">
+        <a href="#contact" class="availability-pill" title="Open for Freelance Projects &amp; Internships">
+          <span class="status-dot"></span>
+          <span>Available for Work</span>
+          <span class="pill-sparkle">✦</span>
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="hero-section">
+      <div class="hero-organic-bg" aria-hidden="true">
+        <svg viewBox="0 0 1440 820" fill="none" preserveAspectRatio="none">
+          <path d="M980 0C1150 90 1320 60 1440 160V820H620C740 690 830 580 860 440C890 300 840 130 980 0Z" fill="url(#heroPinkGrad)" opacity="0.55"/>
+          <path d="M0 640C180 580 340 690 520 750C660 795 790 790 920 820H0V640Z" fill="#F9E3E7" opacity="0.45"/>
+          <defs>
+            <linearGradient id="heroPinkGrad" x1="620" y1="0" x2="1440" y2="820" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#F8D8DE"/>
+              <stop offset="1" stop-color="#F2C3CC"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hello-row">
+            <span class="sparkle-icon">✦</span>
+            <span class="hello-text">Hello, I’m</span>
+            <span class="hello-line"></span>
+            <svg class="pink-burst" width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+              <path d="M8 22L22 8" stroke="#E2879D" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M14 28L32 18" stroke="#E2879D" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M16 33L33 30" stroke="#E2879D" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="hero-name-wrap">
+            <h1 class="hero-first">SANIYA</h1>
+            <div class="hero-last-wrap">
+              <span class="hero-last">FAROOQUI</span>
+              <svg class="name-swash" viewBox="0 0 420 28" fill="none" aria-hidden="true">
+                <path d="M6 16C110 22 250 18 412 8" stroke="#C84B74" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <svg class="hero-curved-arrow" width="90" height="82" viewBox="0 0 90 82" fill="none" aria-hidden="true">
+              <path d="M8 14C46 4 74 26 66 56C63 66 54 72 48 73" stroke="#4A0E2A" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M54 66L46 74L56 77" stroke="#4A0E2A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M77 56L79 62L85 64L79 66L77 72L75 66L69 64L75 62L77 56Z" fill="#4A0E2A"/>
+            </svg>
+          </div>
+
+          <div class="role-block">
+            <div class="role-title-row">
+              <span class="role-bar"></span>
+              <h2 class="role-title">FREELANCE FULL-STACK WEB &amp; APP DEVELOPER · MUMBAI &amp; VASAI-VIRAR</h2>
+            </div>
+            <div class="stack-pill">MERN STACK &nbsp;•&nbsp; PHP &amp; MYSQL &nbsp;•&nbsp; REACT NATIVE &nbsp;•&nbsp; OPEN FOR FREELANCE &amp; INTERNSHIPS</div>
+          </div>
+
+          <p class="hero-desc">
+            I design and build <em>fast, SEO-ready websites, SaaS dashboards, and production web &amp; mobile apps</em> from database to deployment. <strong>3 Live Client Platforms Shipped</strong> · Co-Founder of <strong>KisanX</strong> · Presented at Avishkar · IIT Bombay Certified.
+            <svg class="doodle-heart" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 20C12 20 4 14.5 4 8.8C4 6.2 6 4.5 8.2 4.5C9.8 4.5 11.2 5.4 12 6.8C12.8 5.4 14.2 4.5 15.8 4.5C18 4.5 20 6.2 20 8.8C20 14.5 12 20 12 20Z" stroke="#C84B74" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore my projects</span>
+              <span class="btn-circle-arrow">→</span>
+            </a>
+            <a href="/RESUME.pdf" download class="btn btn-outline">
+              <span>Download Resume</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+            </a>
+            <a href="/services/" class="btn btn-outline-soft">Services →</a>
+          </div>
+
+          <div class="hero-tech-strip" aria-label="Core Technologies">
+            <div class="tech-tile" title="MongoDB">
+              <svg viewBox="0 0 24 24" width="24" height="24"><path fill="#47A248" d="M12.3 2.1c-.2-.2-.4-.2-.6 0C9.1 5.1 7.6 8.3 7.6 11.9c0 3.7 1.9 6.6 4.1 8.2v1.8c0 .3.2.5.5.5s.5-.2.5-.5v-1.8c2.2-1.6 4.1-4.5 4.1-8.2 0-3.6-1.5-6.8-4.5-9.8z"/><path fill="#4DB33D" d="M12 2.4v17.4c2-1.5 3.8-4.3 3.8-7.9 0-3.4-1.4-6.4-3.8-9.5z"/></svg>
+            </div>
+            <div class="tech-tile" title="Express.js"><span class="express-glyph">E</span></div>
+            <div class="tech-tile" title="React">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#61DAFB" stroke-width="1.6">
+                <circle cx="12" cy="12" r="2.1" fill="#61DAFB" stroke="none"/>
+                <ellipse cx="12" cy="12" rx="9.5" ry="3.8"/>
+                <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/>
+                <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/>
+              </svg>
+            </div>
+            <div class="tech-tile" title="Node.js">
+              <svg viewBox="0 0 24 24" width="24" height="24"><path fill="#68A063" d="M12 2L3.5 6.9v9.8L12 21.6l8.5-4.9V6.9L12 2zm0 2.2l6.6 3.8v7.6L12 19.4l-6.6-3.8V8L12 4.2z"/><text x="7.4" y="14.5" font-size="7" font-weight="700" fill="#68A063" font-family="sans-serif">JS</text></svg>
+            </div>
+            <div class="tech-tile" title="PHP">
+              <svg viewBox="0 0 24 24" width="24" height="24"><ellipse cx="12" cy="12" rx="10.5" ry="6.5" fill="#777BB4"/><text x="5.2" y="14.6" font-size="7.5" font-weight="800" fill="#fff" font-family="sans-serif">php</text></svg>
+            </div>
+            <div class="tech-tile" title="Firebase">
+              <svg viewBox="0 0 24 24" width="22" height="22"><path fill="#FFA000" d="M4.5 18.5L7.4 4.1c.2-.8 1.2-.9 1.6-.2l2.6 4.8L4.5 18.5z"/><path fill="#F57C00" d="M19.5 18.5L16.8 6.9c-.2-.7-1-.9-1.5-.4L4.5 18.5l7.1 4c.3.2.7.2 1 0l6.9-4z"/><path fill="#FFCA28" d="M13.6 10.6l-2-3.9-7.1 11.8 9.1-7.9z"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="handwritten-note top-note">
+            <span>Turning ideas into<br/>digital experiences</span>
+            <span class="note-sparkle">✧</span>
+            <svg class="note-arrow" width="52" height="44" viewBox="0 0 52 44" fill="none">
+              <path d="M48 8C26 4 12 18 10 36" stroke="#4A0E2A" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M5 29L10 37L17 31" stroke="#4A0E2A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="hero-image-frame" data-tilt-3d>
+            <img src="/assets/images/hero-desk.webp" alt="Saniya Farooqui's developer desk setup with laptop, React/Node/MongoDB books, SF mug, pink flowers, and sleeping cat" width="960" height="768" class="hero-desk-img" fetchpriority="high" />
+          </div>
+
+          <div class="handwritten-note bottom-note">
+            <span>Let’s build<br/>something great!</span>
+            <span class="note-sparkle">✧</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT ME SECTION -->
+    <section id="about" class="section about-section">
+      <div id="profile" style="position:relative;top:-80px;"></div>
+      <div class="container split-layout">
+        <div class="section-left">
+          <div class="eyebrow">PROFESSIONAL PROFILE <span class="sparkle">✦</span></div>
+          <h2 class="section-title">About Me &amp;<br/>What I Ship <span class="heart">♡</span></h2>
+          <p class="section-body">
+            Saniya Farooqui is a B.Sc. IT student at <strong>Patkar-Varde College, Mumbai University</strong> (Sem V · GPA 8.23 · FY 8.73 · SY 8.30) and a freelance full-stack web &amp; app developer in Mumbai &amp; Vasai-Virar who ships real production software.
+          </p>
+          <p class="section-body" style="margin-top:-12px;">
+            Co-Founder of <strong>KisanX</strong> (selected at Avishkar Research Convention, Mumbai University) and builder of 3 live paid client platforms (<strong>InstantSellMart</strong>, <strong>Nidhi Pharmaceuticals</strong>, and <strong>New Sitara Khata PWA</strong>). Certified by <strong>IIT Bombay (5x)</strong> &amp; Deloitte job simulations (Tech + Cybersecurity) via Forage. Actively taking on freelance projects while open to software engineering internships.
+          </p>
+          <div class="trait-pills">
+            <span class="trait-pill">6+ Projects Shipped</span>
+            <span class="trait-pill">7 Certifications</span>
+            <span class="trait-pill">12+ Technologies</span>
+            <span class="trait-pill">8.23 Sem V GPA</span>
+          </div>
+          <button type="button" class="btn btn-primary" id="openAboutModalBtn">
+            <span>Know more about me</span>
+            <span class="btn-arrow-ne">↗</span>
+          </button>
+        </div>
+
+        <div class="about-visual">
+          <div class="polaroid-collage">
+            <div class="polaroid polaroid-1" data-tilt-3d>
+              <img src="/assets/images/about-desk.webp" alt="Cozy sunlit developer desk" loading="lazy" decoding="async" />
+            </div>
+            <div class="polaroid polaroid-2" data-tilt-3d>
+              <img src="/assets/images/about-flowers.webp" alt="Pink flowers in glass vase" loading="lazy" decoding="async" />
+            </div>
+            <svg class="ribbon-bow" width="76" height="62" viewBox="0 0 76 62" fill="none" aria-hidden="true">
+              <path d="M38 28C22 14 8 18 12 30C15 39 28 34 38 28Z" fill="#ECA8B9" stroke="#C84B74" stroke-width="1.5"/>
+              <path d="M38 28C54 14 68 18 64 30C61 39 48 34 38 28Z" fill="#ECA8B9" stroke="#C84B74" stroke-width="1.5"/>
+              <path d="M35 30L24 54L33 48L38 31" fill="#F2BAC8" stroke="#C84B74" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M41 30L52 54L43 48L38 31" fill="#F2BAC8" stroke="#C84B74" stroke-width="1.5" stroke-linejoin="round"/>
+              <circle cx="38" cy="28" r="5" fill="#D14D72"/>
+            </svg>
+            <div class="torn-note">
+              <span>Dream Big</span>
+              <span>Code Bigger ♡</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TECHNICAL SKILLS SECTION (CATEGORIZED WITH REAL LOGOS) -->
+    <section id="skills" class="section skills-section">
+      <div class="container">
+        <div class="projects-head-row">
+          <div>
+            <div class="eyebrow">TECHNICAL SKILLS <span class="sparkle">✦</span></div>
+            <h2 class="section-title" style="margin-bottom:6px;">Technologies I Work With <span class="heart">♡</span></h2>
+            <p class="section-body" style="margin-bottom:0;max-width:560px;">Organized by layer — Frontend, Backend &amp; APIs, Databases &amp; Cloud, and Mobile &amp; Tools.</p>
+          </div>
+          <button type="button" class="btn btn-outline-soft" id="openSkillsModalBtn">
+            <span>View full stack breakdown</span>
+            <span class="btn-arrow-ne">↗</span>
+          </button>
+        </div>
+
+        <div class="skills-cat-wrap">
+          <!-- FRONTEND -->
+          <div class="skill-cat-group" data-tilt-3d>
+            <div class="skill-cat-title">✦ Frontend</div>
+            <div class="skill-cat-items">
+              <div class="skill-mini-card">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#00B4D8" stroke-width="1.6"><circle cx="12" cy="12" r="2.1" fill="#00B4D8" stroke="none"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/></svg>
+                <span>React.js</span>
+              </div>
+              <div class="skill-mini-card">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#111"/><path d="M9 16V8l7 10V8" stroke="#fff" stroke-width="1.6" fill="none"/></svg>
+                <span>Next.js</span>
+              </div>
+              <div class="skill-mini-card">
+                <svg viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="3" fill="#F7DF1E"/><text x="6.5" y="17.5" font-size="10" font-weight="800" fill="#111" font-family="sans-serif">JS</text></svg>
+                <span>JavaScript</span>
+              </div>
+              <div class="skill-mini-card">
+                <svg viewBox="0 0 24 24"><path fill="#E34F26" d="M4 3l1.5 16.5L12 21.5l6.5-2L20 3H4z"/><path fill="#fff" d="M12 6.5H7.8l.3 3H12v2.4H8.3l.2 2.5 3.5 1 3.5-1 .4-4.5H12V6.5z"/></svg>
+                <span>HTML5</span>
+              </div>
+              <div class="skill-mini-card">
+                <svg viewBox="0 0 24 24"><path fill="#1572B6" d="M4 3l1.5 16.5L12 21.5l6.5-2L20 3H4z"/><path fill="#fff" d="M12 6.5H7.8l.2 2.3H12v2.3H8.2l.2 2.3 3.6 1 3.6-1 .4-4.6H12V6.5z"/></svg>
+                <span>CSS3</span>
+              </div>
+              <div class="skill-mini-card">
+                <svg viewBox="0 0 24 24" fill="#38BDF8"><path d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35.98 1 2.12 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C15.61 7.15 14.47 6 12 6zM7 12c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35.98 1 2.12 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C10.61 13.15 9.47 12 7 12z"/></svg>
+                <span>Tailwind CSS</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- BACKEND & APIS -->
+          <div class="skill-cat-group" data-tilt-3d>
+            <div class="skill-cat-title">✦ Backend &amp; APIs</div>
+            <div class="skill-cat-items">
+              <div class="skill-mini-card">
+                <svg viewBox="0 0 24 24"><path fill="#539E43" d="M12 2L3.5 6.9v9.8L12 21.6l8.5-4.9V6.9L12 2z"/><text x="6.5" y="14.5" font-size="7" font-weight="800" fill="#fff" font-family="sans-serif">Node</text></svg>
+                <span>Node.js</span>
+              </div>
+              <div class="skill-mini-card">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#222"/><text x="6" y="15.5" font-size="9" font-weight="700" fill="#fff" font-family="serif">Ex</text></svg>
+                <span>Express.js</span>
+              </div>
+              <div class="skill-mini-card">
+                <svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10.5" ry="6.5" fill="#777BB4"/><text x="5.2" y="14.6" font-size="7.5" font-weight="800" fill="#fff" font-family="sans-serif">php</text></svg>
+                <span>PHP 8.2</span>
+              </div>
+              <div class="skill-mini-card">
+                <svg viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="3" fill="#3178C6"/><text x="6" y="17" font-size="9.5" font-weight="800" fill="#fff" font-family="sans-serif">TS</text></svg>
+                <span>TypeScript</span>
+              </div>
+              <div class="skill-mini-card">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#3776AB"/><text x="6.5" y="15.5" font-size="8.5" font-weight="800" fill="#FFD43B" font-family="sans-serif">Py</text></svg>
+                <span>Python</span>
+              </div>
+              <div class="skill-mini-card">
+                <svg viewBox="0 0 24 24"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="#00599C"/><text x="5" y="15" font-size="8" font-weight="800" fill="#fff" font-family="sans-serif">C++</text></svg>
+                <span>C++</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- DATABASES & CLOUD -->
+          <div class="skill-cat-group" data-tilt-3d>
+            <div class="skill-cat-title">✦ Databases &amp; Cloud</div>
+            <div class="skill-cat-items">
+              <div class="skill-mini-card">
+                <svg viewBox="0 0 24 24"><path fill="#47A248" d="M12.3 2.1c-.2-.2-.4-.2-.6 0C9.1 5.1 7.6 8.3 7.6 11.9c0 3.7 1.9 6.6 4.1 8.2v1.8c0 .3.2.5.5.5s.5-.2.5-.5v-1.8c2.2-1.6 4.1-4.5 4.1-8.2 0-3.6-1.5-6.8-4.5-9.8z"/></svg>
+                <span>MongoDB</span>
+              </div>
+              <div class="skill-mini-card">
+                <svg viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="4" fill="#00758F"/><text x="4.5" y="15" font-size="7.2" font-weight="800" fill="#fff" font-family="sans-serif">SQL</text></svg>
+                <span>MySQL</span>
+              </div>
+              <div class="skill-mini-card">
+                <svg viewBox="0 0 24 24"><path fill="#FFA000" d="M4.5 18.5L7.4 4.1c.2-.8 1.2-.9 1.6-.2l2.6 4.8L4.5 18.5z"/><path fill="#F57C00" d="M19.5 18.5L16.8 6.9c-.2-.7-1-.9-1.5-.4L4.5 18.5l7.1 4c.3.2.7.2 1 0l6.9-4z"/></svg>
+                <span>Firebase</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- MOBILE & TOOLS -->
+          <div class="skill-cat-group" data-tilt-3d>
+            <div class="skill-cat-title">✦ Mobile &amp; Dev Tools</div>
+            <div class="skill-cat-items">
+              <div class="skill-mini-card">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#00B4D8" stroke-width="1.6"><circle cx="12" cy="12" r="2.1" fill="#00B4D8" stroke="none"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/></svg>
+                <span>React Native</span>
+              </div>
+              <div class="skill-mini-card">
+                <svg viewBox="0 0 24 24"><path fill="#F05032" d="M21.6 11.2l-8.8-8.8c-.5-.5-1.2-.5-1.7 0L9.2 4.3l2.3 2.3c.5-.2 1.1-.1 1.5.3.4.4.5 1 .3 1.5l2.2 2.2c.5-.2 1.1-.1 1.5.3.6.6.6 1.6 0 2.2-.6.6-1.6.6-2.2 0-.4-.4-.5-1-.3-1.5l-2-2v5.4c.1.1.3.2.4.3.6.6.6 1.6 0 2.2-.6.6-1.6.6-2.2 0-.6-.6-.6-1.6 0-2.2.2-.2.4-.3.6-.4V9.4c-.2-.1-.4-.2-.6-.4-.4-.4-.5-1-.3-1.5L8.2 5.2l-5.8 5.8c-.5.5-.5 1.2 0 1.7l8.8 8.8c.5.5 1.2.5 1.7 0l8.7-8.7c.5-.5.5-1.2 0-1.6z"/></svg>
+                <span>Git</span>
+              </div>
+              <div class="skill-mini-card">
+                <svg viewBox="0 0 24 24" fill="#181717"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-1.05-.01-1.91-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FEATURED PROJECTS SECTION (DETAILED & COMPLETE) -->
+    <section id="projects" class="section projects-section">
+      <div class="container">
+        <div class="projects-head-row">
+          <div>
+            <div class="eyebrow">✦ COMMERCIAL CLIENT PLATFORMS &amp; RESEARCH FLAGSHIPS ✦</div>
+            <h2 class="section-title" style="margin-bottom:6px;">Featured &amp; Client Projects <span class="heart">♡</span></h2>
+            <p class="section-body" style="margin-bottom:0;max-width:600px;">3 live paid client platforms with first-screen previews, plus KisanX &amp; client websites. Click any card for full Problem / Solution / Role details.</p>
+          </div>
+          <div class="proj-filter-bar">
+            <button type="button" class="proj-filter-btn active" data-filter="all">All (7)</button>
+            <button type="button" class="proj-filter-btn" data-filter="client">💼 Client Paid (3)</button>
+            <button type="button" class="proj-filter-btn" data-filter="flagship">🏆 Flagship (1)</button>
+            <button type="button" class="proj-filter-btn" data-filter="websites">🌐 Websites (3)</button>
+          </div>
+        </div>
+
+        <!-- 3 PAID CLIENT PROJECTS WITH FIRST-SCREEN SCREENSHOTS -->
+        <div class="projects-detailed-grid" data-proj-cat="client">
+          <!-- Client Project 1: InstantSellMart -->
+          <article class="detailed-project-card project-card" data-project="instantsellmart" data-tilt-3d tabindex="0">
+            <a href="https://www.instantsellmart.com/" target="_blank" rel="noopener" class="detailed-proj-thumb" onclick="event.stopPropagation()">
+              <span class="project-screen-badge">💼 Client Paid Project</span>
+              <img src="/assets/images/instantsellmart-home.webp" alt="InstantSellMart homepage first screen" width="960" height="600" loading="lazy" decoding="async" />
+            </a>
+            <div class="detailed-proj-meta">
+              <h3>InstantSellMart</h3>
+              <div class="detailed-proj-stack">PHP 8.2 · MySQL · RazorpayX · PWA · GA4</div>
+              <p class="detailed-proj-desc">Commercial appliance resale &amp; 2-hour doorstep logistics platform across Mumbai. Architected PHP 8.2 REST APIs, InnoDB schema, HMAC-SHA256 RazorpayX payout webhooks &amp; mobile UX.</p>
+            </div>
+            <div class="proj-pill-row">
+              <span class="proj-tech-pill">2-Hr Pickup</span>
+              <span class="proj-tech-pill">RazorpayX Payouts</span>
+              <span class="proj-tech-pill">Co-built w/ Aniket Dubey</span>
+            </div>
+            <div class="detailed-proj-actions" onclick="event.stopPropagation()">
+              <a href="https://www.instantsellmart.com/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live Site ↗</a>
+              <a href="https://github.com/Saniya1207/InstantSellMart" target="_blank" rel="noopener" class="btn btn-outline-soft btn-sm">GitHub</a>
+              <a href="/blog/how-we-built-instantsellmart/" class="btn btn-outline-soft btn-sm">Case Study</a>
+            </div>
+          </article>
+
+          <!-- Client Project 2: Nidhi Pharmaceuticals -->
+          <article class="detailed-project-card project-card" data-project="nidhipharma" data-tilt-3d tabindex="0">
+            <a href="https://nidhipharmaceutical.com/" target="_blank" rel="noopener" class="detailed-proj-thumb" onclick="event.stopPropagation()">
+              <span class="project-screen-badge">💼 Client Paid Project</span>
+              <img src="/assets/images/nidhipharma-home.webp" alt="Nidhi Pharmaceuticals homepage first screen" width="960" height="600" loading="lazy" decoding="async" />
+            </a>
+            <div class="detailed-proj-meta">
+              <h3>Nidhi Pharmaceuticals</h3>
+              <div class="detailed-proj-stack">Firebase · Cloud Firestore · ES6+ · Security.js</div>
+              <p class="detailed-proj-desc">International medicine marketplace across 20+ categories with tiered volume pricing (30–500 units), WhatsApp Express checkout, atomic stock decrement, Anti-XSS security &amp; <code>/admin</code> portal.</p>
+            </div>
+            <div class="proj-pill-row">
+              <span class="proj-tech-pill">20+ Categories</span>
+              <span class="proj-tech-pill">Admin Portal</span>
+              <span class="proj-tech-pill">WhatsApp Express</span>
+            </div>
+            <div class="detailed-proj-actions" onclick="event.stopPropagation()">
+              <a href="https://nidhipharmaceutical.com/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live Site ↗</a>
+              <a href="https://github.com/Saniya1207/nidhi-pharmaceutical" target="_blank" rel="noopener" class="btn btn-outline-soft btn-sm">GitHub</a>
+            </div>
+          </article>
+
+          <!-- Client Project 3: New Sitara Khata PWA -->
+          <article class="detailed-project-card project-card" data-project="newsitara" data-tilt-3d tabindex="0">
+            <a href="https://new-sitara-e2669.web.app/" target="_blank" rel="noopener" class="detailed-proj-thumb" onclick="event.stopPropagation()">
+              <span class="project-screen-badge">💼 Client Paid Project</span>
+              <img src="/assets/images/newsitara-home.webp" alt="New Sitara Khata PWA first screen" width="960" height="600" loading="lazy" decoding="async" />
+            </a>
+            <div class="detailed-proj-meta">
+              <h3>New Sitara Khata PWA</h3>
+              <div class="detailed-proj-stack">Firebase · Firestore · Offline PWA · Chart.js · jsPDF</div>
+              <p class="detailed-proj-desc">Full-featured Restaurant &amp; Caterers Khata &amp; Operations PWA: daily sales/expenses, party udhaar ledgers, staff salaries, Chart.js analytics, PDF/XLSX exports, and Firestore rules unit tests.</p>
+            </div>
+            <div class="proj-pill-row">
+              <span class="proj-tech-pill">Offline PWA</span>
+              <span class="proj-tech-pill">PDF/Excel Export</span>
+              <span class="proj-tech-pill">Weekly Backups</span>
+            </div>
+            <div class="detailed-proj-actions" onclick="event.stopPropagation()">
+              <a href="https://new-sitara-e2669.web.app/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live App ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- FLAGSHIP & MINOR WEBSITES GRID -->
+        <div class="more-projects-grid">
+          <article class="compact-proj-card project-card" data-project="kisanx" data-proj-cat="flagship" data-tilt-3d tabindex="0">
+            <div class="proj-pill-row"><span class="proj-tech-pill">🏆 Avishkar 2024–25</span></div>
+            <h4>KisanX — Farmer Marketplace</h4>
+            <p>Direct-to-Consumer agricultural marketplace (PHP/MySQL web + MERN &amp; React Native mobile app with JWT auth). Mumbai University Avishkar selected.</p>
+            <div class="detailed-proj-actions" onclick="event.stopPropagation()">
+              <a href="https://github.com/Saniya1207/kisanx-backend" target="_blank" rel="noopener" class="btn btn-outline-soft btn-sm">Backend</a>
+              <a href="/blog/how-i-built-kisanx/" class="btn btn-outline-soft btn-sm">Story →</a>
+            </div>
+          </article>
+
+          <article class="compact-proj-card" data-proj-cat="websites" data-tilt-3d>
+            <div class="proj-pill-row"><span class="proj-tech-pill">🌐 Client Website</span></div>
+            <h4>The Capital Home</h4>
+            <p>Fast, mobile-first real estate landing page built with HTML, CSS &amp; JavaScript — zero CMS bloat, clear CTAs, and live in production.</p>
+            <div class="detailed-proj-actions">
+              <a href="https://anniix.github.io/capital-home/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Visit Site ↗</a>
+            </div>
+          </article>
+
+          <article class="compact-proj-card" data-proj-cat="websites" data-tilt-3d>
+            <div class="proj-pill-row"><span class="proj-tech-pill">⚛ React App</span></div>
+            <h4>Vastu Properties</h4>
+            <p>Interactive React real-estate web app with dynamic property filtering, clean component architecture, and scalable inventory layout.</p>
+            <div class="detailed-proj-actions">
+              <a href="https://anniix.github.io/vastuproperties/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Visit Site ↗</a>
+            </div>
+          </article>
+
+          <article class="compact-proj-card" data-proj-cat="websites" data-tilt-3d>
+            <div class="proj-pill-row"><span class="proj-tech-pill">✨ Custom Build</span></div>
+            <h4>Developer Portfolio</h4>
+            <p>Hand-coded editorial portfolio with zero frameworks — custom SVG art, 3D card tilt, WebP optimization, and multi-page Services &amp; Blog.</p>
+            <div class="detailed-proj-actions">
+              <a href="https://github.com/Saniya1207" target="_blank" rel="noopener" class="btn btn-outline-soft btn-sm">GitHub ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MY SERVICES SECTION -->
+    <section id="services" class="section services-section">
+      <div class="container split-layout services-layout">
+        <div class="section-left">
+          <div class="eyebrow">✦ WHAT I OFFER ✦</div>
+          <h2 class="section-title">My Services <span class="heart">♡</span></h2>
+          <p class="section-body">
+            Turning ideas into <span class="pink-underline">impactful</span> digital solutions — custom websites, full-stack MERN/PHP apps, e-commerce &amp; mobile apps.
+          </p>
+          <a href="/services/" class="btn btn-outline-soft">
+            <span>Explore services &amp; quote builder</span>
+            <span class="btn-arrow-ne">↗</span>
+          </a>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card" data-tilt-3d>
+            <div class="service-icon">🌐</div>
+            <h3>Custom Websites</h3>
+            <p>Fast, responsive, SEO-ready business &amp; landing pages</p>
+          </div>
+          <div class="service-card" data-tilt-3d>
+            <div class="service-icon">📱</div>
+            <h3>Mobile Apps</h3>
+            <p>Cross-platform React Native apps with OTP &amp; JWT auth</p>
+          </div>
+          <div class="service-card" data-tilt-3d>
+            <div class="service-icon">⚙️</div>
+            <h3>Full-Stack Apps</h3>
+            <p>End-to-end MERN, PHP/MySQL &amp; Firebase admin platforms</p>
+          </div>
+          <div class="service-card" data-tilt-3d>
+            <div class="service-icon">🛒</div>
+            <h3>E-Commerce &amp; SEO</h3>
+            <p>Razorpay/UPI stores, WhatsApp checkout &amp; local SEO</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. DEVELOPER BLOG SECTION -->
+    <section id="blog" class="section blog-section">
+      <div class="container split-layout blog-layout">
+        <div class="section-left">
+          <div class="eyebrow">✦ DEVELOPER BLOG ✦</div>
+          <h2 class="section-title">Learn. Build. Grow. <span class="heart">♡</span></h2>
+          <p class="section-body">
+            Engineering case studies, <span class="pink-underline">architecture notes and insights</span> from shipping real products.
+          </p>
+          <a href="/blog/" class="btn btn-outline-soft">
+            <span>Read all blog articles</span>
+            <span class="btn-arrow-ne">↗</span>
+          </a>
+        </div>
+
+        <div class="blog-grid">
+          <a href="/blog/how-we-built-instantsellmart/" class="blog-card" data-tilt-3d>
+            <div class="blog-thumb">
+              <img src="/assets/images/blog-instantsellmart.webp" alt="How We Built InstantSellMart" loading="lazy" decoding="async" />
+            </div>
+            <div class="blog-info">
+              <h3>How We Built InstantSellMart</h3>
+              <div class="blog-meta"><span>Architecture Study</span><span class="blog-arrow">→</span></div>
+            </div>
+          </a>
+
+          <a href="/blog/php-vs-mern/" class="blog-card" data-tilt-3d>
+            <div class="blog-thumb">
+              <img src="/assets/images/blog-php-mern.webp" alt="PHP vs MERN Stack" loading="lazy" decoding="async" />
+            </div>
+            <div class="blog-info">
+              <h3>PHP vs MERN Stack: Real Lessons</h3>
+              <div class="blog-meta"><span>Full-Stack Notes</span><span class="blog-arrow">→</span></div>
+            </div>
+          </a>
+
+          <a href="/blog/how-i-built-kisanx/" class="blog-card" data-tilt-3d>
+            <div class="blog-thumb">
+              <img src="/assets/images/blog-kisanx-app.webp" alt="How I Built KisanX" loading="lazy" decoding="async" />
+            </div>
+            <div class="blog-info">
+              <h3>How I Built KisanX (MERN &amp; RN)</h3>
+              <div class="blog-meta"><span>Avishkar Flagship</span><span class="blog-arrow">→</span></div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. EXPERIENCE, RESEARCH & FULL JOURNEY SECTION -->
+    <section id="experience" class="section experience-section">
+      <div id="journey" style="position:relative;top:-80px;"></div>
+      <div class="container">
+        <div class="experience-grid">
+          <div class="section-left">
+            <div class="eyebrow">✦ EXPERIENCE, RESEARCH &amp; JOURNEY ✦</div>
+            <h2 class="section-title">My Journey <span class="heart">♡</span></h2>
+            <p class="section-body">
+              From my first HTML tag in 2024 to shipping 3 live paid client platforms, presenting KisanX at Avishkar, and completing Deloitte simulations.
+            </p>
+            <button type="button" class="btn btn-outline-soft" id="openJourneyModalBtn">
+              <span>View full experience</span>
+              <span class="btn-arrow-ne">↗</span>
+            </button>
+          </div>
+
+          <div class="timeline-col">
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div class="timeline-content">
+                <h3>Freelance Full-Stack Web &amp; App Developer</h3>
+                <p>Shipped 3 paid client platforms: InstantSellMart, Nidhi Pharmaceuticals &amp; New Sitara Khata PWA.</p>
+                <span class="timeline-date">Jan 2026 – Present · Remote &amp; Mumbai</span>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div class="timeline-content">
+                <h3>B.Sc. Information Technology</h3>
+                <p>Patkar-Varde College, Mumbai University · Sem V GPA: 8.23 (FY 8.73 · SY 8.30)</p>
+                <span class="timeline-date">2024 – 2027</span>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div class="timeline-content">
+                <h3>Deloitte Job Simulations &amp; Avishkar Research</h3>
+                <p>Deloitte Technology (Mar 2026) &amp; Cybersecurity (Jun 2025) via Forage · Avishkar Convention (KisanX, 2024–25)</p>
+                <span class="timeline-date">2024 – 2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Original 5-Step Journey Cards Preserved -->
+        <div class="journey-cards-grid">
+          <div class="journey-step-card" data-tilt-3d>
+            <div class="journey-step-year">2024 · Foundation</div>
+            <h4>💻 The Spark — First Line of Code</h4>
+            <p>Started B.Sc. IT — curiosity turned discipline. Went from first HTML tag to building backends with PHP and MySQL in under a year.</p>
+          </div>
+          <div class="journey-step-card" data-tilt-3d>
+            <div class="journey-step-year">2025 · Avishkar 2024–25</div>
+            <h4>🌾 KisanX — From Idea to Reality</h4>
+            <p>Built KisanX end-to-end — database, backend APIs, web UI, and mobile app. Selected and presented at Avishkar Research Convention, Mumbai University.</p>
+          </div>
+          <div class="journey-step-card" data-tilt-3d>
+            <div class="journey-step-year">2025–2026 · Forage</div>
+            <h4>🔐 Deloitte Simulations &amp; Certs</h4>
+            <p>Deloitte Technology &amp; Cybersecurity simulations + IIT Bombay (5x) &amp; Python for Cyber Security (CS4ALL/Erasmus+). 7 verifiable certifications.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CERTIFICATIONS SECTION -->
+    <section id="certifications" class="section certifications-section">
+      <div class="container">
+        <!-- Keep Learning Laptop + Cute Bows Above My Credentials -->
+        <div class="credentials-centerpiece">
+          <div class="centerpiece-stage" data-tilt-3d>
+            <svg class="centerpiece-bow centerpiece-bow-left" width="72" height="58" viewBox="0 0 76 62" fill="none" aria-hidden="true">
+              <path d="M38 28C22 14 8 18 12 30C15 39 28 34 38 28Z" fill="#ECA8B9" stroke="#C84B74" stroke-width="1.5"/>
+              <path d="M38 28C54 14 68 18 64 30C61 39 48 34 38 28Z" fill="#ECA8B9" stroke="#C84B74" stroke-width="1.5"/>
+              <path d="M35 30L24 54L33 48L38 31" fill="#F2BAC8" stroke="#C84B74" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M41 30L52 54L43 48L38 31" fill="#F2BAC8" stroke="#C84B74" stroke-width="1.5" stroke-linejoin="round"/>
+              <circle cx="38" cy="28" r="5" fill="#D14D72"/>
+            </svg>
+            <span class="centerpiece-sparkle centerpiece-sparkle-1">✦</span>
+            <img src="/assets/images/journey-laptop.webp" alt="Laptop displaying code symbol" loading="lazy" decoding="async" class="journey-laptop-img" />
+            <span class="centerpiece-sparkle centerpiece-sparkle-2">✧</span>
+            <svg class="centerpiece-bow centerpiece-bow-right" width="72" height="58" viewBox="0 0 76 62" fill="none" aria-hidden="true">
+              <path d="M38 28C22 14 8 18 12 30C15 39 28 34 38 28Z" fill="#ECA8B9" stroke="#C84B74" stroke-width="1.5"/>
+              <path d="M38 28C54 14 68 18 64 30C61 39 48 34 38 28Z" fill="#ECA8B9" stroke="#C84B74" stroke-width="1.5"/>
+              <path d="M35 30L24 54L33 48L38 31" fill="#F2BAC8" stroke="#C84B74" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M41 30L52 54L43 48L38 31" fill="#F2BAC8" stroke="#C84B74" stroke-width="1.5" stroke-linejoin="round"/>
+              <circle cx="38" cy="28" r="5" fill="#D14D72"/>
+            </svg>
+          </div>
+          <div class="handwritten-note journey-note">Keep Learning ♡</div>
+        </div>
+      </div>
+
+      <div class="container split-layout cert-layout">
+        <div class="section-left">
+          <div class="eyebrow">✦ CERTIFICATIONS ✦</div>
+          <h2 class="section-title">My Credentials <span class="heart">♡</span></h2>
+          <p class="section-body">
+            7 verified external certifications from IIT Bombay (5x), Deloitte (Forage) &amp; CS4ALL / Erasmus+.
+          </p>
+          <button type="button" class="btn btn-outline-soft" id="openCertModalBtn">
+            <span>View all 7 certificates</span>
+            <span class="btn-arrow-ne">↗</span>
+          </button>
+        </div>
+
+        <div class="cert-cards-wrap">
+          <svg class="grad-cap" width="96" height="62" viewBox="0 0 96 62" fill="none" aria-hidden="true">
+            <path d="M48 6L88 22L48 38L8 22L48 6Z" fill="#4A0E2A"/>
+            <path d="M24 29V45C24 45 34 53 48 53C62 53 72 45 72 45V29L48 38L24 29Z" fill="#63183A"/>
+            <path d="M84 24V42" stroke="#C84B74" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="84" cy="44" r="3.5" fill="#C84B74"/>
+          </svg>
+
+          <div class="four-card-grid">
+            <div class="credential-card" data-tilt-3d>
+              <div class="cred-badge excel-badge">IIT</div>
+              <h3>IIT Bombay (5x)</h3>
+              <p>PHP, C++, R, HTML</p>
+            </div>
+            <div class="credential-card" data-tilt-3d>
+              <div class="cred-badge deloitte-badge">💼</div>
+              <h3>Deloitte Tech</h3>
+              <p>Forage Simulation</p>
+            </div>
+            <div class="credential-card" data-tilt-3d>
+              <div class="cred-badge word-badge">🛡️</div>
+              <h3>Deloitte Cyber</h3>
+              <p>Security Simulation</p>
+            </div>
+            <div class="credential-card more-card" id="moreCertCard" data-tilt-3d>
+              <div class="cred-badge trophy-badge">🐍</div>
+              <h3>Python Cyber &amp; More ♡</h3>
+              <p>View all 7</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. ACHIEVEMENTS SECTION -->
+    <section id="achievements" class="section achievements-section">
+      <div class="container split-layout ach-layout">
+        <div class="section-left">
+          <div class="eyebrow">✦ ACHIEVEMENTS ✦</div>
+          <h2 class="section-title">My Achievements <span class="heart">♡</span></h2>
+          <p class="section-body">
+            A collection of academic, engineering &amp; personal milestones that shaped my journey.
+          </p>
+          <button type="button" class="btn btn-outline-soft" id="openAchModalBtn">
+            <span>View all</span>
+            <span class="btn-arrow-ne">↗</span>
+          </button>
+        </div>
+
+        <div class="four-card-grid">
+          <div class="achievement-card" data-tilt-3d><div class="ach-icon">🏆</div><h3>Avishkar Convention (KisanX)</h3></div>
+          <div class="achievement-card" data-tilt-3d><div class="ach-icon">💼</div><h3>3 Paid Client Platforms Live</h3></div>
+          <div class="achievement-card" data-tilt-3d><div class="ach-icon">🎓</div><h3>Sem V GPA 8.23 (FY 8.73)</h3></div>
+          <div class="achievement-card" data-tilt-3d><div class="ach-icon">🌟</div><h3>Best Personality Award (HSC)</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. CONTACT SECTION -->
+    <section id="contact" class="section contact-section">
+      <div class="container contact-grid">
+        <div class="section-left">
+          <div class="eyebrow">✦ GET IN TOUCH ✦</div>
+          <h2 class="section-title">Let’s Connect <span class="heart">♡</span></h2>
+          <p class="section-body">
+            Open for <strong>Freelance Projects &amp; Internships</strong>. Have a project in mind or want to collaborate? I respond within 24 hours!
+          </p>
+          <button type="button" class="btn btn-outline-soft" id="openContactModalBtn">
+            <span>Send a Message</span>
+            <span class="btn-arrow-ne">↗</span>
+          </button>
+        </div>
+
+        <div class="contact-details-col">
+          <a href="mailto:saniya122400@gmail.com" class="contact-row">
+            <span class="contact-icon-circle">✉</span>
+            <span>saniya122400@gmail.com</span>
+          </a>
+          <a href="https://wa.me/917666886033" target="_blank" rel="noopener" class="contact-row">
+            <span class="contact-icon-circle">📞</span>
+            <span>+91 76668 86033 (WhatsApp)</span>
+          </a>
+          <div class="contact-row">
+            <span class="contact-icon-circle">📍</span>
+            <span>Virar, Mumbai, India</span>
+          </div>
+
+          <div class="social-row">
+            <a href="https://github.com/Saniya1207" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-1.05-.01-1.91-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/saniya-farooqui-dev/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
+              <span style="font-weight:800;font-size:15px;">in</span>
+            </a>
+            <a href="/services/" class="social-btn" aria-label="Services"><span>💼</span></a>
+            <a href="/RESUME.pdf" download class="social-btn" aria-label="Download Resume"><span>📄</span></a>
+            <a href="mailto:saniya122400@gmail.com" class="social-btn" aria-label="Email"><span>✉</span></a>
+          </div>
+        </div>
+
+        <div class="contact-visual">
+          <img src="/assets/images/contact-flowers.webp" alt="Pink flower bouquet with ribbon bow" loading="lazy" decoding="async" class="contact-flowers-img" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" class="scroll-indicator" id="scrollIndicator" aria-label="Scroll down">
+    <span class="scroll-text" id="scrollIndicatorText">SCROLL DOWN</span>
+    <span class="mouse-icon"><span class="mouse-wheel"></span></span>
+  </button>
+
+  <button type="button" class="mobile-top-fab" id="mobileTopFab" aria-label="Scroll back to top">↑</button>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <img src="/assets/images/sf-logo.webp" alt="Saniya Farooqui SF Logo" class="footer-logo-img" width="52" height="38" />
+        <span class="copyright">© 2026 Saniya Farooqui. All rights reserved.</span>
+      </div>
+      <div class="footer-right">
+        <span class="footer-tagline">Build. Innovate. Inspire. ♡</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">✕</button>
+      <div id="modalBody"></div>
     </div>
   </div>
-</section>
 
-<!-- ===== FAQ SECTION ===== -->
-<section id="faq">
-  <div class="grid-bg" style="opacity:0.3"></div>
-  <div style="max-width:800px; margin:0 auto; padding:100px 60px 80px;">
-    <h2 class="section-title reveal">FREQUENTLY ASKED</h2>
-    <div class="section-divider anim-draw"></div>
-    <p class="source-tag">QUESTIONS & ANSWERS</p>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <div class="faq-list">
-
-      <div class="faq-item reveal">
-        <button class="faq-question" onclick="toggleFaq(this)">
-          <span>Are you available as a freelance web developer in Mumbai &amp; Vasai-Virar?</span>
-          <span class="faq-arrow">+</span>
-        </button>
-        <div class="faq-answer">
-          <p>Yes — Saniya Farooqui is a full-stack web developer in Mumbai, Vasai-Virar, and Nallasopara offering custom website design, e-commerce, and web app development for startups, real estate, and local businesses looking for a web developer near them, as well as remote clients worldwide.</p>
-        </div>
-      </div>
-
-      <div class="faq-item reveal">
-        <button class="faq-question" onclick="toggleFaq(this)">
-          <span>What technologies do you specialize in?</span>
-          <span class="faq-arrow">+</span>
-        </button>
-        <div class="faq-answer">
-          <p>Core stack: MERN (MongoDB, Express, React, Node.js) + PHP/MySQL + React Native (Expo). Comfortable with JWT auth, REST API design, Git, and vanilla JS. Currently deepening advanced React and system design.</p>
-        </div>
-      </div>
-
-      <div class="faq-item reveal">
-        <button class="faq-question" onclick="toggleFaq(this)">
-          <span>Are you available for freelance projects, internships, or entry-level roles?</span>
-          <span class="faq-arrow">+</span>
-        </button>
-        <div class="faq-answer">
-          <p>Yes — actively! I take on freelance website, e-commerce, and full-stack web/mobile app projects for startups and businesses, and I am also open to software engineering internships and entry-level roles. With 2 live client platforms shipped (InstantSellMart &amp; Nidhi Pharmaceuticals), KisanX deployed, and 7 verified certifications, I can deliver from day one.</p>
-        </div>
-      </div>
-
-      <div class="faq-item reveal">
-        <button class="faq-question" onclick="toggleFaq(this)">
-          <span>What makes you stand out from other candidates?</span>
-          <span class="faq-arrow">+</span>
-        </button>
-        <div class="faq-answer">
-          <p>I've shipped production software. KisanX is fully deployed — web (PHP/MySQL) + mobile (MERN + React Native), built end-to-end as Developer. Avishkar awardee, 7 certifications, Deloitte simulations, Sem V GPA 8.23 (FY 8.73 · SY 8.30). Technical depth + professional awareness, ready from day one.</p>
-        </div>
-      </div>
-
-      <div class="faq-item reveal">
-        <button class="faq-question" onclick="toggleFaq(this)">
-          <span>How much does a website cost in Mumbai or Vasai-Virar?</span>
-          <span class="faq-arrow">+</span>
-        </button>
-        <div class="faq-answer">
-          <p>Pricing depends on scope — from fast single-page business websites and landing pages to custom e-commerce or MERN/PHP web apps. Message me on <a href="https://wa.me/917666886033" target="_blank" style="color:var(--accent2);">WhatsApp (+91 7666886033)</a> for a clear, transparent quote within 24 hours.</p>
-        </div>
-      </div>
-
-      <div class="faq-item reveal">
-        <button class="faq-question" onclick="toggleFaq(this)">
-          <span>How long does it take to build a custom business website or web app?</span>
-          <span class="faq-arrow">+</span>
-        </button>
-        <div class="faq-answer">
-          <p>A responsive business website or landing page typically takes 5 to 10 days, while custom full-stack web apps or e-commerce platforms take 2 to 5 weeks depending on features and integrations.</p>
-        </div>
-      </div>
-
-      <div class="faq-item reveal">
-        <button class="faq-question" onclick="toggleFaq(this)">
-          <span>Do I get full source code ownership and post-launch support?</span>
-          <span class="faq-arrow">+</span>
-        </button>
-        <div class="faq-answer">
-          <p>Yes — you get 100% ownership of your source code, domain, and hosting accounts from day one, plus post-launch bug-fix support and optional Razorpay/UPI, WhatsApp, or Google Analytics setup.</p>
-        </div>
-      </div>
-
-      <div class="faq-item reveal">
-        <button class="faq-question" onclick="toggleFaq(this)">
-          <span>How can I contact you for opportunities?</span>
-          <span class="faq-arrow">+</span>
-        </button>
-        <div class="faq-answer">
-          <p>WhatsApp at +91 7666886033, or email saniya122400@gmail.com. I respond within 24 hours. GitHub and LinkedIn are linked below.</p>
-        </div>
-      </div>
-
-      <div class="faq-item reveal">
-        <button class="faq-question" onclick="toggleFaq(this)">
-          <span>What is your academic background?</span>
-          <span class="faq-arrow">+</span>
-        </button>
-        <div class="faq-answer">
-          <p>B.Sc. IT, Patkar-Varde College, Mumbai University — Sem V (GPA: 8.23). FY GPA: 8.73 · SY GPA: 8.30. HSC: 86.17% · SSC: 85.60%. 7 external certifications alongside academics. Full timeline in the <a href="#experience" style="color:var(--accent2);">experience section</a>, more details in the <a href="#profile" style="color:var(--accent2);">profile section</a>.</p>
-        </div>
-      </div>
-
-      <div class="faq-item reveal">
-        <button class="faq-question" onclick="toggleFaq(this)">
-          <span>Do you have experience in cybersecurity or IT support?</span>
-          <span class="faq-arrow">+</span>
-        </button>
-        <div class="faq-answer">
-          <p>Yes — foundational and applied. Deloitte Cybersecurity Simulation (threat analysis, security assessments, vulnerability identification) + Python for Cyber Security (CS4ALL/Erasmus+). Applied in practice: JWT auth, bcrypt, input validation, parameterised queries, secure session management.</p>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="footer-grid"></div>
-  <div class="footer-glow"></div>
-
-  <div class="footer-inner">
-    <div class="footer-top">
-
-      <!-- Brand -->
-      <div class="footer-brand-block">
-      <div class="footer-name"><span>S</span>ANIYA<br><span>F</span>AROOQUI</div>
-      <div class="footer-tagline">Saniya Farooqui &nbsp;·&nbsp; Web Developer in Mumbai &amp; Vasai-Virar &nbsp;·&nbsp; MERN &nbsp;·&nbsp; React Native</div>
-      </div>
-
-      <!-- Centre Monogram -->
-      <div class="footer-monogram">
-        <img src="/logo.svg" alt="Saniya Farooqui Logo" width="90" height="90" style="display:block;">
-      </div>
-
-      <!-- Social Links -->
-      <div class="footer-links-block">
-        <div class="footer-links-label">Connect with me</div>
-        <div class="footer-socials">
-          <a href="https://github.com/Saniya1207" target="_blank" class="footer-social-btn" title="GitHub">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/saniya-farooqui-dev/" target="_blank" class="footer-social-btn" title="LinkedIn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          </a>
-          <a href="https://wa.me/917666886033" target="_blank" class="footer-social-btn" title="WhatsApp">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-          </a>
-          <a href="mailto:saniya122400@gmail.com" class="footer-social-btn" title="Email">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          </a>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Quick Nav -->
-    <div class="footer-nav">
-      <a href="#home">Home</a>
-      <a href="#profile">Profile</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="/blog/">Blog</a>
-      <a href="#experience">Experience</a>
-      <a href="#journey">Journey</a>
-      <a href="#why-hire-me">Why Me</a>
-      <a href="#certifications">Certifications</a>
-      <a href="#contact">Contact</a>
-      <a href="#faq">FAQ</a>
-    </div>
-
-    <!-- Bottom bar -->
-    <div class="footer-bottom">
-      <div class="footer-copy">© <span>2026</span> Saniya Farooqui — All rights reserved</div>
-      <div class="footer-status">
-        <span class="footer-dot"></span>
-        Open to opportunities
-      </div>
-    </div>
-
-  </div>
-</footer>
-
-<script>
-
-/* Hero heading rendered as native semantic HTML for instant LCP */
-
-/* =========================
-   SCROLL REVEAL + REANIMATION
-========================= */
-const revealElements = document.querySelectorAll(
-  ".reveal, .reveal-stagger, .skill-card, .exp-column, .phase-card, .contact-reveal, .section-divider"
-);
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-
-      // Animate stat bars (only the first time this section appears)
-      if (entry.target.classList.contains("profile-numbers") && !entry.target.dataset.barsAnimated) {
-        entry.target.dataset.barsAnimated = "true";
-        document.querySelectorAll(".stat-bar").forEach(bar => {
-          bar.classList.add("bar-animated");
-        });
-      }
-
-      animateNumbers();
-
-    } else {
-      entry.target.classList.remove("visible");
-      // Numbers/bars are left as they are — they animate once on first
-      // scroll-into-view and then stay at their final value.
-    }
-  });
-}, { threshold: 0.1});
-
-revealElements.forEach(el => observer.observe(el));
-
-
-/* =========================
-   NUMBER COUNT-UP (REAL)
-========================= */
-function animateNumbers() {
-  document.querySelectorAll(".stat-value, .infographic-pct").forEach(el => {
-    if (el.dataset.counted) return; // already animated once — leave it at its final value
-    const target = parseFloat(el.getAttribute("data-target") || el.innerText);
-    if (!el.getAttribute("data-target")) {
-      el.setAttribute("data-target", el.innerText); // original value save karo
-    }
-    el.dataset.counted = "true";
-    let count = 0;
-    const increment = target / 50;
-    const update = () => {
-      count += increment;
-      if (count < target) {
-        el.innerText = count.toFixed(1);
-        requestAnimationFrame(update);
-      } else {
-        el.innerText = target;
-      }
-    };
-    update();
-  });
-}
-
-
-/* =========================
-   ADVANCED CARD TILT
-========================= */
-document.querySelectorAll(".skill-card, .minor-card, .phase-card, .exp-column")
-.forEach(card => {
-
-  card.addEventListener("mousemove", (e) => {
-    const rect = card.getBoundingClientRect();
-
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    const rotateX = -(y / rect.height - 0.5) * 12;
-    const rotateY = (x / rect.width - 0.5) * 12;
-
-    card.style.transform =
-      `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
-  });
-
-  card.addEventListener("mouseleave", () => {
-    card.style.transform = "";
-  });
-
-});
-
-
-/* =========================
-   FLOATING RANDOM TECH ICONS
-========================= */
-const techIcons = document.querySelectorAll(".tech-icon");
-
-techIcons.forEach(icon => {
-
-  let x = 0;
-  let y = 0;
-
-  setInterval(() => {
-    x = Math.random() * 60 - 30;
-    y = Math.random() * 60 - 30;
-
-    icon.style.transform = `translate(${x}px, ${y}px)`;
-  }, 3000);
-
-});
-
-
-/* =========================
-   TITLE RE-ANIMATION
-========================= */
-const titles = document.querySelectorAll(".section-title");
-
-const titleObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      const el = entry.target;
-
-      el.style.animation = "none";
-      void el.offsetWidth;
-      el.style.animation = "";
-    }
-  });
-}, { threshold: 0.5 });
-
-titles.forEach(t => titleObserver.observe(t));
-
-/* =========================
-   ORBIT TECH ICONS
-========================= */
-const icons = document.querySelectorAll(".tech-icon");
-
-// ellipse size (IMPORTANT)
-const radiusX = 180; // width (left-right)
-const radiusY = 240; // height (up-down)
-
-icons.forEach((icon, i) => {
-  let angle = (i / icons.length) * Math.PI * 2;
-
-  function animate() {
-    angle += 0.008;
-
-    const x = Math.cos(angle) * radiusX;
-    const y = Math.sin(angle) * radiusY;
-
-    icon.style.transform = `translate(${x}px, ${y}px)`;
-
-    requestAnimationFrame(animate);
-  }
-
-  animate();
-});
-
-const reveals = document.querySelectorAll(".reveal");
-
-function revealOnScroll() {
-  const windowHeight = window.innerHeight;
-
-  reveals.forEach((el) => {
-    const top = el.getBoundingClientRect().top;
-
-    if (top < windowHeight - 100) {
-      el.classList.add("visible");
-    } else {
-      el.classList.remove("visible"); // 👈 reanimation on scroll back
-    }
-  });
-}
-
-window.addEventListener("scroll", revealOnScroll);
-window.addEventListener("load", revealOnScroll);
-
-/* =========================
-   MAGNETIC EFFECT (Pure Vanilla JS - Zero Reflow)
-========================= */
-const magnets = document.querySelectorAll(".skill-card");
-
-magnets.forEach(el => {
-  el.addEventListener("mousemove", (e) => {
-    const rect = el.getBoundingClientRect();
-    const x = (e.clientX - rect.left - rect.width / 2) * 0.15;
-    const y = (e.clientY - rect.top - rect.height / 2) * 0.15;
-    el.style.transform = "translate3d(" + x + "px, " + y + "px, 0)";
-  });
-
-  el.addEventListener("mouseleave", () => {
-    el.style.transform = "translate3d(0, 0, 0)";
-  });
-});
-
-document.querySelectorAll(".infographic-pct").forEach(el => {
-  el.textContent = el.getAttribute("data-value");
-});
-
-const track = document.getElementById("minorTrack");
-const minorCarousel = track.parentElement; // the scrollable viewport
-
-function nudgeMinorCarousel(direction) {
-  const card = track.children[0];
-  if (!card) return;
-  const cardWidth = card.offsetWidth + 24; // card + gap
-  minorCarousel.scrollBy({ left: direction * cardWidth, behavior: "smooth" });
-}
-window.slideMinor = nudgeMinorCarousel;
-
-document.querySelector(".carousel-btn.next").addEventListener("click", () => {
-  nudgeMinorCarousel(1);
-});
-
-document.querySelector(".carousel-btn.prev").addEventListener("click", () => {
-  nudgeMinorCarousel(-1);
-});
-
-const sections = document.querySelectorAll("section[id]");
-const navLinks = document.querySelectorAll("nav ul li a");
-const hamburger = document.getElementById("hamburger");
-
-const navOverlay = document.getElementById("navOverlay");
-const overlayClose = document.getElementById("overlayClose");
-
-function openMenu() {
-  navOverlay.style.display = "block";
-  hamburger.classList.add("open");
-  document.body.style.overflow = "hidden";
-}
-function closeMenu() {
-  navOverlay.style.display = "none";
-  hamburger.classList.remove("open");
-  document.body.style.overflow = "";
-}
-
-hamburger.addEventListener("click", () => {
-  navOverlay.style.display === "block" ? closeMenu() : openMenu();
-});
-document.querySelectorAll(".ov-link").forEach(l => l.addEventListener("click", closeMenu));
-
-/* ---- Dark mode toggle ---- */
-function setTheme(theme) {
-  if (theme === "dark") {
-    document.documentElement.setAttribute("data-theme", "dark");
-  } else {
-    document.documentElement.removeAttribute("data-theme");
-  }
-  try { localStorage.setItem("theme", theme); } catch (e) {}
-}
-function toggleTheme() {
-  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-  setTheme(isDark ? "light" : "dark");
-}
-["themeToggle", "themeToggleOverlay"].forEach(id => {
-  const btn = document.getElementById(id);
-  if (btn) btn.addEventListener("click", toggleTheme);
-});
-
-/* Follow the phone/OS theme live if no manual choice has been made yet */
-try {
-  if (!localStorage.getItem("theme") && window.matchMedia) {
-    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
-      if (!localStorage.getItem("theme")) {
-        if (e.matches) {
-          document.documentElement.setAttribute("data-theme", "dark");
-        } else {
-          document.documentElement.removeAttribute("data-theme");
-        }
-      }
-    });
-  }
-} catch (e) {}
-
-window.addEventListener("scroll", () => {
-  let current = "";
-  sections.forEach(sec => {
-    if (window.scrollY >= sec.offsetTop - 80) {
-      current = sec.getAttribute("id");
-    }
-  });
-  navLinks.forEach(link => {
-    link.classList.remove("active");
-    if (link.getAttribute("href") === "#" + current) {
-      link.classList.add("active");
-    }
-  });
-});
-function sendToWhatsApp() {
-    const name = document.getElementById("f-name").value.trim();
-    const email = document.getElementById("f-email").value.trim();
-    const message = document.getElementById("f-msg").value.trim();
-
-    if (!name) {
-        alert("Please enter your name.");
-        return;
-    }
-
-    const whatsappNumber = "917666886033";
-
-    const text =
-`Hello Saniya,
-
-👤 Name: ${name}
-📧 Email: ${email}
-
-💬 Message:
-${message}`;
-
-    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
-
-    window.open(url, "_blank");
-}
-
-const skillSection = document.querySelector("#skills");
-const skillBarObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    const bars = entry.target.querySelectorAll(".skill-bar-inner");
-    if (entry.isIntersecting && !entry.target.dataset.barsFilled) {
-      entry.target.dataset.barsFilled = "true";
-      bars.forEach(bar => {
-        bar.style.width = bar.dataset.width;
-      });
-    }
-    // No "else" reset — bars stay filled once they've animated in.
-  });
-}, { threshold: 0.2 });
-
-if (skillSection) skillBarObserver.observe(skillSection);
-
-/* =========================
-   ACHIEVEMENTS CARD ANIMATION
-========================= */
-const achCards = document.querySelectorAll(".soft-skill-item");
-
-const achObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      // Stagger delay — har card thodi der baad aaye
-      const cards = entry.target.parentElement.querySelectorAll(".soft-skill-item");
-      cards.forEach((card, i) => {
-        setTimeout(() => {
-          card.classList.add("ach-visible");
-        }, i * 120);
-      });
-    } else {
-      entry.target.classList.remove("ach-visible");
-    }
-  });
-}, { threshold: 0.2 });
-
-achCards.forEach(card => achObserver.observe(card));
-
-</script>
-
-<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
-
-<script>
-/* =========================
-   FAQ TOGGLE
-========================= */
-
-/* ================================================================
-   HERO CODE EDITOR MULTI-TAB SWITCHER
-================================================================ */
-window.switchHeroTab = function(tabName) {
-  var codeK = document.getElementById('codeKisanX');
-  var codeS = document.getElementById('codeSellMart');
-  var codeP = document.getElementById('codePharma');
-
-  if (codeK) codeK.style.display = (tabName === 'kisanx') ? 'inline' : 'none';
-  if (codeS) codeS.style.display = (tabName === 'sellmart') ? 'inline' : 'none';
-  if (codeP) codeP.style.display = (tabName === 'pharma') ? 'inline' : 'none';
-
-  var tabs = {
-    kisanx: {
-      bgId: 'tabBgKisanX', lineId: 'tabLineKisanX', textId: 'tabTextKisanX', color: '#f472b6',
-      statusL: '🌿 main*  ·  TypeScript React  ·  UTF-8',
-      statusR: '✓ 0 Errors  ·  100% Tests', statusRColor: '#4ade80',
-      badge1: '⚡ RAZORPAYX FINTECH', badge1Color: '#38bdf8',
-      badge2: '🌾 KISANX · D2C AGRI', badge2Color: '#4ade80',
-      badge3: '🔒 HMAC-SHA256 VERIFIED', badge3Color: '#f472b6'
-    },
-    sellmart: {
-      bgId: 'tabBgSellMart', lineId: 'tabLineSellMart', textId: 'tabTextSellMart', color: '#f97316',
-      statusL: '⚡ production  ·  PHP 8.2 & MySQL  ·  UTF-8',
-      statusR: '✓ 200 OK  ·  Live Webhook', statusRColor: '#4ade80',
-      badge1: '⚡ 2-HR DOORSTEP PICKUP', badge1Color: '#f97316',
-      badge2: '💳 RAZORPAYX INSTANT PAYOUT', badge2Color: '#38bdf8',
-      badge3: '🔒 HMAC-SHA256 SIGNED', badge3Color: '#4ade80'
-    },
-    pharma: {
-      bgId: 'tabBgPharma', lineId: 'tabLinePharma', textId: 'tabTextPharma', color: '#38bdf8',
-      statusL: '💊 live-catalog  ·  ES6+ & Firestore  ·  UTF-8',
-      statusR: '✓ Synced  ·  Security.js Active', statusRColor: '#38bdf8',
-      badge1: '💊 20+ MEDICAL DOMAINS', badge1Color: '#38bdf8',
-      badge2: '📦 ATOMIC STOCK DECREMENT', badge2Color: '#4ade80',
-      badge3: '⚡ 1-CLICK WHATSAPP EXPRESS', badge3Color: '#25d366'
-    }
-  };
-
-  ['kisanx', 'sellmart', 'pharma'].forEach(function(k) {
-    var item = tabs[k];
-    var bg = document.getElementById(item.bgId);
-    var line = document.getElementById(item.lineId);
-    var text = document.getElementById(item.textId);
-
-    if (k === tabName) {
-      if (bg) {
-        bg.setAttribute('fill', 'url(#tabActiveBg)');
-        bg.setAttribute('stroke', 'rgba(244,114,182,0.4)');
-      }
-      if (line) line.setAttribute('fill', item.color);
-      if (text) {
-        text.setAttribute('opacity', '1');
-        text.setAttribute('font-weight', '600');
-        text.setAttribute('fill', '#fdedf3');
-      }
-    } else {
-      if (bg) {
-        bg.setAttribute('fill', 'rgba(255,255,255,0.001)');
-        bg.setAttribute('stroke', 'transparent');
-      }
-      if (line) line.setAttribute('fill', 'transparent');
-      if (text) {
-        text.setAttribute('opacity', '0.6');
-        text.setAttribute('font-weight', '400');
-        text.setAttribute('fill', '#e8a0bb');
-      }
-    }
-  });
-
-  var sL = document.getElementById('heroStatusLeft');
-  var sR = document.getElementById('heroStatusRight');
-  var target = tabs[tabName];
-  if (sL && target) sL.textContent = target.statusL;
-  if (sR && target) {
-    sR.textContent = target.statusR;
-    sR.setAttribute('fill', target.statusRColor);
-  }
-
-  var b1 = document.getElementById('heroBadge1Text');
-  var b2 = document.getElementById('heroBadge2Text');
-  var b3 = document.getElementById('heroBadge3Text');
-  if (b1 && target) {
-    b1.textContent = target.badge1;
-    b1.setAttribute('fill', target.badge1Color);
-  }
-  if (b2 && target) {
-    b2.textContent = target.badge2;
-    b2.setAttribute('fill', target.badge2Color);
-  }
-  if (b3 && target) {
-    b3.textContent = target.badge3;
-    b3.setAttribute('fill', target.badge3Color);
-  }
-};
-
-// Also attach event listeners directly on DOM ready
-document.addEventListener('DOMContentLoaded', function() {
-  var mapping = {
-    'tabBtnKisanX': 'kisanx',
-    'tabBtnSellMart': 'sellmart',
-    'tabBtnPharma': 'pharma'
-  };
-  Object.keys(mapping).forEach(function(btnId) {
-    var el = document.getElementById(btnId);
-    if (el) {
-      el.addEventListener('click', function(e) {
-        e.stopPropagation();
-        window.switchHeroTab(mapping[btnId]);
-      });
-      el.addEventListener('touchend', function(e) {
-        e.stopPropagation();
-        window.switchHeroTab(mapping[btnId]);
-      }, {passive: false});
-    }
-  });
-});
-
-function toggleFaq(btn) {
-  const answer = btn.nextElementSibling;
-  const isOpen = answer.classList.contains("open");
-  // Close all
-  document.querySelectorAll(".faq-answer").forEach(a => a.classList.remove("open"));
-  document.querySelectorAll(".faq-question").forEach(b => b.classList.remove("active"));
-  // Open clicked if it was closed
-  if (!isOpen) {
-    answer.classList.add("open");
-    btn.classList.add("active");
-  }
-}
-
-/* =========================
-   SCROLL PROGRESS BAR & BACK TO TOP
-========================= */
-const scrollProgress = document.getElementById("scrollProgress");
-const backToTopBtn = document.getElementById("backToTop");
-
-window.addEventListener("scroll", () => {
-  const scrollTop = window.scrollY || document.documentElement.scrollTop;
-  const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-  const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-  
-  if (scrollProgress) {
-    scrollProgress.style.width = scrollPercent + "%";
-  }
-
-  if (backToTopBtn) {
-    if (scrollTop > 350) {
-      backToTopBtn.classList.add("visible");
-    } else {
-      backToTopBtn.classList.remove("visible");
-    }
-  }
-});
-
-if (backToTopBtn) {
-  backToTopBtn.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-}
-
-/* =========================
-   INTERACTIVE CUSTOM CURSOR
-========================= */
-const cursorDot = document.getElementById("cursorDot");
-const cursorRing = document.getElementById("cursorRing");
-
-if (cursorDot && cursorRing && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  let mouseX = window.innerWidth / 2;
-  let mouseY = window.innerHeight / 2;
-  let ringX = mouseX;
-  let ringY = mouseY;
-  let isMoving = false;
-
-  window.addEventListener("mousemove", (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    cursorDot.style.left = mouseX + "px";
-    cursorDot.style.top = mouseY + "px";
-    if (!isMoving) {
-      isMoving = true;
-      cursorDot.style.opacity = "1";
-      cursorRing.style.opacity = "0.8";
-    }
-  });
-
-  function renderCursor() {
-    ringX += (mouseX - ringX) * 0.16;
-    ringY += (mouseY - ringY) * 0.16;
-    cursorRing.style.left = ringX + "px";
-    cursorRing.style.top = ringY + "px";
-    requestAnimationFrame(renderCursor);
-  }
-  requestAnimationFrame(renderCursor);
-
-  document.addEventListener("mousedown", () => {
-    cursorRing.classList.add("cursor-click");
-  });
-  document.addEventListener("mouseup", () => {
-    cursorRing.classList.remove("cursor-click");
-  });
-
-  // Hover state on links, buttons, cards, and inputs
-  const hoverTargets = document.querySelectorAll(
-    "a, button, input, textarea, select, .skill-card, .minor-card, .phase-card, .exp-column, .journey-item, .brand-card, .cert-row, .faq-question, .stat-card"
-  );
-  hoverTargets.forEach((target) => {
-    target.addEventListener("mouseenter", () => {
-      cursorRing.classList.add("cursor-hover");
-      cursorDot.style.transform = "translate(-50%, -50%) scale(1.5)";
-    });
-    target.addEventListener("mouseleave", () => {
-      cursorRing.classList.remove("cursor-hover");
-      cursorDot.style.transform = "translate(-50%, -50%) scale(1)";
-    });
-  });
-}
-
-/* =========================
-   INTERACTIVE AMBIENT SPOTLIGHT
-========================= */
-const ambientSpotlight = document.getElementById("ambientSpotlight");
-if (ambientSpotlight && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  let sMouseX = window.innerWidth / 2;
-  let sMouseY = window.innerHeight / 2;
-  let sCurrentX = sMouseX;
-  let sCurrentY = sMouseY;
-  let sIsActive = false;
-
-  window.addEventListener("mousemove", (e) => {
-    sMouseX = e.clientX;
-    sMouseY = e.clientY;
-    if (!sIsActive) {
-      sIsActive = true;
-      ambientSpotlight.style.opacity = "1";
-    }
-  });
-
-  function renderSpotlight() {
-    sCurrentX += (sMouseX - sCurrentX) * 0.06;
-    sCurrentY += (sMouseY - sCurrentY) * 0.06;
-    ambientSpotlight.style.left = sCurrentX + "px";
-    ambientSpotlight.style.top = sCurrentY + "px";
-    requestAnimationFrame(renderSpotlight);
-  }
-  requestAnimationFrame(renderSpotlight);
-}
-</script>
-<script src="/assets/js/3d-interactive.js" defer></script>
+  <script src="/assets/js/editorial-pink.js" defer></script>
 </body>
 </html>
