@@ -1,8 +1,20 @@
 # Saniya Farooqui — Full-Stack Web Developer
 
-> Freelance Full-Stack Web Developer in Mumbai & Vasai-Virar, India. Co-Founder of KisanX (Avishkar 2024-25 Research Convention awardee). Works with React, Node.js, PHP, MySQL, MongoDB and React Native, and builds responsive websites, web apps and mobile apps for local businesses and clients worldwide.
+> Freelance Full-Stack Web Developer in Mumbai & Vasai-Virar, India. Co-Founder of KisanX (Avishkar 2024-25 Research Convention awardee). Works with React, Node.js, PHP, MySQL, MongoDB, Firebase and React Native, and builds responsive websites, web apps and mobile apps for local businesses and clients worldwide.
 
 Saniya Farooqui is a Full-Stack Web Developer in Mumbai & Vasai-Virar and B.Sc. IT student at Mumbai University (Patkar-Varde College). She takes freelance web development projects, custom full-stack builds and responsive website design for businesses in Mumbai, Vasai-Virar, Nallasopara, Palghar and the Mumbai Metropolitan Region, and for remote clients worldwide. She is also open to internships and entry-level roles.
+
+## Core Pages
+- [Home](https://www.saniya.me/)
+- [About](https://www.saniya.me/about/)
+- [Projects & Case Studies](https://www.saniya.me/projects/)
+- [Services](https://www.saniya.me/services/)
+- [Web Developer in Vasai-Virar](https://www.saniya.me/web-developer-vasai-virar/)
+- [Web Developer in Mumbai](https://www.saniya.me/web-developer-mumbai/)
+- [Resume (HTML)](https://www.saniya.me/resume/)
+- [Resume (PDF)](https://www.saniya.me/RESUME.pdf)
+- [Certifications](https://www.saniya.me/certifications/)
+- [Contact](https://www.saniya.me/contact/)
 
 ## Contact
 - Name: Saniya Farooqui
@@ -12,18 +24,19 @@ Saniya Farooqui is a Full-Stack Web Developer in Mumbai & Vasai-Virar and B.Sc. 
 - Website: https://www.saniya.me/
 - GitHub: https://github.com/Saniya1207
 - LinkedIn: https://www.linkedin.com/in/saniya-farooqui-dev/
-- Resume: https://www.saniya.me/RESUME.pdf
 
 ## Services & Skills
-- Frontend: React.js, JavaScript (ES6+), HTML5, CSS3, responsive UI/UX, semantic markup
-- Backend & Database: Node.js, Express.js, PHP, MySQL, MongoDB, REST APIs, JWT authentication
+- Frontend: React.js, Next.js, TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, responsive UI/UX
+- Backend & Database: Node.js, Express.js, PHP 8.2, MySQL (InnoDB), MongoDB, Cloud Firestore, Firebase Auth, REST APIs, JWT authentication, RazorpayX HMAC-SHA256 webhooks
 - Mobile: React Native (Expo)
 - SEO & Performance: local SEO (Vasai-Virar, Nallasopara, Mumbai), JSON-LD structured data, Core Web Vitals
 
-## Featured Projects
-- InstantSellMart: appliance resale and doorstep pickup platform (PHP/MySQL) with digital payouts and conversion tracking. Site: https://instantsellmart.com
-- KisanX: direct-to-consumer agricultural marketplace (web: PHP/MySQL; mobile: React Native + MERN). Presented at the Avishkar Inter-Collegiate Research Convention, Mumbai University 2024-25.
-- The Capital Home: fast, mobile-first real estate landing page with zero dependencies.
+## Featured Project Case Studies
+- [InstantSellMart Case Study](https://www.saniya.me/projects/instantsellmart/): appliance resale and 2-hour doorstep pickup platform across Mumbai (PHP 8.2, MySQL InnoDB, RazorpayX HMAC-SHA256 webhooks, GA4). Live: https://www.instantsellmart.com/
+- [Nidhi Pharmaceuticals Case Study](https://www.saniya.me/projects/nidhi-pharmaceutical/): international medicine marketplace across 20+ domains (Firebase, Cloud Firestore, tiered pricing, WhatsApp Express, Security.js). Live: https://nidhipharmaceutical.com/
+- [New Sitara Khata PWA Case Study](https://www.saniya.me/projects/new-sitara-khata/): offline-first Restaurant & Caterers Khata PWA (Firebase, Firestore, Chart.js, jsPDF/XLSX, GitHub Actions backups). Live: https://new-sitara-e2669.web.app/
+- [KisanX Case Study](https://www.saniya.me/projects/kisanx/): D2C agricultural marketplace (PHP/MySQL web prototype + MERN & React Native mobile app with JWT auth). Selected at Avishkar Research Convention 2024-25.
+- The Capital Home: fast, mobile-first real estate landing page.
 - Vastu Properties: dynamic property listing web app built with React.js.
 
 ## Blog (engineering case studies)
@@ -32,16 +45,14 @@ Saniya Farooqui is a Full-Stack Web Developer in Mumbai & Vasai-Virar and B.Sc. 
 - [How I Built KisanX Using MERN Stack & React Native](https://www.saniya.me/blog/how-i-built-kisanx/)
 - [PHP vs MERN Stack: Lessons From Real Projects](https://www.saniya.me/blog/php-vs-mern/)
 - [React Native JWT Auth with OTP Verification](https://www.saniya.me/blog/react-native-jwt-otp/)
-- [Full-Stack Journey](https://www.saniya.me/blog/full-stack-journey/)
+- [My B.Sc. IT & Full-Stack Journey](https://www.saniya.me/blog/full-stack-journey/)
 - [Top Full-Stack Projects](https://www.saniya.me/blog/top-fullstack-projects/)
 
 ## Education & Credentials
-- Degree: B.Sc. Information Technology, Patkar-Varde College, University of Mumbai (FY GPA 8.73, SY GPA 8.30)
-- IIT Bombay certifications: Advanced C++, PHP & MySQL, R Programming, HTML5
-- Python for Cyber Security: CS4ALL / Erasmus+ programme
-- Deloitte job simulations (Technology and Cybersecurity) via Forage
-
-## Optional
-- [Homepage](https://www.saniya.me/)
+- Degree: B.Sc. Information Technology, Patkar-Varde College, University of Mumbai (FY GPA 8.73, SY GPA 8.30, Sem V GPA 8.23)
+- IIT Bombay Spoken Tutorial (5x): Advanced C++, PHP & MySQL, R Programming, HTML, LibreOffice/IT
+- Deloitte Technology Job Simulation (Forage, March 2026)
+- Deloitte Cybersecurity Job Simulation (Forage, June 2025)
+- Python for Cyber Security (CS4ALL / Erasmus+)
 
 © 2026 Saniya Farooqui. All rights reserved.

@@ -1,52 +1,85 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-  <!-- HOMEPAGE -->
   <url>
     <loc>https://www.saniya.me/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
-
-  <!-- SERVICES -->
+  <url>
+    <loc>https://www.saniya.me/about/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://www.saniya.me/projects/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://www.saniya.me/projects/instantsellmart/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://www.saniya.me/projects/kisanx/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://www.saniya.me/projects/nidhi-pharmaceutical/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://www.saniya.me/projects/new-sitara-khata/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
   <url>
     <loc>https://www.saniya.me/services/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
-
-  <!-- BLOG -->
+  <url>
+    <loc>https://www.saniya.me/web-developer-vasai-virar/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://www.saniya.me/web-developer-mumbai/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://www.saniya.me/resume/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://www.saniya.me/certifications/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://www.saniya.me/contact/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
   <url>
     <loc>https://www.saniya.me/blog/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://www.saniya.me/blog/how-we-built-instantsellmart/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://www.saniya.me/blog/how-i-built-kisanx/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://www.saniya.me/blog/full-stack-journey/</loc>
-    <lastmod>2026-08-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://www.saniya.me/blog/php-vs-mern/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://www.saniya.me/blog/top-fullstack-projects/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://www.saniya.me/blog/react-native-jwt-otp/</loc>
-    <lastmod>2026-11-29</lastmod>
-  </url>
-
-  <!-- RESUME -->
-  <url>
-    <loc>https://www.saniya.me/RESUME.pdf</loc>
-    <lastmod>2026-08-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
 
 </urlset>
