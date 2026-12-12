@@ -7,6 +7,7 @@ Saniya Farooqui is a Full-Stack Web Developer in Mumbai & Vasai-Virar and B.Sc. 
 ## Core Pages
 - [Home](https://www.saniya.me/)
 - [About](https://www.saniya.me/about/)
+- [Experience & Education](https://www.saniya.me/experience/)
 - [Projects & Case Studies](https://www.saniya.me/projects/)
 - [Services](https://www.saniya.me/services/)
 - [Web Developer in Vasai-Virar](https://www.saniya.me/web-developer-vasai-virar/)
