@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    } catch (e) {}
+  })();
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>KisanX Case Study | D2C Farmer Marketplace</title>
+<meta name="description" content="How KisanX was built with PHP/MySQL, MERN stack, and React Native to connect Indian farmers with consumers. Selected at Avishkar 2024-25." />
+<meta name="author" content="Saniya Farooqui" />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+<link rel="canonical" href="https://www.saniya.me/projects/kisanx/" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://www.saniya.me/projects/kisanx/" />
+<meta property="og:site_name" content="Saniya Farooqui — Portfolio" />
+<meta property="og:title" content="KisanX Case Study | D2C Farmer Marketplace" />
+<meta property="og:description" content="How KisanX was built with PHP/MySQL, MERN stack, and React Native to connect Indian farmers with consumers. Selected at Avishkar 2024-25." />
+<meta property="og:locale" content="en_IN" />
+<meta property="og:image" content="https://www.saniya.me/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="KisanX Case Study | D2C Farmer Marketplace" />
+<meta name="twitter:description" content="How KisanX was built with PHP/MySQL, MERN stack, and React Native to connect Indian farmers with consumers. Selected at Avishkar 2024-25." />
+<meta name="twitter:image" content="https://www.saniya.me/og-image.jpg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="icon" type="image/svg+xml" href="/logo.svg" />
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#fdf2f6" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#241019" media="(prefers-color-scheme: dark)" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/css/editorial-pink.css?v=1.9" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.saniya.me/"},
+    {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://www.saniya.me/projects/"},
+    {"@type": "ListItem", "position": 3, "name": "KisanX", "item": "https://www.saniya.me/projects/kisanx/"}
+  ]
+}
+</script>
+</head>
+<body>
+  <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+  <div class="bg-canvas" aria-hidden="true"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="/" class="brand-logo" aria-label="Saniya Farooqui Home"><img src="/assets/images/sf-logo.webp" alt="Saniya Farooqui SF Logo" class="brand-logo-img" width="60" height="44" /></a>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="/" class="nav-link">HOME</a>
+        <a href="/about/" class="nav-link">ABOUT</a>
+        <a href="/projects/" class="nav-link active">PROJECTS</a>
+        <a href="/services/" class="nav-link">SERVICES</a>
+        <a href="/blog/" class="nav-link">BLOG</a>
+        <a href="/certifications/" class="nav-link">CERTIFICATIONS</a>
+        <a href="/resume/" class="nav-link">RESUME</a>
+        <a href="/contact/" class="nav-link">CONTACT</a>
+        <div class="mobile-menu-footer">
+          <div class="mobile-menu-connect-title">Let’s Connect ♡</div>
+          <div class="mobile-menu-contact-row">
+            <a href="https://wa.me/917666886033" target="_blank" rel="noopener" class="mobile-contact-chip primary">WhatsApp</a>
+            <a href="mailto:saniya122400@gmail.com" class="mobile-contact-chip">Email</a>
+            <a href="https://github.com/Saniya1207" target="_blank" rel="noopener" class="mobile-contact-chip">GitHub</a>
+            <a href="https://www.linkedin.com/in/saniya-farooqui-dev/" target="_blank" rel="noopener" class="mobile-contact-chip">LinkedIn</a>
+            <a href="/RESUME.pdf" download class="mobile-contact-chip">Resume</a>
+          </div>
+        </div>
+      </nav>
+      <div class="nav-right">
+        <a href="/contact/" class="availability-pill"><span class="status-dot"></span><span>Available for Work</span><span class="pill-sparkle">✦</span></a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" style="padding-top:42px;">
+      <div class="container">
+        <nav aria-label="Breadcrumb" style="font-size:0.85rem;margin-bottom:16px;color:var(--plum-soft);">
+          <a href="/">Home</a> &rsaquo; <a href="/projects/">Projects</a> &rsaquo; <span aria-current="page">KisanX</span>
+        </nav>
+
+        <div class="quote-box">
+          <div class="eyebrow">✦ AVISHKAR 2024–25 FLAGSHIP · CASE STUDY ✦</div>
+          <h1 class="section-title" style="font-size:clamp(2.2rem,4vw,3.2rem);">KisanX Case Study <span class="heart">♡</span></h1>
+          <div class="stack-pill" style="margin-bottom:18px;">PHP &nbsp;•&nbsp; MYSQL &nbsp;•&nbsp; MERN STACK &nbsp;•&nbsp; REACT NATIVE &nbsp;•&nbsp; JWT AUTH &nbsp;•&nbsp; RENDER</div>
+
+          <div style="margin-bottom:24px;">
+            <img src="/assets/images/blog-kisanx-app.webp" alt="KisanX Direct-to-Consumer agricultural marketplace" width="960" height="600" style="width:100%;max-width:860px;height:auto;border-radius:16px;border:1px solid var(--border-soft);" decoding="async" />
+          </div>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px;">
+            <a href="https://github.com/Saniya1207/kisanx-backend" target="_blank" rel="noopener" class="btn btn-primary"><span>View KisanX Backend on GitHub ↗</span></a>
+            <a href="/blog/how-i-built-kisanx/" class="btn btn-outline"><span>Read Full Engineering Story →</span></a>
+          </div>
+
+          <h2 style="font-size:1.35rem;margin-bottom:8px;">Problem</h2>
+          <p class="section-body">
+            Indian farmers frequently rely on multi-layered agricultural middlemen, reducing their profit margins while increasing end-consumer prices. Farmers needed a direct digital channel to list produce, manage orders, and connect directly with consumers across both web and mobile devices without complex onboarding barriers.
+          </p>
+
+          <h2 style="font-size:1.35rem;margin-top:20px;margin-bottom:8px;">Solution</h2>
+          <p class="section-body">
+            Co-founded and built with partner Aniket Dubey, KisanX is a Direct-to-Consumer (D2C) agricultural marketplace designed for Indian farmers and buyers. The platform started as a rapid web prototype built with PHP and MySQL to validate core marketplace workflows—product listings, farmer profiles, and order tracking. To support a dedicated mobile experience, KisanX evolved into a full MERN stack (MongoDB, Express.js, React.js, Node.js) backend paired with a cross-platform React Native (Expo) mobile application featuring JWT authentication and RESTful APIs deployed on Render.
+          </p>
+
+          <h2 style="font-size:1.35rem;margin-top:20px;margin-bottom:8px;">Tech Stack</h2>
+          <ul style="padding-left:20px;line-height:1.75;margin-bottom:18px;">
+            <li><strong>Web Prototype:</strong> PHP &amp; MySQL</li>
+            <li><strong>Production Backend:</strong> Node.js, Express.js, MongoDB, JWT Authentication, deployed on Render</li>
+            <li><strong>Web &amp; Mobile Clients:</strong> React.js and React Native (Expo) for Android and iOS</li>
+            <li><strong>Languages Supported:</strong> English &amp; Hindi</li>
+          </ul>
+
+          <h2 style="font-size:1.35rem;margin-top:20px;margin-bottom:8px;">My Role</h2>
+          <p class="section-body">
+            As Co-Founder and Full-Stack Developer, I worked across the full lifecycle of KisanX: designing the database schemas, building the PHP/MySQL web prototype, developing the Node.js/Express/MongoDB REST APIs with JWT authentication, and building the React Native mobile interface and web UI.
+          </p>
+
+          <h2 style="font-size:1.35rem;margin-top:20px;margin-bottom:8px;">Result</h2>
+          <p class="section-body">
+            KisanX was selected and presented at the University of Mumbai's Avishkar Inter-Collegiate Research Convention (2024–25), earning recognition for its practical D2C agricultural architecture and multi-platform execution.
+          </p>
+
+          <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="/projects/" class="btn btn-outline-soft btn-sm">← All Projects</a>
+            <a href="/projects/instantsellmart/" class="btn btn-outline-soft btn-sm">InstantSellMart Case Study →</a>
+            <a href="/blog/react-native-jwt-otp/" class="btn btn-outline-soft btn-sm">React Native JWT &amp; OTP Post →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left"><img src="/assets/images/sf-logo.webp" alt="Saniya Farooqui SF Logo" class="footer-logo-img" width="52" height="38" /><span class="copyright">© 2026 Saniya Farooqui. All rights reserved.</span></div>
+      <div class="footer-right"><span class="footer-tagline">Build. Innovate. Inspire. ♡</span></div>
+    </div>
+  </footer>
+  <button type="button" class="mobile-top-fab" id="mobileTopFab" aria-label="Scroll back to top">↑</button>
+  <script src="/assets/js/editorial-pink.js" defer></script>
+</body>
+</html>
