@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    } catch (e) {}
+  })();
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Offline-First PWA with Firebase &amp; Firestore | Saniya F.</title>
+<meta name="description" content="Architecture notes from building New Sitara Khata PWA: Cloud Firestore offline persistence, security rules unit tests, Chart.js, and exports." />
+<meta name="author" content="Saniya Farooqui" />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+<link rel="canonical" href="https://www.saniya.me/blog/offline-first-pwa-firebase-firestore/" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://www.saniya.me/blog/offline-first-pwa-firebase-firestore/" />
+<meta property="og:site_name" content="Saniya Farooqui — Portfolio" />
+<meta property="og:title" content="Offline-First PWA with Firebase &amp; Firestore | Saniya F." />
+<meta property="og:description" content="Architecture notes from building New Sitara Khata PWA: Cloud Firestore offline persistence, security rules unit tests, Chart.js, and exports." />
+<meta property="og:locale" content="en_IN" />
+<meta property="og:image" content="https://www.saniya.me/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Offline-First PWA with Firebase &amp; Firestore | Saniya F." />
+<meta name="twitter:description" content="Architecture notes from building New Sitara Khata PWA: Cloud Firestore offline persistence, security rules unit tests, Chart.js, and exports." />
+<meta name="twitter:image" content="https://www.saniya.me/og-image.jpg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="icon" type="image/svg+xml" href="/logo.svg" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#fdf2f6" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#241019" media="(prefers-color-scheme: dark)" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/css/editorial-pink.css?v=1.9" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.saniya.me/"},
+    {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.saniya.me/blog/"},
+    {"@type": "ListItem", "position": 3, "name": "Offline-First PWA with Firebase and Firestore", "item": "https://www.saniya.me/blog/offline-first-pwa-firebase-firestore/"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://www.saniya.me/blog/offline-first-pwa-firebase-firestore/#post",
+  "headline": "Building an offline-first PWA with Firebase and Firestore",
+  "description": "Architecture notes from building New Sitara Khata PWA: Cloud Firestore offline persistence, security rules unit tests, Chart.js, and exports.",
+  "datePublished": "2026-12-12T09:00:00+05:30",
+  "dateModified": "2026-12-12T09:00:00+05:30",
+  "author": {"@type": "Person", "name": "Saniya Farooqui", "url": "https://www.saniya.me/"},
+  "publisher": {"@type": "Person", "name": "Saniya Farooqui", "url": "https://www.saniya.me/"},
+  "mainEntityOfPage": "https://www.saniya.me/blog/offline-first-pwa-firebase-firestore/",
+  "url": "https://www.saniya.me/blog/offline-first-pwa-firebase-firestore/",
+  "inLanguage": "en-IN"
+}
+</script>
+</head>
+<body>
+  <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+  <div class="bg-canvas" aria-hidden="true"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="/" class="brand-logo" aria-label="Saniya Farooqui Home"><img src="/assets/images/sf-logo.webp" alt="Saniya Farooqui SF Logo" class="brand-logo-img" width="60" height="44" /></a>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="/" class="nav-link">HOME</a>
+        <a href="/about/" class="nav-link">ABOUT</a>
+        <a href="/projects/" class="nav-link">PROJECTS</a>
+        <a href="/services/" class="nav-link">SERVICES</a>
+        <a href="/blog/" class="nav-link active">BLOG</a>
+        <a href="/contact/" class="nav-link">CONTACT</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" style="padding-top:42px;">
+      <div class="container">
+        <nav aria-label="Breadcrumb" style="font-size:0.85rem;margin-bottom:16px;color:var(--plum-soft);">
+          <a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; <span aria-current="page">Offline-First PWA with Firebase &amp; Firestore</span>
+        </nav>
+
+        <article class="quote-box" style="max-width:860px;margin:0 auto;">
+          <div class="eyebrow">✦ DRAFT · PWA &amp; FIREBASE ✦</div>
+          <h1 class="section-title" style="font-size:clamp(2rem,3.8vw,3rem);">Building an offline-first PWA with Firebase and Firestore <span class="heart">♡</span></h1>
+          <div class="stack-pill" style="margin-bottom:20px;">ES6+ MODULAR JS &nbsp;•&nbsp; FIREBASE AUTH &nbsp;•&nbsp; CLOUD FIRESTORE &nbsp;•&nbsp; CHART.JS &nbsp;•&nbsp; JSPDF / XLSX</div>
+
+          <p class="section-body">
+            When building <a href="/projects/new-sitara-khata/">New Sitara Khata PWA</a> for New Sitara Restaurant &amp; Caterers, the primary engineering constraint was reliability under real-world network conditions. Restaurant and catering staff record daily sales, expenses, party and supplier udhaar balances, staff salaries, and fixed costs throughout the day—often in kitchens or event venues where mobile connectivity drops. If a ledger app blocks writes whenever the signal flickers, staff go back to paper registers.
+          </p>
+
+          <h2 style="font-size:1.35rem;margin-top:22px;margin-bottom:8px;">1. Two Layers of Offline Support: App Shell + Data Persistence</h2>
+          <p class="section-body">
+            An offline-first Progressive Web App requires two distinct layers working together. First, a Service Worker and Web App Manifest (<code>site.webmanifest</code>) cache the HTML, CSS, ES6+ JavaScript modules, and icons so the app opens instantly from the home screen even in airplane mode. Second, Cloud Firestore's local persistence layer caches queried documents in IndexedDB and queues local writes while offline.
+          </p>
+          <p class="section-body">
+            When a staff member logs a new expense or udhaar entry offline, Firestore writes it to the local IndexedDB cache immediately and fires local snapshot listeners so the UI updates without waiting for a server round-trip. Once the device regains connectivity, the Firestore SDK automatically synchronizes the queued mutations to the cloud. [CHECK: confirm whether multi-tab IndexedDB persistence was enabled or single-tab persistence]
+          </p>
+
+          <h2 style="font-size:1.35rem;margin-top:22px;margin-bottom:8px;">2. Designing Ledger Collections for Clean Queries &amp; Exports</h2>
+          <p class="section-body">
+            A restaurant khata tracks several distinct financial streams: daily sales, daily expenses, party/supplier udhaar ledgers, staff salaries, and fixed recurring costs. Keeping each stream cleanly modeled in Firestore makes both live dashboards and monthly exports straightforward.
+          </p>
+          <p class="section-body">
+            Using ES6+ modular JavaScript, we kept data access separated from UI rendering and analytics. When the user opens the analytics view, Chart.js renders daily and monthly trends directly from the structured Firestore documents. When an accountant needs offline spreadsheets or printable statements, client-side libraries—<code>jsPDF</code> for PDFs and <code>XLSX</code> for Excel workbooks—generate downloadable files right in the browser without needing a separate backend export server.
+          </p>
+
+          <h2 style="font-size:1.35rem;margin-top:22px;margin-bottom:8px;">3. Security Rules Unit Tests &amp; Automated Weekly Backups</h2>
+          <p class="section-body">
+            Because Firebase apps talk to Cloud Firestore directly from the browser, your security boundary lives in your Firestore Security Rules—not in a hidden REST controller. Relying on manual testing in the console is risky, so we wrote Firestore security rules unit tests [CHECK: confirm Firebase Emulator Suite / Mocha or Jest runner used] to verify that unauthenticated users cannot read or write ledger records and that authenticated roles can only perform permitted operations.
+          </p>
+          <p class="section-body">
+            To protect against accidental deletions or human error, we also set up automated weekly backups via GitHub Actions [CHECK: confirm backup export destination, e.g., scheduled workflow exporting Firestore collections]. Having both strict security rules tests and scheduled off-site backups gives a small business the same operational safety net as an enterprise system.
+          </p>
+
+          <h2 style="font-size:1.35rem;margin-top:22px;margin-bottom:8px;">4. Key Takeaways for Local Business PWAs</h2>
+          <ul style="padding-left:20px;line-height:1.75;margin-bottom:20px;">
+            <li>Treat offline persistence as a first-class requirement—never block UI writes on network latency.</li>
+            <li>Keep business data exportable in standard formats (PDF via jsPDF, Excel via XLSX).</li>
+            <li>Test Firestore security rules automatically before every deployment.</li>
+            <li>Automate scheduled backups (e.g., weekly GitHub Actions) for peace of mind.</li>
+          </ul>
+
+          <div style="border-top:1px solid var(--border-soft);padding-top:18px;margin-top:24px;">
+            <h3 style="font-size:1.1rem;margin-bottom:8px;">Related Posts &amp; Case Study</h3>
+            <ul style="padding-left:20px;line-height:1.75;">
+              <li><a href="/projects/new-sitara-khata/">New Sitara Khata PWA Case Study &rarr;</a></li>
+              <li><a href="/projects/nidhi-pharmaceutical/">Nidhi Pharmaceuticals (Firebase &amp; Firestore) Case Study &rarr;</a></li>
+              <li><a href="/services/">Hire Saniya Farooqui for Custom PWAs &amp; Web Apps &rarr;</a></li>
+              <li><a href="/blog/react-native-jwt-otp/">React Native JWT Authentication with OTP Verification &rarr;</a></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left"><img src="/assets/images/sf-logo.webp" alt="Saniya Farooqui SF Logo" class="footer-logo-img" width="52" height="38" /><span class="copyright">© 2026 Saniya Farooqui. All rights reserved.</span></div>
+      <div class="footer-right"><span class="footer-tagline">Build. Innovate. Inspire. ♡</span></div>
+    </div>
+  </footer>
+  <script src="/assets/js/editorial-pink.js" defer></script>
+</body>
+</html>

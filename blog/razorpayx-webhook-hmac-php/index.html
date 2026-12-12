@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    } catch (e) {}
+  })();
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Verifying RazorpayX Webhooks in PHP | Saniya F.</title>
+<meta name="description" content="How to verify RazorpayX payout webhooks using HMAC-SHA256 in PHP 8.2 with idempotency keys, InnoDB row locks, and audit logs." />
+<meta name="author" content="Saniya Farooqui" />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+<link rel="canonical" href="https://www.saniya.me/blog/razorpayx-webhook-hmac-php/" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://www.saniya.me/blog/razorpayx-webhook-hmac-php/" />
+<meta property="og:site_name" content="Saniya Farooqui — Portfolio" />
+<meta property="og:title" content="Verifying RazorpayX Webhooks in PHP | Saniya F." />
+<meta property="og:description" content="How to verify RazorpayX payout webhooks using HMAC-SHA256 in PHP 8.2 with idempotency keys, InnoDB row locks, and audit logs." />
+<meta property="og:locale" content="en_IN" />
+<meta property="og:image" content="https://www.saniya.me/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Verifying RazorpayX Webhooks in PHP | Saniya F." />
+<meta name="twitter:description" content="How to verify RazorpayX payout webhooks using HMAC-SHA256 in PHP 8.2 with idempotency keys, InnoDB row locks, and audit logs." />
+<meta name="twitter:image" content="https://www.saniya.me/og-image.jpg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="icon" type="image/svg+xml" href="/logo.svg" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#fdf2f6" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#241019" media="(prefers-color-scheme: dark)" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/css/editorial-pink.css?v=1.9" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.saniya.me/"},
+    {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.saniya.me/blog/"},
+    {"@type": "ListItem", "position": 3, "name": "Verifying RazorpayX Webhooks in PHP", "item": "https://www.saniya.me/blog/razorpayx-webhook-hmac-php/"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://www.saniya.me/blog/razorpayx-webhook-hmac-php/#post",
+  "headline": "Verifying RazorpayX webhooks with HMAC-SHA256 in PHP",
+  "description": "How to verify RazorpayX payout webhooks using HMAC-SHA256 in PHP 8.2 with idempotency keys, InnoDB row locks, and audit logs.",
+  "datePublished": "2026-12-12T09:00:00+05:30",
+  "dateModified": "2026-12-12T09:00:00+05:30",
+  "author": {"@type": "Person", "name": "Saniya Farooqui", "url": "https://www.saniya.me/"},
+  "publisher": {"@type": "Person", "name": "Saniya Farooqui", "url": "https://www.saniya.me/"},
+  "mainEntityOfPage": "https://www.saniya.me/blog/razorpayx-webhook-hmac-php/",
+  "url": "https://www.saniya.me/blog/razorpayx-webhook-hmac-php/",
+  "inLanguage": "en-IN"
+}
+</script>
+</head>
+<body>
+  <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+  <div class="bg-canvas" aria-hidden="true"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="/" class="brand-logo" aria-label="Saniya Farooqui Home"><img src="/assets/images/sf-logo.webp" alt="Saniya Farooqui SF Logo" class="brand-logo-img" width="60" height="44" /></a>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="/" class="nav-link">HOME</a>
+        <a href="/about/" class="nav-link">ABOUT</a>
+        <a href="/projects/" class="nav-link">PROJECTS</a>
+        <a href="/services/" class="nav-link">SERVICES</a>
+        <a href="/blog/" class="nav-link active">BLOG</a>
+        <a href="/contact/" class="nav-link">CONTACT</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" style="padding-top:42px;">
+      <div class="container">
+        <nav aria-label="Breadcrumb" style="font-size:0.85rem;margin-bottom:16px;color:var(--plum-soft);">
+          <a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; <span aria-current="page">Verifying RazorpayX Webhooks in PHP</span>
+        </nav>
+
+        <article class="quote-box" style="max-width:860px;margin:0 auto;">
+          <div class="eyebrow">✦ DRAFT · FINTECH &amp; PHP 8.2 ✦</div>
+          <h1 class="section-title" style="font-size:clamp(2rem,3.8vw,3rem);">Verifying RazorpayX webhooks with HMAC-SHA256 in PHP <span class="heart">♡</span></h1>
+          <div class="stack-pill" style="margin-bottom:20px;">PHP 8.2 &nbsp;•&nbsp; MYSQL INNODB &nbsp;•&nbsp; RAZORPAYX &nbsp;•&nbsp; HMAC-SHA256</div>
+
+          <p class="section-body">
+            When we built <a href="/projects/instantsellmart/">InstantSellMart</a>, one of the core promises of the platform was 100% cashless digital payouts via RazorpayX once a doorstep appliance pickup is completed. Moving real money through an automated API changes how you think about backend engineering. You cannot trust a webhook endpoint simply because it receives a JSON payload over HTTPS—anyone who discovers the endpoint URL could send a forged HTTP POST request claiming a payout succeeded or failed.
+          </p>
+
+          <h2 style="font-size:1.35rem;margin-top:22px;margin-bottom:8px;">1. Why Raw Request Bodies Matter for HMAC-SHA256</h2>
+          <p class="section-body">
+            RazorpayX signs every webhook event using a shared webhook secret and sends the hexadecimal HMAC-SHA256 digest in the <code>X-Razorpay-Signature</code> HTTP header. In PHP, the most common mistake developers make is decoding <code>$_POST</code> or re-encoding <code>json_decode()</code> output before hashing. Even a single space or reordered JSON key changes the SHA-256 digest completely.
+          </p>
+          <p class="section-body">
+            Instead, you must read the exact raw HTTP request body via <code>file_get_contents('php://input')</code> before any parsing happens. You then compute the expected signature using <code>hash_hmac('sha256', $rawBody, $webhookSecret)</code> and compare it against the header using <code>hash_equals()</code>. Using <code>hash_equals()</code> rather than <code>===</code> prevents timing attacks by performing a constant-time string comparison.
+          </p>
+
+          <pre style="background:var(--rose-soft);padding:16px;border-radius:12px;overflow-x:auto;font-size:0.88rem;margin-bottom:18px;"><code>&lt;?php
+$rawBody = file_get_contents('php://input');
+$signature = $_SERVER['HTTP_X_RAZORPAY_SIGNATURE'] ?? '';
+$webhookSecret = getenv('RAZORPAYX_WEBHOOK_SECRET'); // [CHECK: exact env var name used in InstantSellMart]
+
+if (!$rawBody || !$signature || !$webhookSecret) {
+    http_response_code(400);
+    exit('Invalid webhook request');
+}
+
+$expected = hash_hmac('sha256', $rawBody, $webhookSecret);
+if (!hash_equals($expected, $signature)) {
+    http_response_code(401);
+    exit('Signature verification failed');
+}
+</code></pre>
+
+          <h2 style="font-size:1.35rem;margin-top:22px;margin-bottom:8px;">2. Idempotency Keys and Duplicate Deliveries</h2>
+          <p class="section-body">
+            Webhook providers guarantee at-least-once delivery, not exactly-once delivery. If your server takes too long to respond—or if a transient network timeout occurs—RazorpayX will retry the same webhook event. Without idempotency protection, a retried payout event could trigger duplicate notifications, duplicate ledger entries, or inconsistent order statuses.
+          </p>
+          <p class="section-body">
+            To handle retries safely, extract the unique event or payout identifier from the payload (for example, the RazorpayX event ID header <code>X-Razorpay-Event-Id</code> [CHECK: confirm whether event ID header or payout_id + status was used as the unique key]) and store it in a MySQL InnoDB table with a <code>UNIQUE</code> constraint. Before applying any state transition, attempt to insert or check the event log inside the same database transaction. If the event has already been processed, return HTTP <code>200 OK</code> immediately so RazorpayX stops retrying, while skipping duplicate business logic.
+          </p>
+
+          <h2 style="font-size:1.35rem;margin-top:22px;margin-bottom:8px;">3. Atomic InnoDB Row Locks and State Transitions</h2>
+          <p class="section-body">
+            In InstantSellMart, our MySQL tables use the InnoDB storage engine specifically for ACID transactions and row-level locking. When a webhook arrives to update a payout status (such as <code>payout.processed</code> or <code>payout.reversed</code> [CHECK: exact RazorpayX event names handled in production]), the PHP handler opens a PDO transaction (<code>$pdo-&gt;beginTransaction()</code>), selects the target payout row with <code>SELECT ... FOR UPDATE</code>, and verifies that the current state is eligible to transition.
+          </p>
+          <p class="section-body">
+            Why does <code>SELECT ... FOR UPDATE</code> matter? Suppose two events arrive milliseconds apart—say, a status poll from the admin dashboard and a webhook from RazorpayX. Locking the row ensures the second query waits until the first transaction commits, preventing race conditions or overwritten statuses. If any step fails, <code>$pdo-&gt;rollBack()</code> leaves the database in a clean, consistent state.
+          </p>
+
+          <h2 style="font-size:1.35rem;margin-top:22px;margin-bottom:8px;">4. Strict Audit Logging Without Leaking Secrets</h2>
+          <p class="section-body">
+            When real money moves, debugging a failed payout requires an audit trail. We log incoming verified webhook event types, payout IDs, timestamps, and state transitions into an append-only audit log table in MySQL. At the same time, we never log the webhook secret, API keys, or full raw authorization headers. Returning a fast <code>200 OK</code> after committing the transaction keeps the webhook queue healthy.
+          </p>
+
+          <h2 style="font-size:1.35rem;margin-top:22px;margin-bottom:8px;">5. Checklist Before Going Live</h2>
+          <ul style="padding-left:20px;line-height:1.75;margin-bottom:20px;">
+            <li>Read the raw request body via <code>php://input</code>; never re-serialize parsed JSON.</li>
+            <li>Verify <code>X-Razorpay-Signature</code> with <code>hash_hmac('sha256', ...)</code> and <code>hash_equals()</code>.</li>
+            <li>Enforce idempotency using a <code>UNIQUE</code> key in MySQL InnoDB.</li>
+            <li>Wrap state updates in <code>beginTransaction()</code> with <code>SELECT ... FOR UPDATE</code>.</li>
+            <li>Keep secrets in environment variables outside version control.</li>
+          </ul>
+
+          <div style="border-top:1px solid var(--border-soft);padding-top:18px;margin-top:24px;">
+            <h3 style="font-size:1.1rem;margin-bottom:8px;">Related Posts &amp; Case Study</h3>
+            <ul style="padding-left:20px;line-height:1.75;">
+              <li><a href="/projects/instantsellmart/">InstantSellMart Case Study &rarr;</a></li>
+              <li><a href="/services/">Hire Saniya Farooqui (PHP, MERN &amp; Fintech Integrations) &rarr;</a></li>
+              <li><a href="/blog/how-we-built-instantsellmart/">How We Built InstantSellMart &rarr;</a></li>
+              <li><a href="/blog/instantsellmart-2-hour-pickup-architecture/">How I Built a 2-Hour Appliance Pickup Flow &rarr;</a></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left"><img src="/assets/images/sf-logo.webp" alt="Saniya Farooqui SF Logo" class="footer-logo-img" width="52" height="38" /><span class="copyright">© 2026 Saniya Farooqui. All rights reserved.</span></div>
+      <div class="footer-right"><span class="footer-tagline">Build. Innovate. Inspire. ♡</span></div>
+    </div>
+  </footer>
+  <script src="/assets/js/editorial-pink.js" defer></script>
+</body>
+</html>

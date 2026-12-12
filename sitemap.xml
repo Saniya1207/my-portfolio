@@ -81,5 +81,17 @@
     <loc>https://www.saniya.me/blog/react-native-jwt-otp/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
+  <url>
+    <loc>https://www.saniya.me/blog/razorpayx-webhook-hmac-php/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://www.saniya.me/blog/offline-first-pwa-firebase-firestore/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://www.saniya.me/blog/instantsellmart-2-hour-pickup-architecture/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
 
 </urlset>
