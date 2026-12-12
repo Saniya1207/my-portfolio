@@ -25,31 +25,19 @@
   </url>
 
   <url>
-    <loc>https://www.saniya.me/projects/instantsellmart/</loc>
+    <loc>https://www.saniya.me/projects/</loc>
     <image:image>
       <image:loc>https://www.saniya.me/assets/images/instantsellmart-home.webp</image:loc>
       <image:title>InstantSellMart Homepage First Screen</image:title>
     </image:image>
-  </url>
-
-  <url>
-    <loc>https://www.saniya.me/projects/nidhi-pharmaceutical/</loc>
     <image:image>
       <image:loc>https://www.saniya.me/assets/images/nidhipharma-home.webp</image:loc>
       <image:title>Nidhi Pharmaceuticals Marketplace First Screen</image:title>
     </image:image>
-  </url>
-
-  <url>
-    <loc>https://www.saniya.me/projects/new-sitara-khata/</loc>
     <image:image>
       <image:loc>https://www.saniya.me/assets/images/newsitara-home.webp</image:loc>
       <image:title>New Sitara Khata PWA First Screen</image:title>
     </image:image>
-  </url>
-
-  <url>
-    <loc>https://www.saniya.me/projects/kisanx/</loc>
     <image:image>
       <image:loc>https://www.saniya.me/assets/images/blog-kisanx-app.webp</image:loc>
       <image:title>KisanX — Agricultural Marketplace by Saniya Farooqui</image:title>

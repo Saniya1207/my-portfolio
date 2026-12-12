@@ -210,7 +210,7 @@
 </div>
 
     <h2 id="why-not-sessions">Why sessions weren't an option</h2>
-    <p>When I rebuilt <a href="/projects/kisanx/">KisanX</a> from a PHP/MySQL web app into a MERN stack and React Native app, authentication was the first thing that had to change, not the last. Session-based auth, which the original PHP version used, depends on a browser holding a cookie and a server tracking session state. A React Native app doesn't have that relationship with a server by default &mdash; it's a standalone client making API calls, and it needs to carry its own proof of identity on every request. That's exactly what JSON Web Tokens are built for, so JWT became the obvious replacement once the mobile app was on the roadmap. I touched on this decision more broadly in <a href="/blog/php-vs-mern/">a comparison of PHP and MERN</a>; this article is the deeper dive into how the auth flow actually works.</p>
+    <p>When I rebuilt <a href="/blog/how-i-built-kisanx/">KisanX</a> from a PHP/MySQL web app into a MERN stack and React Native app, authentication was the first thing that had to change, not the last. Session-based auth, which the original PHP version used, depends on a browser holding a cookie and a server tracking session state. A React Native app doesn't have that relationship with a server by default &mdash; it's a standalone client making API calls, and it needs to carry its own proof of identity on every request. That's exactly what JSON Web Tokens are built for, so JWT became the obvious replacement once the mobile app was on the roadmap. I touched on this decision more broadly in <a href="/blog/php-vs-mern/">a comparison of PHP and MERN</a>; this article is the deeper dive into how the auth flow actually works.</p>
 
     <h2 id="the-flow">The sign-up and login flow, end to end</h2>
     <p>At a high level, here's what happens when someone signs up on KisanX's mobile app: they submit their name, phone number, and a password. The Node.js/Express backend validates the input, hashes the password, and creates a user record in MongoDB &mdash; but marks the account as unverified. Instead of immediately issuing a JWT, the backend triggers an OTP to the provided phone number. Only after the correct OTP is submitted back does the account get marked verified, at which point the backend issues a JWT that the app stores and uses for every subsequent authenticated request.</p>
@@ -255,7 +255,7 @@
 <div class="related-rail">
   <div class="related-label">Related Reading</div>
   <ul>
-    <li><a href="/projects/kisanx/">KisanX Case Study (MERN &amp; React Native) &rarr;</a></li>
+    <li><a href="/blog/how-i-built-kisanx/">KisanX Case Study (MERN &amp; React Native) &rarr;</a></li>
     <li><a href="/blog/how-i-built-kisanx/">How I Built KisanX Using MERN Stack and React Native &rarr;</a></li>
     <li><a href="/blog/php-vs-mern/">PHP vs MERN Stack: Lessons From Building Real Projects &rarr;</a></li>
     <li><a href="/blog/offline-first-pwa-firebase-firestore/">Building an Offline-First PWA with Firebase and Firestore &rarr;</a></li>

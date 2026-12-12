@@ -33,10 +33,10 @@ Saniya Farooqui is a Full-Stack Web Developer in Mumbai & Vasai-Virar and B.Sc. 
 - SEO & Performance: local SEO (Vasai-Virar, Nallasopara, Mumbai), JSON-LD structured data, Core Web Vitals
 
 ## Featured Project Case Studies
-- [InstantSellMart Case Study](https://www.saniya.me/projects/instantsellmart/): appliance resale and 2-hour doorstep pickup platform across Mumbai (PHP 8.2, MySQL InnoDB, RazorpayX HMAC-SHA256 webhooks, GA4). Live: https://www.instantsellmart.com/
-- [Nidhi Pharmaceuticals Case Study](https://www.saniya.me/projects/nidhi-pharmaceutical/): international medicine marketplace across 20+ domains (Firebase, Cloud Firestore, tiered pricing, WhatsApp Express, Security.js). Live: https://nidhipharmaceutical.com/
-- [New Sitara Khata PWA Case Study](https://www.saniya.me/projects/new-sitara-khata/): offline-first Restaurant & Caterers Khata PWA (Firebase, Firestore, Chart.js, jsPDF/XLSX, GitHub Actions backups). Live: https://new-sitara-e2669.web.app/
-- [KisanX Case Study](https://www.saniya.me/projects/kisanx/): D2C agricultural marketplace (PHP/MySQL web prototype + MERN & React Native mobile app with JWT auth). Selected at Avishkar Research Convention 2024-25.
+- [InstantSellMart Case Study](https://www.saniya.me/blog/how-we-built-instantsellmart/): appliance resale and 2-hour doorstep pickup platform across Mumbai (PHP 8.2, MySQL InnoDB, RazorpayX HMAC-SHA256 webhooks, GA4). Live: https://www.instantsellmart.com/
+- [Nidhi Pharmaceuticals Case Study](https://www.saniya.me/projects/): international medicine marketplace across 20+ domains (Firebase, Cloud Firestore, tiered pricing, WhatsApp Express, Security.js). Live: https://nidhipharmaceutical.com/
+- [New Sitara Khata PWA Case Study](https://www.saniya.me/projects/): offline-first Restaurant & Caterers Khata PWA (Firebase, Firestore, Chart.js, jsPDF/XLSX, GitHub Actions backups). Live: https://new-sitara-e2669.web.app/
+- [KisanX Case Study](https://www.saniya.me/blog/how-i-built-kisanx/): D2C agricultural marketplace (PHP/MySQL web prototype + MERN & React Native mobile app with JWT auth). Selected at Avishkar Research Convention 2024-25.
 - The Capital Home: fast, mobile-first real estate landing page.
 - Vastu Properties: dynamic property listing web app built with React.js.
 
